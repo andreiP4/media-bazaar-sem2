@@ -1,0 +1,21 @@
+﻿@page
+@model MediaBazaarWebsite.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+
+<form method="post">
+    <div class="form-group">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <label for="email">Email:</label>
+        <input type="email" class="form-control" id="email" name="email">
+    </div>
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" class="form-control" id="password" name="password"> <br />
+    </div>
+    <button type="submit" class="btn btn-dark">Login</button>
+</form>
