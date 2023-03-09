@@ -8,8 +8,8 @@ namespace DesktopAppMediaBazaar
 {
     public enum ShiftType
     {
-        morning,
-        afternoon,
-        evening
-    }
+		Morning,
+		Afternoon,
+		Evening
+	}
 }

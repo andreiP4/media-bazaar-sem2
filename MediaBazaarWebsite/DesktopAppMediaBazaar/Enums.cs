@@ -66,12 +66,4 @@ namespace DesktopAppMediaBazaar
 		Steamers
 	}
 
-	enum ShiftType
-	{
-		MorningPartTime,
-		MorningFullTime,
-		NoonPartTime,
-		NoonFullTime,
-		AfternoonPartTime
-	}
 }

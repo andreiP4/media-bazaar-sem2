@@ -19,17 +19,17 @@ namespace DesktopAppMediaBazaar
         public List<ShiftType> AvailableTime { get; set; }
         public string ProfilePicture { get; set; }
 
-        public Employee(string username, string password, string name)
+        public Employee(int id, string username, string password, string name)
         {
-            this.Username = username;
-            this.Password = password;
-            this.Name = name;
+            Id = id;
+            Username = username;
+            Password = password;
+            Name = name;
             RegistrationDate = DateTime.Now.Date; // this gives a date AND the time because that's how DateTime works. If we need only date than we can store RegistrationDate as a string
             AvailableTime = new List<ShiftType>();
         }
         public Employee()
         {
-            
             AvailableTime = new List<ShiftType>();
             RegistrationDate = DateTime.Today.Date;// this gives a date AND the time because that's how DateTime works. If we need only date than we can store RegistrationDate as a string
         }

@@ -21,9 +21,9 @@ namespace DesktopAppMediaBazaar
 			return foundShifts.ToArray();
 		}
 
-		public void CreateShift(DateTime startDate, DateTime endDate, Employee employee, ShiftType shiftType)
+		public void CreateShift(Employee employee, ShiftType shiftType)
 		{
-			Shift shift = new Shift(startDate, endDate, employee, shiftType);
+			Shift shift = new Shift(employee, shiftType);
 			_shifts.Add(shift);
 		}
 

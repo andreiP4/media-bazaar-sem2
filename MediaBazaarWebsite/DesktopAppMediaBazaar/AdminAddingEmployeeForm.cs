@@ -3,6 +3,7 @@
     public partial class AdminAddingEmployeeForm : Form
     {
         EmployeeController _employeeController;
+        private static int _employeeId = 0;
         public AdminAddingEmployeeForm(EmployeeController employeeController)
         {
             InitializeComponent();
@@ -24,34 +25,44 @@
                 return;
             }
 
-            Employee employee = new Employee(_username, _password, _name);
-            if (cklMorning.Checked)
+            Employee employee = new Employee(_employeeId, _username, _password, _name);
+            _employeeId++;
+            
+            if (cklMorning.Checked == true && cklAfternoon.Checked == true && cklEvening.Checked == true)
             {
-                employee.AddAvailableTime(ShiftType.morning);
+                MessageBox.Show("You cannot select more than 2 preferred shifts!");
+                return;
             }
-            if (cklAfternoon.Checked)
+            else
             {
-                employee.AddAvailableTime(ShiftType.afternoon);
-            }
-            if (cklEvening.Checked)
-            {
-                employee.AddAvailableTime(ShiftType.evening);
-            }
-
-            if (_salary != 0)
-            {
-                employee.Salary = _salary;
-            }
-            if (_email.Length != 0)
-            {
-                employee.Email = _email;
-            }
-            if (_phone.Length != 0)
-            {
-                employee.Phone = _phone;
+                if (cklMorning.Checked)
+                {
+                    employee.AddAvailableTime(ShiftType.Morning);
+                }
+                if (cklAfternoon.Checked)
+                {
+                    employee.AddAvailableTime(ShiftType.Afternoon);
+                }
+                if (cklEvening.Checked)
+                {
+                    employee.AddAvailableTime(ShiftType.Evening);
+                }
             }
 
-            _employeeController.AddEmployee(employee);
+			if (_salary != 0)
+			{
+				employee.Salary = _salary;
+			}
+			if (_email.Length != 0)
+			{
+				employee.Email = _email;
+			}
+			if (_phone.Length != 0)
+			{
+				employee.Phone = _phone;
+			}
+
+			_employeeController.AddEmployee(employee);
             MessageBox.Show("Employee has been added successfully");
 
             AdminEmployeesForm form = new AdminEmployeesForm(_employeeController);

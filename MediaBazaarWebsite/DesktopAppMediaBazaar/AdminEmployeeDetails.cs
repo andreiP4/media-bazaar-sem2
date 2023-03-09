@@ -20,12 +20,53 @@ namespace DesktopAppMediaBazaar
             _employeeController = employeeController;
             _employee = employee;
 
-            tbxName.Text = employee.Name;
-            tbxEmail.Text = employee.Email;
-            tbxUsername.Text = employee.Username;
-            lblResistrationDate.Text = employee.RegistrationDate.ToString();
-            numUpDownSalary.Value = employee.Salary;
-            // Add here more
-        }
-    }
+            tbxName.Text = _employee.Name;
+            tbxEmail.Text = _employee.Email;
+            tbxUsername.Text = _employee.Username;
+            lblResistrationDate.Text = _employee.RegistrationDate.ToString();
+            numUpDownSalary.Value = _employee.Salary;
+            
+            if (_employee.AvailableTime.Contains(ShiftType.Morning))
+                cklMorning.Checked = true;
+            if (_employee.AvailableTime.Contains(ShiftType.Afternoon))
+                cklAfternoon.Checked = true;
+            if (_employee.AvailableTime.Contains(ShiftType.Evening))
+                cklEvening.Checked = true;
+		}
+
+		private void btnBack_Click(object sender, EventArgs e)
+		{
+			AdminEmployeesForm form = new AdminEmployeesForm(_employeeController);
+            this.Hide();
+            form.ShowDialog();
+		}
+
+		private void btnSave_Click(object sender, EventArgs e)
+		{
+            _employee.Name = tbxName.Text;
+            _employee.Username = tbxUsername.Text;
+            _employee.Email = tbxEmail.Text;
+            _employee.Salary = numUpDownSalary.Value;
+
+            if (cklMorning.Checked == true && cklAfternoon.Checked == true && cklEvening.Checked == true)
+            {
+                MessageBox.Show("You cannot select more than 2 preferred shifts!");
+                return;
+            }
+            else
+            {
+                _employee.AvailableTime.Clear();
+                if (cklMorning.Checked == true)
+                    _employee.AvailableTime.Add(ShiftType.Morning);
+                if (cklAfternoon.Checked == true)
+                    _employee.AvailableTime.Add(ShiftType.Afternoon);
+                if (cklEvening.Checked == true)
+                    _employee.AvailableTime.Add(ShiftType.Evening);
+            }
+
+            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController);
+			this.Hide();
+			form.ShowDialog();
+		}
+	}
 }

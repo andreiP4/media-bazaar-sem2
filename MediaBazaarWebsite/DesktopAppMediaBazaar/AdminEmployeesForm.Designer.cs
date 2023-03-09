@@ -28,96 +28,106 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            tbxSearch = new TextBox();
-            btnSearch = new Button();
-            btnEmployeeDetails = new Button();
-            btnDelete = new Button();
-            btnAdd = new Button();
-            lbxEmployees = new ListBox();
-            SuspendLayout();
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 19F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(350, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(396, 68);
-            label1.TabIndex = 0;
-            label1.Text = "Employees Page";
-            // 
-            // tbxSearch
-            // 
-            tbxSearch.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
-            tbxSearch.Location = new Point(173, 95);
-            tbxSearch.Name = "tbxSearch";
-            tbxSearch.Size = new Size(607, 47);
-            tbxSearch.TabIndex = 1;
-            // 
-            // btnSearch
-            // 
-            btnSearch.Location = new Point(786, 95);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(150, 47);
-            btnSearch.TabIndex = 2;
-            btnSearch.Text = "Search";
-            btnSearch.UseVisualStyleBackColor = true;
-            // 
-            // btnEmployeeDetails
-            // 
-            btnEmployeeDetails.Location = new Point(674, 194);
-            btnEmployeeDetails.Name = "btnEmployeeDetails";
-            btnEmployeeDetails.Size = new Size(343, 112);
-            btnEmployeeDetails.TabIndex = 3;
-            btnEmployeeDetails.Text = "View details of the selected employee";
-            btnEmployeeDetails.UseVisualStyleBackColor = true;
-            btnEmployeeDetails.Click += btnEmployeeDetails_Click;
-            // 
-            // btnDelete
-            // 
-            btnDelete.Location = new Point(674, 329);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(343, 118);
-            btnDelete.TabIndex = 4;
-            btnDelete.Text = "Delete selected employee";
-            btnDelete.UseVisualStyleBackColor = true;
-            // 
-            // btnAdd
-            // 
-            btnAdd.Location = new Point(674, 474);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(343, 108);
-            btnAdd.TabIndex = 5;
-            btnAdd.Text = "Add a new employee";
-            btnAdd.UseVisualStyleBackColor = true;
-            btnAdd.Click += btnAdd_Click;
-            // 
-            // lbxEmployees
-            // 
-            lbxEmployees.FormattingEnabled = true;
-            lbxEmployees.ItemHeight = 32;
-            lbxEmployees.Location = new Point(83, 194);
-            lbxEmployees.Name = "lbxEmployees";
-            lbxEmployees.Size = new Size(555, 388);
-            lbxEmployees.TabIndex = 6;
-            // 
-            // AdminEmployeesForm
-            // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1076, 626);
-            Controls.Add(lbxEmployees);
-            Controls.Add(btnAdd);
-            Controls.Add(btnDelete);
-            Controls.Add(btnEmployeeDetails);
-            Controls.Add(btnSearch);
-            Controls.Add(tbxSearch);
-            Controls.Add(label1);
-            Name = "AdminEmployeesForm";
-            Text = "AdminEmployeesForm";
-            ResumeLayout(false);
-            PerformLayout();
+			this.label1 = new System.Windows.Forms.Label();
+			this.tbxSearch = new System.Windows.Forms.TextBox();
+			this.btnSearch = new System.Windows.Forms.Button();
+			this.btnEmployeeDetails = new System.Windows.Forms.Button();
+			this.btnDelete = new System.Windows.Forms.Button();
+			this.btnAdd = new System.Windows.Forms.Button();
+			this.lbxEmployees = new System.Windows.Forms.ListBox();
+			this.SuspendLayout();
+			// 
+			// label1
+			// 
+			this.label1.AutoSize = true;
+			this.label1.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label1.Location = new System.Drawing.Point(215, 6);
+			this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(251, 45);
+			this.label1.TabIndex = 0;
+			this.label1.Text = "Employees Page";
+			// 
+			// tbxSearch
+			// 
+			this.tbxSearch.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.tbxSearch.Location = new System.Drawing.Point(106, 59);
+			this.tbxSearch.Margin = new System.Windows.Forms.Padding(2);
+			this.tbxSearch.Name = "tbxSearch";
+			this.tbxSearch.Size = new System.Drawing.Size(375, 32);
+			this.tbxSearch.TabIndex = 1;
+			// 
+			// btnSearch
+			// 
+			this.btnSearch.Location = new System.Drawing.Point(484, 59);
+			this.btnSearch.Margin = new System.Windows.Forms.Padding(2);
+			this.btnSearch.Name = "btnSearch";
+			this.btnSearch.Size = new System.Drawing.Size(92, 29);
+			this.btnSearch.TabIndex = 2;
+			this.btnSearch.Text = "Search";
+			this.btnSearch.UseVisualStyleBackColor = true;
+			// 
+			// btnEmployeeDetails
+			// 
+			this.btnEmployeeDetails.Location = new System.Drawing.Point(415, 121);
+			this.btnEmployeeDetails.Margin = new System.Windows.Forms.Padding(2);
+			this.btnEmployeeDetails.Name = "btnEmployeeDetails";
+			this.btnEmployeeDetails.Size = new System.Drawing.Size(211, 70);
+			this.btnEmployeeDetails.TabIndex = 3;
+			this.btnEmployeeDetails.Text = "View details of the selected employee";
+			this.btnEmployeeDetails.UseVisualStyleBackColor = true;
+			this.btnEmployeeDetails.Click += new System.EventHandler(this.btnEmployeeDetails_Click);
+			// 
+			// btnDelete
+			// 
+			this.btnDelete.Location = new System.Drawing.Point(415, 206);
+			this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
+			this.btnDelete.Name = "btnDelete";
+			this.btnDelete.Size = new System.Drawing.Size(211, 74);
+			this.btnDelete.TabIndex = 4;
+			this.btnDelete.Text = "Delete selected employee";
+			this.btnDelete.UseVisualStyleBackColor = true;
+			this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+			// 
+			// btnAdd
+			// 
+			this.btnAdd.Location = new System.Drawing.Point(415, 296);
+			this.btnAdd.Margin = new System.Windows.Forms.Padding(2);
+			this.btnAdd.Name = "btnAdd";
+			this.btnAdd.Size = new System.Drawing.Size(211, 68);
+			this.btnAdd.TabIndex = 5;
+			this.btnAdd.Text = "Add a new employee";
+			this.btnAdd.UseVisualStyleBackColor = true;
+			this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+			// 
+			// lbxEmployees
+			// 
+			this.lbxEmployees.FormattingEnabled = true;
+			this.lbxEmployees.ItemHeight = 20;
+			this.lbxEmployees.Location = new System.Drawing.Point(51, 121);
+			this.lbxEmployees.Margin = new System.Windows.Forms.Padding(2);
+			this.lbxEmployees.Name = "lbxEmployees";
+			this.lbxEmployees.Size = new System.Drawing.Size(343, 244);
+			this.lbxEmployees.TabIndex = 6;
+			// 
+			// AdminEmployeesForm
+			// 
+			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.ClientSize = new System.Drawing.Size(662, 391);
+			this.Controls.Add(this.lbxEmployees);
+			this.Controls.Add(this.btnAdd);
+			this.Controls.Add(this.btnDelete);
+			this.Controls.Add(this.btnEmployeeDetails);
+			this.Controls.Add(this.btnSearch);
+			this.Controls.Add(this.tbxSearch);
+			this.Controls.Add(this.label1);
+			this.Margin = new System.Windows.Forms.Padding(2);
+			this.Name = "AdminEmployeesForm";
+			this.Text = "AdminEmployeesForm";
+			this.ResumeLayout(false);
+			this.PerformLayout();
+
         }
 
         #endregion
