@@ -1,6 +1,7 @@
 ﻿@page
 @model MediaBazaarWebsite.Pages.HomeModel
 @{
+    ViewData["Title"] = "Home";
 }
 <header>
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
@@ -29,3 +30,7 @@
         </div>
     </nav>
 </header>
+
+<h1>@ViewData["Title"]</h1>
+
+<p>This is the main page where we can see short information about everything.</p>
