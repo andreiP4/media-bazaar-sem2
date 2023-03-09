@@ -10,9 +10,9 @@ namespace DesktopAppMediaBazaar
 	{
 		private List<Employee> _employees;
 
-		public void ResetPassword(string newPassword, Employee employee)
+		public EmployeeController()
 		{
-			employee.Password = newPassword;
+
 		}
 	}
 }

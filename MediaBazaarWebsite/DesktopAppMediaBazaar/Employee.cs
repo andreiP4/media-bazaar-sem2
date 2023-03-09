@@ -16,7 +16,7 @@ namespace DesktopAppMediaBazaar
 		private List<ShiftType> _availableShifts;
 		private string _profilePicture;
 		private decimal _salary;
-		private DateTime _registrationDate;
+		private DateOnly _registrationDate;
 
 		public Employee(int id, string username, string password, string email, string name, List<ShiftType> availableShifts, string profilePicture, decimal salary)
 		{
@@ -28,13 +28,7 @@ namespace DesktopAppMediaBazaar
 			_availableShifts = availableShifts;
 			_profilePicture = profilePicture;
 			_salary = salary;
-			_registrationDate = DateTime.Today;
-		}
-
-		public string Password
-		{
-			get;
-			set;
+			_registrationDate = DateOnly.FromDateTime(DateTime.Now);
 		}
 
 	}
