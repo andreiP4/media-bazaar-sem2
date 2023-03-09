@@ -6,13 +6,24 @@ using System.Threading.Tasks;
 
 namespace DesktopAppMediaBazaar
 {
-	internal class EmployeeController
-	{
-		private List<Employee> _employees;
-
-		public EmployeeController()
-		{
-
-		}
-	}
+    public class EmployeeController
+    {
+        public List<Employee> _employees;
+        public EmployeeController()
+        {
+            _employees = new List<Employee>();
+        }
+        public void AddEmployee(Employee employee)
+        {
+            _employees.Add(employee);
+        }
+        public void RemoveEmployee(Employee employee)
+        {
+            _employees.Remove(employee);
+        }
+        public Employee[] GetAll()
+        {
+            return _employees.ToArray();
+        }
+    }
 }

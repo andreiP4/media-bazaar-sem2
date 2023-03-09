@@ -6,30 +6,40 @@ using System.Threading.Tasks;
 
 namespace DesktopAppMediaBazaar
 {
-	internal class Employee
-	{
-		private int _id;
-		private string _username;
-		private string _password;
-		private string _email;
-		private string _name;
-		private List<ShiftType> _availableShifts;
-		private string _profilePicture;
-		private decimal _salary;
-		private DateOnly _registrationDate;
+    public class Employee
+    {
+        public int Id { get; set; }
+        public string Username { get; set; }
+        public string Password { get; set; }
+        public string Email { get; set; }
+        public string Phone { get; set; }
+        public string Name { get; set; }
+        public decimal Salary { get; set; }
+        public DateTime RegistrationDate { get; set; }
+        public List<ShiftType> AvailableTime { get; set; }
+        public string ProfilePicture { get; set; }
 
-		public Employee(int id, string username, string password, string email, string name, List<ShiftType> availableShifts, string profilePicture, decimal salary)
-		{
-			_id = id;
-			_username = username;
-			_password = password;
-			_email = email;
-			_name = name;
-			_availableShifts = availableShifts;
-			_profilePicture = profilePicture;
-			_salary = salary;
-			_registrationDate = DateOnly.FromDateTime(DateTime.Now);
-		}
-
-	}
+        public Employee(string username, string password, string name)
+        {
+            this.Username = username;
+            this.Password = password;
+            this.Name = name;
+            RegistrationDate = DateTime.Now.Date; // this gives a date AND the time because that's how DateTime works. If we need only date than we can store RegistrationDate as a string
+            AvailableTime = new List<ShiftType>();
+        }
+        public Employee()
+        {
+            
+            AvailableTime = new List<ShiftType>();
+            RegistrationDate = DateTime.Today.Date;// this gives a date AND the time because that's how DateTime works. If we need only date than we can store RegistrationDate as a string
+        }
+        public void AddAvailableTime(ShiftType shiftType)
+        {
+            AvailableTime.Add(shiftType);
+        }
+        public string ToString()
+        {
+            return $"{Id}: {Name} ({Username}) - {Email}";
+        }
+    }
 }
