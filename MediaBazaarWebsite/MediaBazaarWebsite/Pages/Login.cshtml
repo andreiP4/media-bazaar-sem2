@@ -10,12 +10,12 @@
 <form method="post">
     <div class="form-group">
         <div asp-validation-summary="All" class="text-danger"></div>
-        <label for="email">Email:</label>
-        <input type="email" class="form-control" id="email" name="email">
+        <label asp-for="UserModel.Username">Username:</label>
+        <input type="text" asp-for="UserModel.Username">
     </div>
     <div class="form-group">
-        <label for="password">Password:</label>
-        <input type="password" class="form-control" id="password" name="password"> <br />
+        <label asp-for="UserModel.Password">Password:</label>
+        <input type="password" asp-for="UserModel.Password"> <br />
     </div>
     <button type="submit" class="btn btn-dark">Login</button>
 </form>
