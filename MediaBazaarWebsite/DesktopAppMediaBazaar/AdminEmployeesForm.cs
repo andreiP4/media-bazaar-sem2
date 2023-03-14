@@ -34,13 +34,18 @@ namespace DesktopAppMediaBazaar
 
         private void btnEmployeeDetails_Click(object sender, EventArgs e)
         {
-            string[] split = lbxEmployees.SelectedItem.ToString().Split(new char[] {':'});
-            int _index = Convert.ToInt32(split[0]);
-            Employee _employee = _employeeController.GetAll()[_index];
+            if (lbxEmployees.SelectedIndex != -1)
+            {
+                string[] split = lbxEmployees.SelectedItem.ToString().Split(new char[] { ':' });
+                int _index = Convert.ToInt32(split[0]);
+                Employee _employee = _employeeController.GetAll()[_index];
 
-            AdminEmployeeDetails form = new AdminEmployeeDetails(_employeeController, _employee);
-            this.Hide();
-            form.ShowDialog();
+                AdminEmployeeDetails form = new AdminEmployeeDetails(_employeeController, _employee);
+                this.Hide();
+                form.ShowDialog();
+            }
+            else MessageBox.Show("Please select an item!");
+
         }
 
 		private void btnDelete_Click(object sender, EventArgs e)
