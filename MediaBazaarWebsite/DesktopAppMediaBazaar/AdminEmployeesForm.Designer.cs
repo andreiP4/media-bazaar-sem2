@@ -35,6 +35,7 @@
 			this.btnDelete = new System.Windows.Forms.Button();
 			this.btnAdd = new System.Windows.Forms.Button();
 			this.lbxEmployees = new System.Windows.Forms.ListBox();
+			this.btnReset = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
 			// label1
@@ -51,21 +52,22 @@
 			// tbxSearch
 			// 
 			this.tbxSearch.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.tbxSearch.Location = new System.Drawing.Point(106, 59);
+			this.tbxSearch.Location = new System.Drawing.Point(51, 59);
 			this.tbxSearch.Margin = new System.Windows.Forms.Padding(2);
 			this.tbxSearch.Name = "tbxSearch";
-			this.tbxSearch.Size = new System.Drawing.Size(375, 32);
+			this.tbxSearch.Size = new System.Drawing.Size(343, 32);
 			this.tbxSearch.TabIndex = 1;
 			// 
 			// btnSearch
 			// 
-			this.btnSearch.Location = new System.Drawing.Point(484, 59);
+			this.btnSearch.Location = new System.Drawing.Point(415, 62);
 			this.btnSearch.Margin = new System.Windows.Forms.Padding(2);
 			this.btnSearch.Name = "btnSearch";
-			this.btnSearch.Size = new System.Drawing.Size(92, 29);
+			this.btnSearch.Size = new System.Drawing.Size(103, 29);
 			this.btnSearch.TabIndex = 2;
 			this.btnSearch.Text = "Search";
 			this.btnSearch.UseVisualStyleBackColor = true;
+			this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
 			// 
 			// btnEmployeeDetails
 			// 
@@ -110,11 +112,23 @@
 			this.lbxEmployees.Size = new System.Drawing.Size(343, 244);
 			this.lbxEmployees.TabIndex = 6;
 			// 
+			// btnReset
+			// 
+			this.btnReset.Location = new System.Drawing.Point(523, 62);
+			this.btnReset.Margin = new System.Windows.Forms.Padding(2);
+			this.btnReset.Name = "btnReset";
+			this.btnReset.Size = new System.Drawing.Size(103, 29);
+			this.btnReset.TabIndex = 7;
+			this.btnReset.Text = "Clear";
+			this.btnReset.UseVisualStyleBackColor = true;
+			this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+			// 
 			// AdminEmployeesForm
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(662, 391);
+			this.Controls.Add(this.btnReset);
 			this.Controls.Add(this.lbxEmployees);
 			this.Controls.Add(this.btnAdd);
 			this.Controls.Add(this.btnDelete);
@@ -139,5 +153,6 @@
         private Button btnDelete;
         private Button btnAdd;
         private ListBox lbxEmployees;
-    }
+		private Button btnReset;
+	}
 }

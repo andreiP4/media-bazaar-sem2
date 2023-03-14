@@ -51,5 +51,25 @@ namespace DesktopAppMediaBazaar
                 lbxEmployees.Items.Add(employee.ToString());
             
 		}
+
+		private void btnSearch_Click(object sender, EventArgs e)
+		{
+			lbxEmployees.Items.Clear();
+			foreach (Employee employee in _employeeController.GetAll())
+            {
+                if (employee.ToString().ToLower().Contains(tbxSearch.Text.ToLower()))
+					lbxEmployees.Items.Add(employee.ToString());
+			}
+		}
+
+		private void btnReset_Click(object sender, EventArgs e)
+		{
+            tbxSearch.Text = string.Empty;
+			lbxEmployees.Items.Clear();
+			foreach (Employee employee in _employeeController.GetAll())
+			{
+				lbxEmployees.Items.Add(employee.ToString());
+			}
+		}
 	}
 }
