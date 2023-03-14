@@ -34,7 +34,8 @@ namespace DesktopAppMediaBazaar
 
         private void btnEmployeeDetails_Click(object sender, EventArgs e)
         {
-            int _index = lbxEmployees.SelectedIndex;
+            string[] split = lbxEmployees.SelectedItem.ToString().Split(new char[] {':'});
+            int _index = Convert.ToInt32(split[0]);
             Employee _employee = _employeeController.GetAll()[_index];
 
             AdminEmployeeDetails form = new AdminEmployeeDetails(_employeeController, _employee);
