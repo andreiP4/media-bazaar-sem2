@@ -18,7 +18,7 @@ namespace DesktopAppMediaBazaar
 			{
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "INSERT INTO Employee (Id, Username, Password, Name, Email, Phone, ProfilePicture, Salary, HireDate, Role) VALUES (@id, @username, @password, @name, @email, @phone, @profilepicture, @salary, @registrationdate, @role)";
+					string sql = "INSERT INTO Employee (Id, Username, Password, Name, Email, Phone, ProfilePicture, Salary, HireDate, Role) VALUES (@id, @username, @password, @name, @email, @phone, @profilepicture, @salary, @hiredate, @role)";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn)) 
 					{
@@ -30,8 +30,7 @@ namespace DesktopAppMediaBazaar
 						cmd.Parameters.AddWithValue("@phone", employee.Phone);
 						cmd.Parameters.AddWithValue("@profilepicture", "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg");
 						cmd.Parameters.AddWithValue("@salary", employee.Salary);
-						cmd.Parameters.AddWithValue("@registrationdate", employee.HireDate);
-						cmd.Parameters.AddWithValue("@role", "Employee");
+						cmd.Parameters.AddWithValue("@hiredate", employee.HireDate);
 
 						conn.Open();
 						int result = cmd.ExecuteNonQuery();
@@ -75,6 +74,64 @@ namespace DesktopAppMediaBazaar
 			{
 				MessageBox.Show(ex.ToString());
 				return null;
+			}
+		}
+		public void UpdateEmployee(Employee employee)
+		{
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "UPDATE Employee SET Id = @id, Username = @username, Password = @password, Name = @name, Email = @email, Phone = @phone, ProfilePicture = @profilepicture, Salary = @salary, HireDate = @hiredate";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", employee.Id);
+						cmd.Parameters.AddWithValue("@username", employee.Username);
+						cmd.Parameters.AddWithValue("@password", employee.Password);
+						cmd.Parameters.AddWithValue("@name", employee.Name);
+						cmd.Parameters.AddWithValue("@email", employee.Email);
+						cmd.Parameters.AddWithValue("@phone", employee.Phone);
+						cmd.Parameters.AddWithValue("@profilepicture", "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg");
+						cmd.Parameters.AddWithValue("@salary", employee.Salary);
+						cmd.Parameters.AddWithValue("@hiredate", employee.HireDate);
+
+						conn.Open();
+						int result = cmd.ExecuteNonQuery();
+
+						if (result < 0) MessageBox.Show("Error updating data into database");
+					}
+
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.ToString());
+			}
+		}
+
+		public void DeleteEmployee(Employee employee)
+		{
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "DELETE FROM Employee WHERE Id = @id";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", employee.Id);
+
+						conn.Open();
+						int result = cmd.ExecuteNonQuery();
+
+						if (result < 0) MessageBox.Show("Error deleting data from database");
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(ex.ToString());
 			}
 		}
 	}

@@ -28,19 +28,54 @@
         /// </summary>
         private void InitializeComponent()
         {
+			this.textBoxUsername = new System.Windows.Forms.TextBox();
+			this.textBoxPassword = new System.Windows.Forms.TextBox();
+			this.buttonLogin = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
-			// Form1
+			// textBoxUsername
+			// 
+			this.textBoxUsername.Location = new System.Drawing.Point(337, 114);
+			this.textBoxUsername.Name = "textBoxUsername";
+			this.textBoxUsername.Size = new System.Drawing.Size(125, 27);
+			this.textBoxUsername.TabIndex = 0;
+			// 
+			// textBoxPassword
+			// 
+			this.textBoxPassword.Location = new System.Drawing.Point(337, 175);
+			this.textBoxPassword.Name = "textBoxPassword";
+			this.textBoxPassword.Size = new System.Drawing.Size(125, 27);
+			this.textBoxPassword.TabIndex = 1;
+			// 
+			// buttonLogin
+			// 
+			this.buttonLogin.Location = new System.Drawing.Point(337, 239);
+			this.buttonLogin.Name = "buttonLogin";
+			this.buttonLogin.Size = new System.Drawing.Size(125, 27);
+			this.buttonLogin.TabIndex = 2;
+			this.buttonLogin.Text = "Login";
+			this.buttonLogin.UseVisualStyleBackColor = true;
+			this.buttonLogin.Click += new System.EventHandler(this.buttonLogin_Click);
+			// 
+			// LoginForm
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(800, 450);
-			this.Name = "Form1";
+			this.Controls.Add(this.buttonLogin);
+			this.Controls.Add(this.textBoxPassword);
+			this.Controls.Add(this.textBoxUsername);
+			this.Name = "LoginForm";
 			this.Text = "Form1";
 			this.ResumeLayout(false);
+			this.PerformLayout();
 
         }
 
-        #endregion
-    }
+		#endregion
+
+		private TextBox textBoxUsername;
+		private TextBox textBoxPassword;
+		private Button buttonLogin;
+	}
 }
