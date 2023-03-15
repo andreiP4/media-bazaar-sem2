@@ -14,6 +14,7 @@ namespace DesktopAppMediaBazaar
     {
         EmployeeController _employeeController;
         Employee _employee;
+        DBHelper _dbHelper;
         public AdminEmployeeDetails(EmployeeController employeeController, Employee employee)
         {
             InitializeComponent();
@@ -36,7 +37,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnBack_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_employeeController);
+			AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _dbHelper);
             this.Hide();
             form.ShowDialog();
 		}
@@ -64,7 +65,7 @@ namespace DesktopAppMediaBazaar
                     _employee.AvailableTime.Add(ShiftType.Evening);
             }
 
-            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController);
+            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _dbHelper);
 			this.Hide();
 			form.ShowDialog();
 		}

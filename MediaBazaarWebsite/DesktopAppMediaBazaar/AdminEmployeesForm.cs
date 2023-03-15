@@ -13,10 +13,12 @@ namespace DesktopAppMediaBazaar
     public partial class AdminEmployeesForm : Form
     {
         EmployeeController _employeeController;
-        public AdminEmployeesForm(EmployeeController employeeController)
+        DBHelper _dbHelper;
+        public AdminEmployeesForm(EmployeeController employeeController, DBHelper dbHelper)
         {
             InitializeComponent();
             _employeeController = employeeController;
+            _dbHelper = dbHelper;
 
             foreach (Employee employee in _employeeController.GetAll())
             {
@@ -27,7 +29,7 @@ namespace DesktopAppMediaBazaar
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            AdminAddingEmployeeForm form = new AdminAddingEmployeeForm(_employeeController);
+            AdminAddingEmployeeForm form = new AdminAddingEmployeeForm(_employeeController, _dbHelper);
             this.Hide();
             form.ShowDialog();
         }

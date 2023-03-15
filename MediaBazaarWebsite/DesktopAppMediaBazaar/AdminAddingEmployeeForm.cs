@@ -3,11 +3,13 @@
     public partial class AdminAddingEmployeeForm : Form
     {
         EmployeeController _employeeController;
+        DBHelper _dbHelper;
         private static int _employeeId = 0;
-        public AdminAddingEmployeeForm(EmployeeController employeeController)
+        public AdminAddingEmployeeForm(EmployeeController employeeController, DBHelper dbHelper)
         {
             InitializeComponent();
             _employeeController = employeeController;
+            _dbHelper = dbHelper;
         }
 
         private void btnCreate_Click(object sender, EventArgs e)
@@ -63,16 +65,17 @@
 			}
 
 			_employeeController.AddEmployee(employee);
+            _dbHelper.CreateEmployee(employee);
             MessageBox.Show("Employee has been added successfully");
 
-            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController);
+            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _dbHelper);
             this.Hide();
             form.ShowDialog();
         }
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController);
+            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _dbHelper);
             this.Hide();
             form.ShowDialog();
         }

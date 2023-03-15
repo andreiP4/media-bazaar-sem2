@@ -25,13 +25,10 @@ namespace DesktopAppMediaBazaar
             Username = username;
             Password = password;
             Name = name;
+            Email = string.Empty;
+            Phone = string.Empty;
             RegistrationDate = DateTime.Now.Date; // this gives a date AND the time because that's how DateTime works. If we need only date than we can store RegistrationDate as a string
             AvailableTime = new List<ShiftType>();
-        }
-        public Employee()
-        {
-            AvailableTime = new List<ShiftType>();
-            RegistrationDate = DateTime.Today.Date;// this gives a date AND the time because that's how DateTime works. If we need only date than we can store RegistrationDate as a string
         }
         public void AddAvailableTime(ShiftType shiftType)
         {
@@ -39,7 +36,9 @@ namespace DesktopAppMediaBazaar
         }
         public string ToString()
         {
-            return $"{Id}: {Name} ({Username}) - {Email}";
-        }
+            if (Email != string.Empty)
+                return $"{Id}: {Name} ({Username}) - {Email}";
+			return $"{Id}: {Name} ({Username})";
+		}
     }
 }
