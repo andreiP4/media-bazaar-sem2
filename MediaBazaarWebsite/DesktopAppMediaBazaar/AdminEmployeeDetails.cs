@@ -24,7 +24,7 @@ namespace DesktopAppMediaBazaar
             tbxName.Text = _employee.Name;
             tbxEmail.Text = _employee.Email;
             tbxUsername.Text = _employee.Username;
-            lblResistrationDate.Text = _employee.RegistrationDate.ToString();
+            lblResistrationDate.Text = _employee.HireDate.ToString();
             numUpDownSalary.Value = _employee.Salary;
             
             if (_employee.AvailableTime.Contains(ShiftType.Morning))

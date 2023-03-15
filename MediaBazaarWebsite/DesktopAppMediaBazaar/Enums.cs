@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DesktopAppMediaBazaar
 {
-	enum ItemType
+	public enum ItemType
 	{
 		Phone,
 		PhoneAccessory,
@@ -64,6 +64,13 @@ namespace DesktopAppMediaBazaar
 		DeepFryer,
 		AirFryer,
 		Steamers
+	}
+
+	public enum ShiftType
+	{
+		Morning,
+		Afternoon,
+		Evening
 	}
 
 }
