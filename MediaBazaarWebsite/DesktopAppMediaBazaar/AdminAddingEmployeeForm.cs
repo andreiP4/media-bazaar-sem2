@@ -3,10 +3,12 @@
     public partial class AdminAddingEmployeeForm : Form
     {
         EmployeeController _employeeController;
-        public AdminAddingEmployeeForm(EmployeeController employeeController)
+        ShiftController _shiftController;
+        public AdminAddingEmployeeForm(EmployeeController employeeController, ShiftController shiftController)
         {
             InitializeComponent();
             _employeeController = employeeController;
+            _shiftController = shiftController;
         }
 
         private void btnCreate_Click(object sender, EventArgs e)
@@ -54,14 +56,14 @@
             _employeeController.AddEmployee(employee);
             MessageBox.Show("Employee has been added successfully");
 
-            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController);
+            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _shiftController);
             this.Hide();
             form.ShowDialog();
         }
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController);
+            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _shiftController);
             this.Hide();
             form.ShowDialog();
         }

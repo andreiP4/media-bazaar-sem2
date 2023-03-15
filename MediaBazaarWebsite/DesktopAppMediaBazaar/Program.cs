@@ -11,8 +11,10 @@ namespace DesktopAppMediaBazaar
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+
             EmployeeController _employeeController = new EmployeeController();
-            Application.Run(new AdminEmployeesForm(_employeeController));
+            ShiftController _shiftController = new ShiftController();
+            Application.Run(new AdminEmployeesForm(_employeeController, _shiftController));
         }
     }
 }

@@ -6,24 +6,44 @@ using System.Threading.Tasks;
 
 namespace DesktopAppMediaBazaar
 {
-	internal class Shift
+	public class Shift
 	{
-		private DateTime _startTime;
-		private DateTime _endTime;
+		private int _id;
+		private static int _idSeeder = 0;
 		private Employee _employee;
-		private ShiftType _shiftType;
+		private List<ShiftType> _shiftTypes;
+		private DateOnly _date;
 
-		public Shift(DateTime startTime, DateTime endTime, Employee employee, ShiftType shiftType)
+        public Shift()
+        {
+            _id = _idSeeder++;
+			_shiftTypes = new List<ShiftType>();
+        }
+  //      public Shift(Employee employee, ShiftType shiftType, DateOnly date)
+		//{
+		//	_id = _idSeeder++;
+		//	_employee = employee;
+		//	_shiftType = shiftType;
+		//	_date = date;
+		//}
+
+		public Employee Employee { get; set; }
+		public DateOnly Date { get; set; }
+		public int Id { get; set; }
+
+		public void AddShiftType(ShiftType shiftType)
 		{
-			_startTime = startTime;
-			_endTime = endTime;
-			_employee = employee;
-			_shiftType = shiftType;
+			_shiftTypes.Add(shiftType);
 		}
-
-		public Employee Employee
+		public ShiftType[] GetAllShiftTypes()
 		{
-			get;
+			return _shiftTypes.ToArray();
+		}
+		public override string ToString()
+		{
+			string shiftTypes = String.Join(", ", _shiftTypes.ToArray());
+
+			return $"{Id}: {Employee.Name} on {Date} in the {shiftTypes}";
 		}
 	}
 }
