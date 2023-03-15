@@ -46,19 +46,19 @@ namespace DesktopAppMediaBazaar
 
             if (clbShiftTypes.GetItemCheckState(0) == CheckState.Checked)
             {
-                _newShift.AddShiftType(ShiftType.morning);
+                _newShift.ShiftType = ShiftType.morning;
             }
             if (clbShiftTypes.GetItemCheckState(1) == CheckState.Checked)
             {
-                _newShift.AddShiftType(ShiftType.afternoon);
+                _newShift.ShiftType = ShiftType.afternoon;
             }
             if (clbShiftTypes.GetItemCheckState(2) == CheckState.Checked)
             {
-                _newShift.AddShiftType(ShiftType.evening);
+                _newShift.ShiftType = ShiftType.evening;
             }
-            if (clbShiftTypes.CheckedItems.Count == clbShiftTypes.Items.Count)
+            if (clbShiftTypes.CheckedItems.Count == 2 || clbShiftTypes.CheckedItems.Count == 3)
             {
-                MessageBox.Show("It is not possible to select three shifts for one employee!");
+                MessageBox.Show("It is not possible to select more than one type for the shift!");
                 return;
             }
             if (clbShiftTypes.CheckedItems.Count == 0)
