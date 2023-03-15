@@ -12,10 +12,11 @@ namespace DesktopAppMediaBazaar
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            EmployeeController _employeeController = new EmployeeController();
-            DBHelper _dbHelper = new DBHelper();
+            //EmployeeController _employeeController = new EmployeeController();
+            //DBHelper _dbHelper = new DBHelper();
 
-            Application.Run(new AdminEmployeesForm(_employeeController, _dbHelper));
+            //Application.Run(new AdminEmployeesForm(_employeeController, _dbHelper));
+            Application.Run(new LogIn());
         }
     }
 }
