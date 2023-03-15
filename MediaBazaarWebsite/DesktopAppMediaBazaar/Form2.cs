@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DesktopAppMediaBazaar
+{
+    public partial class Schedule_admin : Form
+    {
+        public Schedule_admin()
+        {
+            InitializeComponent();
+        }
+    }
+}
