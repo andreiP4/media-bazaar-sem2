@@ -68,6 +68,7 @@ namespace DesktopAppMediaBazaar
 							ShiftType shift1, shift2;
 							Enum.TryParse<ShiftType>(dr[6].ToString(), true, out shift1);
 							Enum.TryParse<ShiftType>(dr[7].ToString(), true, out shift2);
+
 							employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[3].ToString(), dr[4].ToString(), dr[5].ToString(), Convert.ToDecimal(dr[9]), shift1, shift2));
 						}
 					}

@@ -28,6 +28,7 @@
                 MessageBox.Show("Name, username and password cannot be empty!");
                 return;
             }
+
 			Employee employee = new Employee( _username, _password, _name, _email, _phone, _salary);
 
 			if (cklMorning.Checked == true && cklAfternoon.Checked == true && cklEvening.Checked == true)
