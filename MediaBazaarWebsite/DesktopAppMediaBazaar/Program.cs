@@ -12,9 +12,7 @@ namespace DesktopAppMediaBazaar
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            EmployeeController _employeeController = new EmployeeController();
-            ShiftController _shiftController = new ShiftController();
-            Application.Run(new AdminEmployeesForm(_employeeController, _shiftController));
+            Application.Run(new LoginForm());
         }
     }
 }
