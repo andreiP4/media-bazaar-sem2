@@ -5,6 +5,9 @@ namespace MediaBazaarWebsite.Pages
 {
     public class HomeModel : PageModel
     {
+        public HomeModel()
+        {
+        }
         public void OnGet()
         {
         }

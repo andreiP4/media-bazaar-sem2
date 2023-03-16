@@ -8,36 +8,31 @@ namespace MediaBazaarWebsite.Pages
     public class LoginModel : PageModel
     {
         [BindProperty]
-        public User UserModel { get; set; }
+        public Employee employee { get; set; }
 
-        // Define a list of users
-        private readonly List<User> _users = new List<User>
+        private EmployeeController _employeeController = new EmployeeController();
+        public LoginModel()
         {
-            new User { Username = "test1", Password = "123" },
-            new User { Username = "test2", Password = "456" },
-            new User { Username = "test3", Password = "789" },
-            new User { Username = "test4", Password = "qwerty"},
-            new User { Username = "test5", Password = "password"}
-        };
+			_employeeController.AddEmployee(new Employee("test1", "123", "Ida"));
+            _employeeController.AddEmployee(new Employee("test2", "123", "Cata"));
+            _employeeController.AddEmployee(new Employee("test3", "123", "Andrei"));
+            _employeeController.AddEmployee(new Employee("test4", "123", "Leon"));
+        }
 
         public IActionResult OnPost()
         {
-            // Check if the email and password match any of the users in the list
-            foreach (var user in _users)
+
+            bool isLoggedIn = _employeeController.Login(employee.Username, employee.Password);
+            if (isLoggedIn)
             {
-                if (user.Username == UserModel.Username && user.Password == UserModel.Password)
-                {
-                    // If a matching user is found, set a cookie indicating that the user is logged in
-                    Response.Cookies.Append("LoggedIn", "true");
-
-                    // Redirect to the home page
-                    return RedirectToPage("/Index");
-                }
+                return RedirectToPage("Index");
             }
-
-            // If no matching user is found, show an error message
-            ModelState.AddModelError("", "Invalid username or password");
-            return Page();
+            else
+            {
+                string message = "Invalid login, please try again";
+                ViewData["Message"] = message;
+            }
+            return null;
         }
     }
 }

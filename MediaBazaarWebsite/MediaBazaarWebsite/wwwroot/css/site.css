@@ -20,3 +20,16 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+#grad {
+    background: rgb(2,0,36);
+    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,105,121,1) 0%, rgba(9,16,125,1) 100%, rgba(140,21,98,1) 100%, rgba(16,190,237,1) 100%, rgba(171,0,255,1) 100%);
+}
+
+#panel_login {
+    background-color: white;
+    border-radius: 8px;
+}
+.inputs {
+    padding: 10px;
+}
