@@ -37,9 +37,9 @@ namespace MediaBazaarWebsite.Pages
         {
             AvailableTime.Add(shiftType);
         }
-        public string ToString()
+        public override string ToString()
         {
-            return $"{Id}: {Name} ({Username}) - {Email}";
+            return $"{Id}: {Name} ({Username})";
         }
     }
 }

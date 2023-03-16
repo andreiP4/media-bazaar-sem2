@@ -11,10 +11,9 @@ namespace MediaBazaarWebsite.Pages
         public Employee employee { get; set; }
 
         private EmployeeController _employeeController = new EmployeeController();
-
-        public void OnGet()
+        public LoginModel()
         {
-            _employeeController.AddEmployee(new Employee("test1", "123", "Ida"));
+			_employeeController.AddEmployee(new Employee("test1", "123", "Ida"));
             _employeeController.AddEmployee(new Employee("test2", "123", "Cata"));
             _employeeController.AddEmployee(new Employee("test3", "123", "Andrei"));
             _employeeController.AddEmployee(new Employee("test4", "123", "Leon"));
@@ -22,21 +21,18 @@ namespace MediaBazaarWebsite.Pages
 
         public IActionResult OnPost()
         {
-            foreach (var emp in _employeeController.GetAll())
+
+            bool isLoggedIn = _employeeController.Login(employee.Username, employee.Password);
+            if (isLoggedIn)
             {
-                if (emp.Username == employee.Username && emp.Password == employee.Password)
-                {
-                    //// If a matching user is found, set a cookie indicating that the user is logged in
-                    //Response.Cookies.Append("LoggedIn", "true");
-
-                    // Redirect to the home page
-                    return RedirectToPage("/Index");
-                }
+                return RedirectToPage("Index");
             }
-
-            // If no matching user is found, show an error message
-            ModelState.AddModelError("", "Invalid username or password");
-            return Page();
+            else
+            {
+                string message = "Invalid login, please try again";
+                ViewData["Message"] = message;
+            }
+            return null;
         }
     }
 }
