@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
+using System.Security.Cryptography;
 
 namespace DesktopAppMediaBazaar
 {
@@ -18,16 +19,17 @@ namespace DesktopAppMediaBazaar
 			{
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "INSERT INTO Employee (Id, Username, Password, Name, Email, Phone, ProfilePicture, Salary, HireDate, Role) VALUES (@id, @username, @password, @name, @email, @phone, @profilepicture, @salary, @hiredate, @role)";
+					string sql = "INSERT INTO Employee (Username, Password, Name, Email, Phone, AvailableShift1, AvailableShift2, ProfilePicture, Salary, HireDate) VALUES (@username, @password, @name, @email, @phone, @availableShift1, @availableShift2, @profilepicture, @salary, @hiredate)";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn)) 
 					{
-						cmd.Parameters.AddWithValue("@id", employee.Id);
 						cmd.Parameters.AddWithValue("@username", employee.Username);
 						cmd.Parameters.AddWithValue("@password", employee.Password);
 						cmd.Parameters.AddWithValue("@name", employee.Name);
 						cmd.Parameters.AddWithValue("@email", employee.Email);
 						cmd.Parameters.AddWithValue("@phone", employee.Phone);
+						cmd.Parameters.AddWithValue("@availableShift1", employee.AvailableShift1.ToString());
+						cmd.Parameters.AddWithValue("@availableShift2", employee.AvailableShift2.ToString());
 						cmd.Parameters.AddWithValue("@profilepicture", "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg");
 						cmd.Parameters.AddWithValue("@salary", employee.Salary);
 						cmd.Parameters.AddWithValue("@hiredate", employee.HireDate);
@@ -63,7 +65,10 @@ namespace DesktopAppMediaBazaar
 
 						while(dr.Read())
 						{
-							employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[3].ToString(), Convert.ToDecimal(dr[4]), (ShiftType)dr[5], (ShiftType)dr[6]));
+							ShiftType shift1, shift2;
+							Enum.TryParse<ShiftType>(dr[6].ToString(), true, out shift1);
+							Enum.TryParse<ShiftType>(dr[7].ToString(), true, out shift2);
+							employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[3].ToString(), dr[4].ToString(), dr[5].ToString(), Convert.ToDecimal(dr[9]), shift1, shift2));
 						}
 					}
 
@@ -82,16 +87,17 @@ namespace DesktopAppMediaBazaar
 			{
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "UPDATE Employee SET Id = @id, Username = @username, Password = @password, Name = @name, Email = @email, Phone = @phone, ProfilePicture = @profilepicture, Salary = @salary, HireDate = @hiredate";
+					string sql = "UPDATE Employee SET Username = @username, Password = @password, Name = @name, Email = @email, Phone = @phone, AvailableShift1 = @availableShift1, AvailableShift2 = @availableShift2, ProfilePicture = @profilepicture, Salary = @salary, HireDate = @hiredate";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
-						cmd.Parameters.AddWithValue("@id", employee.Id);
 						cmd.Parameters.AddWithValue("@username", employee.Username);
 						cmd.Parameters.AddWithValue("@password", employee.Password);
 						cmd.Parameters.AddWithValue("@name", employee.Name);
 						cmd.Parameters.AddWithValue("@email", employee.Email);
 						cmd.Parameters.AddWithValue("@phone", employee.Phone);
+						cmd.Parameters.AddWithValue("@availableShift1", employee.AvailableShift1.ToString());
+						cmd.Parameters.AddWithValue("@availableShift2", employee.AvailableShift2.ToString());
 						cmd.Parameters.AddWithValue("@profilepicture", "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg");
 						cmd.Parameters.AddWithValue("@salary", employee.Salary);
 						cmd.Parameters.AddWithValue("@hiredate", employee.HireDate);

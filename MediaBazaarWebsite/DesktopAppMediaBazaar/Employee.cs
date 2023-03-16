@@ -15,34 +15,56 @@ namespace DesktopAppMediaBazaar
         public string ?Email { get; private set; }
         public string ?Phone { get; private set; }
         public decimal Salary { get; private set; }
-        public DateOnly HireDate { get; private set; }
-        //public List<ShiftType> AvailableTime { get; set; }
+        public DateTime HireDate { get; private set; }
         public ShiftType ?AvailableShift1 { get; private set; }
         public ShiftType ?AvailableShift2 { get; private set; }
         public string ProfilePicture { get; private set; }
 
-        public Employee(int id, string username, string password, string name, decimal salary, ShiftType availableShift1, ShiftType availableShift2)
+        public Employee(string username, string password, string name, string email, string phone, decimal salary)
         {
-            Id = id;
             Username = username;
             Password = password;
             Name = name;
-            Email = null;
-            Phone = null;
+            Email = email;
+            Phone = phone;
             Salary = salary;
-            HireDate = DateOnly.FromDateTime(DateTime.Now);
+			HireDate = DateTime.Now;
+			ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
+		}
+
+        public Employee(int id, string username, string password, string name, string email, string phone, decimal salary, ShiftType availableShift1, ShiftType availableShift2)
+		{
+			Id = id;
+			Username = username;
+			Password = password;
+			Name = name;
+			Email = email;
+			Phone = phone;
+			Salary = salary;
             AvailableShift1 = availableShift1;
             AvailableShift2 = availableShift2;
-            ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
-
-
-			//AvailableTime = new List<ShiftType>();
+			ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
 		}
-        public void AddAvailableTime(ShiftType shiftType)
-        {
 
-            //AvailableTime.Add(shiftType);
+        public void ChangeDetails(string name, string username, string email, decimal salary)
+        {
+            Name = name;
+            Username = username;
+            Email = email;
+            Salary = salary;
         }
+
+		public void SetAvailableShifts(ShiftType shiftType1, ShiftType shiftType2)
+        {
+            AvailableShift1 = shiftType1;
+            AvailableShift2 = shiftType2;
+        }
+
+        public void SetShift(ShiftType shiftType)
+        {
+            AvailableShift1 = shiftType;
+        }
+
         public override string ToString()
         {
             if (Email != string.Empty)

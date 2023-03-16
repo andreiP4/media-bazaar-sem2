@@ -15,6 +15,7 @@ namespace DesktopAppMediaBazaar
         EmployeeController _employeeController;
         Employee _employee;
         DBHelper _dbHelper;
+
         public AdminEmployeeDetails(EmployeeController employeeController, Employee employee)
         {
             InitializeComponent();
@@ -27,12 +28,18 @@ namespace DesktopAppMediaBazaar
             lblResistrationDate.Text = _employee.HireDate.ToString();
             numUpDownSalary.Value = _employee.Salary;
             
-            if (_employee.AvailableTime.Contains(ShiftType.Morning))
+            if (_employee.AvailableShift1 == ShiftType.Morning || _employee.AvailableShift2 == ShiftType.Morning)
+            {
                 cklMorning.Checked = true;
-            if (_employee.AvailableTime.Contains(ShiftType.Afternoon))
-                cklAfternoon.Checked = true;
-            if (_employee.AvailableTime.Contains(ShiftType.Evening))
-                cklEvening.Checked = true;
+            }
+			if (_employee.AvailableShift1 == ShiftType.Afternoon || _employee.AvailableShift2 == ShiftType.Afternoon)
+			{
+				cklAfternoon.Checked = true;
+			}
+			if (_employee.AvailableShift1 == ShiftType.Evening || _employee.AvailableShift2 == ShiftType.Evening)
+			{
+				cklEvening.Checked = true;
+			}
 		}
 
 		private void btnBack_Click(object sender, EventArgs e)
@@ -44,10 +51,12 @@ namespace DesktopAppMediaBazaar
 
 		private void btnSave_Click(object sender, EventArgs e)
 		{
-            _employee.Name = tbxName.Text;
-            _employee.Username = tbxUsername.Text;
-            _employee.Email = tbxEmail.Text;
-            _employee.Salary = numUpDownSalary.Value;
+            string name = tbxName.Text;
+            string username = tbxUsername.Text;
+            string email = tbxEmail.Text;
+            decimal salary = numUpDownSalary.Value;
+
+            _employee.ChangeDetails(name, username, email, salary);
 
             if (cklMorning.Checked == true && cklAfternoon.Checked == true && cklEvening.Checked == true)
             {
@@ -56,14 +65,15 @@ namespace DesktopAppMediaBazaar
             }
             else
             {
-                _employee.AvailableTime.Clear();
-                if (cklMorning.Checked == true)
-                    _employee.AvailableTime.Add(ShiftType.Morning);
-                if (cklAfternoon.Checked == true)
-                    _employee.AvailableTime.Add(ShiftType.Afternoon);
-                if (cklEvening.Checked == true)
-                    _employee.AvailableTime.Add(ShiftType.Evening);
-            }
+                if (cklMorning.Checked == true && cklAfternoon.Checked == true)
+                    _employee.SetAvailableShifts(ShiftType.Morning, ShiftType.Afternoon);
+
+                if (cklMorning.Checked == true && cklEvening.Checked == true)
+                    _employee.SetAvailableShifts(ShiftType.Morning, ShiftType.Evening);
+
+                if (cklEvening.Checked == true && cklAfternoon.Checked == true)
+                    _employee.SetAvailableShifts(ShiftType.Afternoon, ShiftType.Evening);
+			}
 
             AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _dbHelper);
 			this.Hide();

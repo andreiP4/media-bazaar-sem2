@@ -21,7 +21,7 @@ namespace DesktopAppMediaBazaar
             _employeeController = employeeController;
             _dbHelper = dbHelper;
 
-            foreach (Employee employee in _employeeController.GetAll())
+            foreach (Employee employee in _dbHelper.ReadEmployees())
             {
                 lbxEmployees.Items.Add(employee.ToString());
             }
@@ -40,8 +40,10 @@ namespace DesktopAppMediaBazaar
             if (lbxEmployees.SelectedIndex != -1)
             {
                 string[] split = lbxEmployees.SelectedItem.ToString().Split(new char[] { ':' });
+                
                 int _index = Convert.ToInt32(split[0]);
-                Employee _employee = _employeeController.GetAll()[_index];
+
+                Employee _employee = _employeeController.Get(_index);
 
                 AdminEmployeeDetails form = new AdminEmployeeDetails(_employeeController, _employee);
                 this.Hide();
