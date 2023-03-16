@@ -25,5 +25,14 @@ namespace DesktopAppMediaBazaar
         {
             return _employees.ToArray();
         }
+
+        public Employee Get(int id) 
+        {
+            foreach (Employee employee in GetAll())
+            {
+                if (employee.Id == id) return employee;
+            }
+            return null;
+        }
     }
 }

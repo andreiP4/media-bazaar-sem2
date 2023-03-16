@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace DesktopAppMediaBazaar
 {
-    public enum ShiftType
-    {
-        morning,
-        afternoon,
-        evening
-    }
+	public enum ShiftType
+	{
+		Morning,
+		Afternoon,
+		Evening
+	}
 }

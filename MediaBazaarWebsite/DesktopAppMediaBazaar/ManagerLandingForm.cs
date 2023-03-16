@@ -13,12 +13,13 @@ namespace DesktopAppMediaBazaar
 	public partial class ManagerLandingForm : Form
 	{
 		UserController _userController;
-		public ManagerLandingForm(UserController userController)
+		DBHelper _dbHelper;
+		public ManagerLandingForm(UserController userController, DBHelper dbHelper)
 		{
 			InitializeComponent();
 			_userController = userController;
 			labelWelcome.Text = "Welcome, " + _userController.LoggedInUser.Username + "!";
-
+			_dbHelper = dbHelper;
 		}
 	}
 }

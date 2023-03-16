@@ -8,38 +8,68 @@ namespace DesktopAppMediaBazaar
 {
     public class Employee
     {
-        public int Id { get; set; }
-        public string Username { get; set; }
-        public string Password { get; set; }
-        public string Email { get; set; }
-        public string Phone { get; set; }
-        public string Name { get; set; }
-        public decimal Salary { get; set; }
-        public DateTime RegistrationDate { get; set; }
-        public List<ShiftType> AvailableTime { get; set; }
-        public string ProfilePicture { get; set; }
+        public int Id { get; private set; }
+        public string Username { get; private set; }
+        public string Password { get; private set; }
+        public string Name { get; private set; }
+        public string ?Email { get; private set; }
+        public string ?Phone { get; private set; }
+        public decimal Salary { get; private set; }
+        public DateTime HireDate { get; private set; }
+        public ShiftType ?AvailableShift1 { get; private set; }
+        public ShiftType ?AvailableShift2 { get; private set; }
+        public string ProfilePicture { get; private set; }
 
-        public Employee(string username, string password, string name)
+        public Employee(string username, string password, string name, string email, string phone, decimal salary)
         {
-            this.Username = username;
-            this.Password = password;
-            this.Name = name;
-            RegistrationDate = DateTime.Now.Date; // this gives a date AND the time because that's how DateTime works. If we need only date than we can store RegistrationDate as a string
-            AvailableTime = new List<ShiftType>();
-        }
-        public Employee()
+            Username = username;
+            Password = password;
+            Name = name;
+            Email = email;
+            Phone = phone;
+            Salary = salary;
+			HireDate = DateTime.Now;
+			ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
+		}
+
+        public Employee(int id, string username, string password, string name, string email, string phone, decimal salary, ShiftType availableShift1, ShiftType availableShift2)
+		{
+			Id = id;
+			Username = username;
+			Password = password;
+			Name = name;
+			Email = email;
+			Phone = phone;
+			Salary = salary;
+            AvailableShift1 = availableShift1;
+            AvailableShift2 = availableShift2;
+			ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
+		}
+
+        public void ChangeDetails(string name, string username, string email, decimal salary)
         {
-            
-            AvailableTime = new List<ShiftType>();
-            RegistrationDate = DateTime.Today.Date;// this gives a date AND the time because that's how DateTime works. If we need only date than we can store RegistrationDate as a string
+            Name = name;
+            Username = username;
+            Email = email;
+            Salary = salary;
         }
-        public void AddAvailableTime(ShiftType shiftType)
+
+		public void SetAvailableShifts(ShiftType shiftType1, ShiftType shiftType2)
         {
-            AvailableTime.Add(shiftType);
+            AvailableShift1 = shiftType1;
+            AvailableShift2 = shiftType2;
         }
+
+        public void SetShift(ShiftType shiftType)
+        {
+            AvailableShift1 = shiftType;
+        }
+
         public override string ToString()
         {
-            return $"{Id}: {Name} ({Username})";
-        }
+            if (Email != string.Empty)
+                return $"{Id}: {Name} ({Username}) - {Email}";
+			return $"{Id}: {Name} ({Username})";
+		}
     }
 }

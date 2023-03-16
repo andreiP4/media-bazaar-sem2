@@ -14,11 +14,13 @@ namespace DesktopAppMediaBazaar
     {
         EmployeeController _employeeController;
         ShiftController _shiftController;
-        public AdminAddingShiftForm(EmployeeController empController, ShiftController shiftController)
+        DBHelper _dbHelper;
+        public AdminAddingShiftForm(EmployeeController empController, ShiftController shiftController, DBHelper dbHelper)
         {
             InitializeComponent();
             _employeeController = empController;
             _shiftController = shiftController;
+            _dbHelper = dbHelper;
 
             foreach (var emp in _employeeController.GetAll())
             {
@@ -46,15 +48,15 @@ namespace DesktopAppMediaBazaar
 
             if (clbShiftTypes.GetItemCheckState(0) == CheckState.Checked)
             {
-                _newShift.ShiftType = ShiftType.morning;
+                _newShift.ShiftType = ShiftType.Morning;
             }
             if (clbShiftTypes.GetItemCheckState(1) == CheckState.Checked)
             {
-                _newShift.ShiftType = ShiftType.afternoon;
+                _newShift.ShiftType = ShiftType.Afternoon;
             }
             if (clbShiftTypes.GetItemCheckState(2) == CheckState.Checked)
             {
-                _newShift.ShiftType = ShiftType.evening;
+                _newShift.ShiftType = ShiftType.Evening;
             }
             if (clbShiftTypes.CheckedItems.Count == 2 || clbShiftTypes.CheckedItems.Count == 3)
             {
@@ -82,14 +84,14 @@ namespace DesktopAppMediaBazaar
             _shiftController.AddShift(_newShift);
             MessageBox.Show("The shift has been created successfully!");
 
-            AdminShiftsForm form = new AdminShiftsForm(_employeeController, _shiftController);
+            AdminShiftsForm form = new AdminShiftsForm(_employeeController, _shiftController, _dbHelper);
             this.Hide();
             form.ShowDialog();
         }
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            AdminShiftsForm form = new AdminShiftsForm(_employeeController, _shiftController);
+            AdminShiftsForm form = new AdminShiftsForm(_employeeController, _shiftController, _dbHelper);
             this.Hide();
             form.ShowDialog();
         }
