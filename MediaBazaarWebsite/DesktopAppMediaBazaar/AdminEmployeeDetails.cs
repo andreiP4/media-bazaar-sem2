@@ -17,41 +17,42 @@ namespace DesktopAppMediaBazaar
         DBHelper _dbHelper;
         ShiftController _shiftController;
 
-        public AdminEmployeeDetails(EmployeeController employeeController, Employee employee)
+        public AdminEmployeeDetails(EmployeeController employeeController, Employee employee, DBHelper dbhelper)
         {
             InitializeComponent();
             _employeeController = employeeController;
             _employee = employee;
+            _dbHelper = dbhelper;
 
             tbxName.Text = _employee.Name;
             tbxEmail.Text = _employee.Email;
             tbxUsername.Text = _employee.Username;
             lblResistrationDate.Text = _employee.HireDate.ToString();
             numUpDownSalary.Value = _employee.Salary;
-            
+
             if (_employee.AvailableShift1 == ShiftType.Morning || _employee.AvailableShift2 == ShiftType.Morning)
             {
                 cklMorning.Checked = true;
             }
-			if (_employee.AvailableShift1 == ShiftType.Afternoon || _employee.AvailableShift2 == ShiftType.Afternoon)
-			{
-				cklAfternoon.Checked = true;
-			}
-			if (_employee.AvailableShift1 == ShiftType.Evening || _employee.AvailableShift2 == ShiftType.Evening)
-			{
-				cklEvening.Checked = true;
-			}
-		}
+            if (_employee.AvailableShift1 == ShiftType.Afternoon || _employee.AvailableShift2 == ShiftType.Afternoon)
+            {
+                cklAfternoon.Checked = true;
+            }
+            if (_employee.AvailableShift1 == ShiftType.Evening || _employee.AvailableShift2 == ShiftType.Evening)
+            {
+                cklEvening.Checked = true;
+            }
+        }
 
-		private void btnBack_Click(object sender, EventArgs e)
-		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _shiftController, _dbHelper);
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _shiftController, _dbHelper);
             this.Hide();
             form.ShowDialog();
-		}
+        }
 
-		private void btnSave_Click(object sender, EventArgs e)
-		{
+        private void btnSave_Click(object sender, EventArgs e)
+        {
             string name = tbxName.Text;
             string username = tbxUsername.Text;
             string email = tbxEmail.Text;
@@ -74,11 +75,11 @@ namespace DesktopAppMediaBazaar
 
                 if (cklEvening.Checked == true && cklAfternoon.Checked == true)
                     _employee.SetAvailableShifts(ShiftType.Afternoon, ShiftType.Evening);
-			}
+            }
 
             AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _shiftController, _dbHelper);
-			this.Hide();
-			form.ShowDialog();
-		}
-	}
+            this.Hide();
+            form.ShowDialog();
+        }
+    }
 }

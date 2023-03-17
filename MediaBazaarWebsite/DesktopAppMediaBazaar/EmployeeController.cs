@@ -13,6 +13,10 @@ namespace DesktopAppMediaBazaar
         {
             _employees = new List<Employee>();
         }
+        public void ClearEmployees()
+        {
+            _employees.Clear();
+        }
         public void AddEmployee(Employee employee)
         {
             _employees.Add(employee);

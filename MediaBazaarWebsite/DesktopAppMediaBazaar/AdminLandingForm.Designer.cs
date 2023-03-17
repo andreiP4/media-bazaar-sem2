@@ -31,50 +31,69 @@
 			labelWelcome = new Label();
 			btnEmployees = new Button();
 			btnShifts = new Button();
+			panel1 = new Panel();
+			panel1.SuspendLayout();
 			SuspendLayout();
 			// 
 			// labelWelcome
 			// 
 			labelWelcome.AutoSize = true;
-			labelWelcome.Font = new Font("Segoe UI", 19F, FontStyle.Regular, GraphicsUnit.Point);
-			labelWelcome.Location = new Point(82, 220);
+			labelWelcome.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
+			labelWelcome.Location = new Point(553, 137);
 			labelWelcome.Name = "labelWelcome";
-			labelWelcome.Size = new Size(346, 68);
+			labelWelcome.Size = new Size(395, 62);
 			labelWelcome.TabIndex = 0;
 			labelWelcome.Text = "labelWelcome";
 			// 
 			// btnEmployees
 			// 
-			btnEmployees.Font = new Font("Segoe UI", 13F, FontStyle.Regular, GraphicsUnit.Point);
-			btnEmployees.Location = new Point(134, 29);
+			btnEmployees.BackColor = Color.Teal;
+			btnEmployees.FlatStyle = FlatStyle.Flat;
+			btnEmployees.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+			btnEmployees.ForeColor = Color.White;
+			btnEmployees.Location = new Point(-5, 293);
 			btnEmployees.Name = "btnEmployees";
-			btnEmployees.Size = new Size(282, 100);
+			btnEmployees.Size = new Size(416, 153);
 			btnEmployees.TabIndex = 1;
 			btnEmployees.Text = "Employees";
-			btnEmployees.UseVisualStyleBackColor = true;
+			btnEmployees.UseVisualStyleBackColor = false;
 			btnEmployees.Click += btnEmployees_Click;
 			// 
 			// btnShifts
 			// 
-			btnShifts.Font = new Font("Segoe UI", 13F, FontStyle.Regular, GraphicsUnit.Point);
-			btnShifts.Location = new Point(569, 29);
+			btnShifts.BackColor = Color.MediumSeaGreen;
+			btnShifts.FlatStyle = FlatStyle.Flat;
+			btnShifts.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+			btnShifts.ForeColor = Color.White;
+			btnShifts.Location = new Point(-9, 493);
 			btnShifts.Name = "btnShifts";
-			btnShifts.Size = new Size(282, 100);
+			btnShifts.Size = new Size(420, 159);
 			btnShifts.TabIndex = 2;
 			btnShifts.Text = "Shifts";
-			btnShifts.UseVisualStyleBackColor = true;
+			btnShifts.UseVisualStyleBackColor = false;
 			btnShifts.Click += btnShifts_Click;
+			// 
+			// panel1
+			// 
+			panel1.BackColor = Color.FromArgb(64, 64, 64);
+			panel1.Controls.Add(btnEmployees);
+			panel1.Controls.Add(btnShifts);
+			panel1.Location = new Point(1, -4);
+			panel1.Name = "panel1";
+			panel1.Size = new Size(411, 1370);
+			panel1.TabIndex = 3;
 			// 
 			// AdminLandingForm
 			// 
 			AutoScaleDimensions = new SizeF(13F, 32F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(978, 521);
-			Controls.Add(btnShifts);
-			Controls.Add(btnEmployees);
+			ClientSize = new Size(2178, 1360);
+			Controls.Add(panel1);
 			Controls.Add(labelWelcome);
 			Name = "AdminLandingForm";
 			Text = "AdminLandingPage";
+			WindowState = FormWindowState.Maximized;
+			panel1.ResumeLayout(false);
 			ResumeLayout(false);
 			PerformLayout();
 		}
@@ -84,5 +103,6 @@
 		private Label labelWelcome;
 		private Button btnEmployees;
 		private Button btnShifts;
+		private Panel panel1;
 	}
 }

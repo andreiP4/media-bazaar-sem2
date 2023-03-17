@@ -1,17 +1,17 @@
 namespace DesktopAppMediaBazaar
 {
-    public partial class LoginForm : Form
-    {
+	public partial class LoginForm : Form
+	{
 		UserController _userController = new UserController();
-        public LoginForm()
-        {
-            InitializeComponent();
+		public LoginForm()
+		{
+			InitializeComponent();
 			_userController.AddUser(new User("admin1", "123", true));
 			_userController.AddUser(new User("admin2", "123", true));
 			_userController.AddUser(new User("mgr1", "123", false));
 			_userController.AddUser(new User("mgr2", "123", false));
 
-        }
+		}
 
 		private void btnLogin_Click(object sender, EventArgs e)
 		{
@@ -34,7 +34,7 @@ namespace DesktopAppMediaBazaar
 				form.ShowDialog();
 			}
 			else if (_loggedInuser.IsAdmin == false)
-		{
+			{
 				ManagerLandingForm form = new ManagerLandingForm(_userController, dbHelper);
 				this.Hide();
 				form.ShowDialog();

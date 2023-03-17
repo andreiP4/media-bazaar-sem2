@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace DesktopAppMediaBazaar
 {
-	
+
 	public partial class AdminEmployeesForm : Form
 	{
 		EmployeeController _employeeController;
@@ -23,9 +23,11 @@ namespace DesktopAppMediaBazaar
 			_shiftController = shiftController;
 			_dbHelper = dbHelper;
 
+			_employeeController.ClearEmployees();
 			foreach (Employee employee in _dbHelper.ReadEmployees())
 			{
 				lbxEmployees.Items.Add(employee.ToString());
+				_employeeController.AddEmployee(employee);
 			}
 		}
 
@@ -46,7 +48,7 @@ namespace DesktopAppMediaBazaar
 
 				Employee _employee = _employeeController.Get(_index);
 
-				AdminEmployeeDetails form = new AdminEmployeeDetails(_employeeController, _employee);
+				AdminEmployeeDetails form = new AdminEmployeeDetails(_employeeController, _employee, _dbHelper);
 				this.Hide();
 				form.ShowDialog();
 			}
@@ -90,6 +92,7 @@ namespace DesktopAppMediaBazaar
 			this.Hide();
 			form.ShowDialog();
 		}
+
 	}
 }
 
