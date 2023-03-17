@@ -10,7 +10,7 @@ namespace MediaBazaarWebsite.Pages
         [BindProperty]
         public User UserModel { get; set; }
 
-        // Define a list of users
+        
         private readonly List<User> _users = new List<User>
         {
             new User { Username = "test1", Password = "123" },
@@ -21,21 +21,15 @@ namespace MediaBazaarWebsite.Pages
         };
 
         public IActionResult OnPost()
-        {
-            // Check if the email and password match any of the users in the list
+        {           
             foreach (var user in _users)
             {
                 if (user.Username == UserModel.Username && user.Password == UserModel.Password)
                 {
-                    // If a matching user is found, set a cookie indicating that the user is logged in
-                    Response.Cookies.Append("LoggedIn", "true");
-
-                    // Redirect to the home page
                     return RedirectToPage("/Index");
                 }
             }
 
-            // If no matching user is found, show an error message
             ModelState.AddModelError("", "Invalid username or password");
             return Page();
         }

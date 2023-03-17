@@ -32,5 +32,27 @@
 </header>
 
 <h1>@ViewData["Title"]</h1>
-
-<p>On this page we will have the functionality for viewing shifts and future features.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+            <th>Sunday</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var shift in Model.shiftsModel.ShiftsList)
+        {
+            <tr>
+                @foreach (var day in shift.ShiftDays)
+                {
+                    <td>@day.ShiftType.ToString()</td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
