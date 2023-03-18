@@ -3,11 +3,37 @@
 @{
 	ViewData["Title"] = "Home";
 }
+<header>
+	<nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+		<div class="container">
+			<a class="navbar-brand" asp-area="" asp-page="/Index"><img src="~/css/logo.png" width="130" height="130" /></a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+					aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+				<ul class="navbar-nav flex-grow-1">
+					<li class="nav-item">
+						<a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link text-dark" asp-area="" asp-page="/Stock">Stock</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link text-dark" asp-area="" asp-page="/Shifts">Shifts</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link text-dark" asp-area="" asp-page="/Profile">Profile</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+</header>
 
 
 
-
-<h2 class="mt-3 mb-2">Announcements:</h2>
+<h2 class="mt-3">Announcements:</h2>
 <div class="row">
 	<div class="col">
 		<div class="card">
@@ -21,17 +47,18 @@
 	<div class="col">
 		<div class="card">
 			<div class="card-body">
-				<h4 class="card-title">Restock on Thursday</h4>
-				<p class="card-text">There will be a restock happening on Thursday at about 2pm. Employees who are working that shift should be ready to unpack it.</p>
+				<h5 class="card-title">Special title treatment</h5>
+				<p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+				<a href="#" class="btn btn-primary">Go somewhere</a>
 			</div>
 		</div>
 	</div>
 	<div class="col">
 		<div class="card">
 			<div class="card-body">
-				<h4 class="card-title">King's Day evening shift ends at 12am</h4>
-				<p class="card-text">Due to the king's day celebration the evening shift will be extended to end at midnight. Of course there will be a money bonus for people taking the evening shift due to the extended shift time and increased number of customers</p>
-				<a href="#" class="btn btn-primary">Details</a>
+				<h5 class="card-title">Special title treatment</h5>
+				<p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+				<a href="#" class="btn btn-primary">Go somewhere</a>
 			</div>
 		</div>
 	</div>
@@ -44,32 +71,27 @@
 	<div class="col">
 		<div class="card">
 			<div class="card-body">
-				<h5 class="card-title">Wednesday(March 22)</h5>
-				<p class="card-text">8am - 4pm</p>
+				<h5 class="card-title">Special title treatment</h5>
+				<p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+				<a href="#" class="btn btn-primary">Go somewhere</a>
 			</div>
 		</div>
 	</div>
 	<div class="col">
 		<div class="card">
 			<div class="card-body">
-				<h4 class="card-title">Friday(March 24)</h4>
-				<p class="card-text">4pm - 8pm</p>
+				<h5 class="card-title">Special title treatment</h5>
+				<p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+				<a href="#" class="btn btn-primary">Go somewhere</a>
 			</div>
 		</div>
 	</div>
 	<div class="col">
 		<div class="card">
 			<div class="card-body">
-				<h4 class="card-title">Saturday(March 25)</h4>
-				<p class="card-text">8am - 4pm</p>
-			</div>
-		</div>
-	</div>
-	<div class="col">
-		<div class="card">
-			<div class="card-body">
-				<h4 class="card-title">Sunday(March 26)</h4>
-				<p class="card-text">8am - 4pm</p>
+				<h5 class="card-title">Special title treatment</h5>
+				<p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+				<a href="#" class="btn btn-primary">Go somewhere</a>
 			</div>
 		</div>
 	</div>
