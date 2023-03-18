@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ClassLibrary
+{
+	public class Shift
+	{
+		public int Id { get; private set; }
+		public Employee Employee { get; private set; }
+		public int EmployeeId { get; private set; }
+		public DateTime Date { get; private set; }
+		public ShiftType ShiftType { get; private set; }
+
+        public Shift(Employee employee, DateTime date, ShiftType shift)
+        {
+			Employee = employee;
+			EmployeeId = employee.Id;
+			Date = date;
+			ShiftType = shift;
+        }
+
+		public Shift(int id, int employeeId, DateTime date, ShiftType shift)
+		{
+			Id = id;
+			EmployeeId = employeeId;
+			Date = date;
+			ShiftType = shift;
+		}
+
+		public void SetEmployee(Employee employee)
+		{
+			Employee = employee;
+		}
+
+		public override string ToString()
+		{
+
+			return $"{Id}: {Employee.Name} on {DateOnly.FromDateTime(Date)} in the {ShiftType}";
+		}
+	}
+}

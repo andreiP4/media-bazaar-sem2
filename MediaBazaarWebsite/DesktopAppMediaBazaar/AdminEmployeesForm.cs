@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ClassLibrary;
 
 namespace DesktopAppMediaBazaar
 {
@@ -16,11 +17,14 @@ namespace DesktopAppMediaBazaar
 		EmployeeController _employeeController;
 		ShiftController _shiftController;
 		DBHelper _dbHelper;
-		public AdminEmployeesForm(EmployeeController employeeController, ShiftController shiftController, DBHelper dbHelper)
+		LoginForm _login;
+
+		public AdminEmployeesForm(LoginForm login, DBHelper dbHelper)
 		{
 			InitializeComponent();
-			_employeeController = employeeController;
-			_shiftController = shiftController;
+			_login = login;
+			_employeeController = _login.EmployeeController;
+			_shiftController = _login.ShiftController;
 			_dbHelper = dbHelper;
 
 			_employeeController.ClearEmployees();
@@ -33,7 +37,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnAdd_Click(object sender, EventArgs e)
 		{
-			AdminAddingEmployeeForm form = new AdminAddingEmployeeForm(_employeeController, _shiftController, _dbHelper);
+			AdminAddingEmployeeForm form = new AdminAddingEmployeeForm(_login, _dbHelper);
 			this.Hide();
 			form.ShowDialog();
 		}
@@ -48,21 +52,31 @@ namespace DesktopAppMediaBazaar
 
 				Employee _employee = _employeeController.Get(_index);
 
-				AdminEmployeeDetails form = new AdminEmployeeDetails(_employeeController, _employee, _dbHelper);
+				AdminEmployeeDetails form = new AdminEmployeeDetails(_login, _employee, _dbHelper);
 				this.Hide();
 				form.ShowDialog();
 			}
-			else MessageBox.Show("Please select an item!");
+			else MessageBox.Show("Please select an employee!");
 
 		}
 
 		private void btnDelete_Click(object sender, EventArgs e)
 		{
-			int index = lbxEmployees.SelectedIndex;
-			_employeeController._employees.RemoveAt(index);
-			lbxEmployees.Items.Clear();
-			foreach (Employee employee in _employeeController.GetAll())
-				lbxEmployees.Items.Add(employee.ToString());
+			if (lbxEmployees.SelectedIndex != -1)
+			{
+				string[] split = lbxEmployees.SelectedItem.ToString().Split(new char[] { ':' });
+
+				int _index = Convert.ToInt32(split[0]);
+
+				Employee _employee = _employeeController.Get(_index);
+				_dbHelper.DeleteEmployee(_employee);
+				_employeeController.RemoveEmployee(_employee);
+				lbxEmployees.Items.Clear();
+				foreach (Employee employee in _employeeController.GetAll())
+					lbxEmployees.Items.Add(employee.ToString());
+			}
+			else MessageBox.Show("Please select an employee!");
+
 
 		}
 
@@ -88,11 +102,15 @@ namespace DesktopAppMediaBazaar
 
 		private void btnShifts_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_employeeController, _shiftController, _dbHelper);
+			AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
 			this.Hide();
 			form.ShowDialog();
 		}
 
+		private void AdminEmployeesForm_FormClosing(object sender, FormClosingEventArgs e)
+		{
+			_login.Close();
+		}
 	}
 }
 

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DesktopAppMediaBazaar
+namespace ClassLibrary
 {
     public class ShiftController
     {
@@ -39,6 +39,15 @@ namespace DesktopAppMediaBazaar
                     foundShifts.Add(shift);
             }
             return foundShifts.ToArray();
+        }
+
+        public Shift Get(int id)
+        {
+            foreach (Shift shift in _shifts)
+            {
+                if (shift.Id == id) return shift;
+            }
+            return null;
         }
     }
 }
