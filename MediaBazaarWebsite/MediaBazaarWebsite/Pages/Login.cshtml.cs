@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
-using ClassLibrary;
 
 namespace MediaBazaarWebsite.Pages
 {
@@ -14,10 +13,10 @@ namespace MediaBazaarWebsite.Pages
         private EmployeeController _employeeController = new EmployeeController();
         public LoginModel()
         {
-			_employeeController.AddEmployee(new Employee("test1", "123", "Ida", "ida@gmail.com", "032193912", 3000));
-            _employeeController.AddEmployee(new Employee("test2", "123", "Cata", "cata@yahoo.com", "0312931321", 3000));
-            _employeeController.AddEmployee(new Employee("test3", "123", "Andrei", "andr@gmail.com", "03128931231", 3000));
-            _employeeController.AddEmployee(new Employee("test4", "123", "Leon", "leon@outlook.com", "03812738132", 3000));
+			_employeeController.AddEmployee(new Employee("test1", "123", "Ida"));
+            _employeeController.AddEmployee(new Employee("test2", "123", "Cata"));
+            _employeeController.AddEmployee(new Employee("test3", "123", "Andrei"));
+            _employeeController.AddEmployee(new Employee("test4", "123", "Leon"));
         }
 
         public IActionResult OnPost()

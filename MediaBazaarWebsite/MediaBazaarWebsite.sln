@@ -5,9 +5,7 @@ VisualStudioVersion = 17.4.33213.308
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MediaBazaarWebsite", "MediaBazaarWebsite\MediaBazaarWebsite.csproj", "{4ADAFE12-FE0A-41A7-A81E-8F788F1CDBC6}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DesktopAppMediaBazaar", "DesktopAppMediaBazaar\DesktopAppMediaBazaar.csproj", "{75BCA282-9756-49DD-B969-7A192F5A3716}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClassLibrary", "ClassLibrary\ClassLibrary.csproj", "{A9D744DF-5FBD-48FD-86B2-B3B78E648BFB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DesktopAppMediaBazaar", "DesktopAppMediaBazaar\DesktopAppMediaBazaar.csproj", "{75BCA282-9756-49DD-B969-7A192F5A3716}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -23,10 +21,6 @@ Global
 		{75BCA282-9756-49DD-B969-7A192F5A3716}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{75BCA282-9756-49DD-B969-7A192F5A3716}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{75BCA282-9756-49DD-B969-7A192F5A3716}.Release|Any CPU.Build.0 = Release|Any CPU
-		{A9D744DF-5FBD-48FD-86B2-B3B78E648BFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A9D744DF-5FBD-48FD-86B2-B3B78E648BFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A9D744DF-5FBD-48FD-86B2-B3B78E648BFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A9D744DF-5FBD-48FD-86B2-B3B78E648BFB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

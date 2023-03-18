@@ -4,14 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassLibrary
+namespace DesktopAppMediaBazaar
 {
     public class EmployeeController
     {
         public List<Employee> _employees;
-
-		public Employee ?LoggedInEmployee { get; private set; }
-		public EmployeeController()
+        public EmployeeController()
         {
             _employees = new List<Employee>();
         }
@@ -40,19 +38,5 @@ namespace ClassLibrary
             }
             return null;
         }
-
-		public bool Login(string username, string password)
-		{
-			foreach (var emp in _employees)
-			{
-				if (emp.Username == username && emp.Password == password)
-				{
-					LoggedInEmployee = emp;
-					return true;
-				}
-			}
-			return false;
-		}
-
-	}
+    }
 }

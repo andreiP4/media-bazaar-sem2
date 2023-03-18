@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassLibrary
+namespace DesktopAppMediaBazaar
 {
     public class Employee
     {
@@ -32,7 +32,7 @@ namespace ClassLibrary
 			ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
 		}
 
-        public Employee(int id, string username, string password, string name, string email, string phone, decimal salary, ShiftType availableShift1, ShiftType availableShift2, DateTime hireDate)
+        public Employee(int id, string username, string password, string name, string email, string phone, decimal salary, ShiftType availableShift1, ShiftType availableShift2)
 		{
 			Id = id;
 			Username = username;
@@ -43,15 +43,14 @@ namespace ClassLibrary
 			Salary = salary;
             AvailableShift1 = availableShift1;
             AvailableShift2 = availableShift2;
-            HireDate = hireDate;
 			ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
 		}
 
-        public void ChangeDetails(string name, string username, string phone, decimal salary)
+        public void ChangeDetails(string name, string username, string email, decimal salary)
         {
             Name = name;
             Username = username;
-            Phone = phone;
+            Email = email;
             Salary = salary;
         }
 

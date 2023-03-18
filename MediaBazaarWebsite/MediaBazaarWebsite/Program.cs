@@ -1,5 +1,3 @@
-using ClassLibrary;
-
 namespace MediaBazaarWebsite
 {
     public class Program

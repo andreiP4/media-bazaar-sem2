@@ -7,7 +7,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ClassLibrary;
 
 namespace DesktopAppMediaBazaar
 {
@@ -16,13 +15,11 @@ namespace DesktopAppMediaBazaar
 		EmployeeController _employeeController;
 		ShiftController _shiftController;
 		DBHelper _dbHelper;
-		LoginForm _login;
-		public AdminAddingShiftForm(LoginForm login, DBHelper dbHelper)
+		public AdminAddingShiftForm(EmployeeController empController, ShiftController shiftController, DBHelper dbHelper)
 		{
 			InitializeComponent();
-			_login = login;
-			_employeeController = _login.EmployeeController;
-			_shiftController = _login.ShiftController;
+			_employeeController = empController;
+			_shiftController = shiftController;
 			_dbHelper = dbHelper;
 
 			foreach (var emp in _employeeController.GetAll())
@@ -37,12 +34,11 @@ namespace DesktopAppMediaBazaar
 		{
 			int _indexEmployee = cmbEmployees.SelectedIndex;
 			Employee _selectedEmployee;
-			ShiftType _shiftType;
-			DateTime _date;
-
+			Shift _newShift = new Shift();
 			if (_indexEmployee != -1)
 			{
 				_selectedEmployee = _employeeController.GetAll()[_indexEmployee];
+				_newShift.Employee = _selectedEmployee;
 			}
 			else
 			{
@@ -50,60 +46,17 @@ namespace DesktopAppMediaBazaar
 				return;
 			}
 
-			if (dateTimePicker.Value <= DateTime.Today)
-			{
-				MessageBox.Show("The datetime is invalid. You cannot select a shift for the past or today.");
-				return;
-			}
-			else
-			{
-				_date = dateTimePicker.Value;
-			}
-
 			if (clbShiftTypes.GetItemCheckState(0) == CheckState.Checked)
 			{
-				_shiftType = ShiftType.Morning;
-
-				Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-				_shiftController.AddShift(_newShift);
-				if (_dbHelper.CreateShift(_newShift))
-					MessageBox.Show("The shift has been created successfully!");
-				else
-					MessageBox.Show("Error creating shift");
-
-				AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
-				this.Hide();
-				form.ShowDialog();
+				_newShift.ShiftType = ShiftType.Morning;
 			}
 			if (clbShiftTypes.GetItemCheckState(1) == CheckState.Checked)
 			{
-				_shiftType = ShiftType.Afternoon;
-
-				Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-				_shiftController.AddShift(_newShift);
-				if (_dbHelper.CreateShift(_newShift))
-					MessageBox.Show("The shift has been created successfully!");
-				else
-					MessageBox.Show("Error creating shift");
-
-				AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
-				this.Hide();
-				form.ShowDialog();
+				_newShift.ShiftType = ShiftType.Afternoon;
 			}
 			if (clbShiftTypes.GetItemCheckState(2) == CheckState.Checked)
 			{
-				_shiftType = ShiftType.Evening;
-
-				Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-				_shiftController.AddShift(_newShift);
-				if (_dbHelper.CreateShift(_newShift))
-					MessageBox.Show("The shift has been created successfully!");
-				else
-					MessageBox.Show("Error creating shift");
-
-				AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
-				this.Hide();
-				form.ShowDialog();
+				_newShift.ShiftType = ShiftType.Evening;
 			}
 			if (clbShiftTypes.CheckedItems.Count == 2 || clbShiftTypes.CheckedItems.Count == 3)
 			{
@@ -116,18 +69,31 @@ namespace DesktopAppMediaBazaar
 				return;
 			}
 
-		}
 
-		private void btnBack_Click(object sender, EventArgs e)
-		{
-			AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
+			if (dateTimePicker.Value <= DateTime.Today)
+			{
+				MessageBox.Show("The datetime is invalid. You cannot select a shift for the past or today.");
+				return;
+			}
+			else
+			{
+				DateOnly date = DateOnly.FromDateTime(dateTimePicker.Value);
+				_newShift.Date = date;
+			}
+
+			_shiftController.AddShift(_newShift);
+			MessageBox.Show("The shift has been created successfully!");
+
+			AdminShiftsForm form = new AdminShiftsForm(_employeeController, _shiftController, _dbHelper);
 			this.Hide();
 			form.ShowDialog();
 		}
 
-		private void AdminAddingShiftForm_FormClosing(object sender, FormClosingEventArgs e)
+		private void btnBack_Click(object sender, EventArgs e)
 		{
-			_login.Close();
+			AdminShiftsForm form = new AdminShiftsForm(_employeeController, _shiftController, _dbHelper);
+			this.Hide();
+			form.ShowDialog();
 		}
 	}
 }

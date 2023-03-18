@@ -7,44 +7,35 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ClassLibrary;
 
 namespace DesktopAppMediaBazaar
 {
 	public partial class AdminLandingForm : Form
 	{
 		UserController _userController;
+		EmployeeController _employeeController = new EmployeeController();
+		ShiftController _shiftController = new ShiftController();
 		DBHelper _dbHelper;
-		LoginForm _login;
-		
-		public AdminLandingForm(LoginForm login, DBHelper dbHelper)
+		public AdminLandingForm(UserController userController, DBHelper dbHelper)
 		{
 			InitializeComponent();
+			_userController = userController;
 			_dbHelper = dbHelper;
-			_login = login;
-			_userController = _login.UserController;
 			labelWelcome.Text = "Welcome, " + _userController.LoggedInUser.Username + "!";
 		}
 
 		private void btnEmployees_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login, _dbHelper);
+			AdminEmployeesForm form = new AdminEmployeesForm(_employeeController, _shiftController, _dbHelper);
 			this.Hide();
 			form.ShowDialog();
-			this.Close();
 		}
 
 		private void btnShifts_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
+			AdminShiftsForm form = new AdminShiftsForm(_employeeController, _shiftController, _dbHelper);
 			this.Hide();
 			form.ShowDialog();
-			this.Close();
-		}
-
-		private void AdminLandingForm_FormClosing(object sender, FormClosingEventArgs e)
-		{
-			_login.Close();
 		}
 	}
 }
