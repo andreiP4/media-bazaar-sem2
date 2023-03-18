@@ -1,3 +1,5 @@
+using ClassLibrary;
+
 namespace DesktopAppMediaBazaar
 {
     internal static class Program
@@ -12,11 +14,9 @@ namespace DesktopAppMediaBazaar
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            EmployeeController _employeeController = new EmployeeController();
             DBHelper _dbHelper = new DBHelper();
 
-
-            Application.Run(new LoginForm());
+            Application.Run(new LoginForm(_dbHelper));
         }
     }
 }

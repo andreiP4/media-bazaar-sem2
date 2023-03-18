@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ClassLibrary;
 
 namespace DesktopAppMediaBazaar
 {
@@ -14,12 +15,20 @@ namespace DesktopAppMediaBazaar
     {
         UserController _userController;
         DBHelper _dbHelper;
-        public ManagerLandingForm(UserController userController, DBHelper dbHelper)
+        LoginForm _login;
+
+        public ManagerLandingForm(LoginForm login, DBHelper dbHelper)
         {
             InitializeComponent();
-            _userController = userController;
+            _login = login;
+            _userController = _login.UserController;
             labelWelcome.Text = "Welcome, " + _userController.LoggedInUser.Username + "!";
             _dbHelper = dbHelper;
         }
-    }
+
+		private void ManagerLandingForm_FormClosing(object sender, FormClosingEventArgs e)
+		{
+            _login.Close();
+		}
+	}
 }
