@@ -12,18 +12,13 @@ namespace MediaBazaarWebsite.Pages
         public Employee employee { get; set; }
 
         private EmployeeController _employeeController = new EmployeeController();
-        //private DBHelper _dbHelper = new DBHelper();
+        private DBHelper _dbHelper = new DBHelper();
         public LoginModel()
         {
-			//foreach (Employee employee in _dbHelper.ReadEmployees())
-   //         {
-   //             _employeeController.AddEmployee(employee);
-   //         }
-
-            _employeeController.AddEmployee(new Employee("test1", "123", "Ida"));
-            _employeeController.AddEmployee(new Employee("test2", "123", "Cata"));
-            _employeeController.AddEmployee(new Employee("test3", "123", "Andrei"));
-            _employeeController.AddEmployee(new Employee("test4", "123", "Leon"));
+            foreach (Employee employee in _dbHelper.ReadEmployees())
+            {
+                _employeeController.AddEmployee(employee);
+            }
         }
 
         public IActionResult OnPost()

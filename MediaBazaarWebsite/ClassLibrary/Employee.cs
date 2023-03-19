@@ -11,11 +11,11 @@ namespace ClassLibrary
     {
         public int Id { get; private set; }
         [Required]
-        public string Username { get; private set; }
+        public string Username { get; set; }
         [Required]
         [DataType(DataType.Password)]
-        public string Password { get; private set; }
-        public string Name { get; private set; }
+        public string Password { get; set; }
+        public string Name { get; set; }
         public string ?Email { get; private set; }
         public string ?Phone { get; private set; }
         public decimal Salary { get; private set; }
