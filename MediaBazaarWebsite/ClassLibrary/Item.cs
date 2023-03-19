@@ -15,6 +15,8 @@ namespace ClassLibrary
 		private decimal _price;
 		private ItemType _type;
 
+
+		public Item() { }
 		public Item(int id, string name, int quantity, string brand, decimal price, ItemType type)
 		{
 			_id = id;

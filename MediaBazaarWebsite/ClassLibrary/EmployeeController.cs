@@ -54,5 +54,18 @@ namespace ClassLibrary
 			return false;
 		}
 
+        public bool Login(Employee employee)
+        {
+            foreach (Employee emp in _employees)
+            {
+                if (emp.Username == employee.Username && emp.Password == employee.Password)
+                {
+                    LoggedInEmployee = employee;
+                    return true;
+                }
+            }
+            return false;
+        }
+
 	}
 }

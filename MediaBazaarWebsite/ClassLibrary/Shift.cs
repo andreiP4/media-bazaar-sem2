@@ -14,6 +14,8 @@ namespace ClassLibrary
 		public DateTime Date { get; private set; }
 		public ShiftType ShiftType { get; private set; }
 
+
+		public Shift() { }
         public Shift(Employee employee, DateTime date, ShiftType shift)
         {
 			Employee = employee;

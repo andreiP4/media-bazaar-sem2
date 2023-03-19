@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,7 +10,10 @@ namespace ClassLibrary
     public class Employee
     {
         public int Id { get; private set; }
+        [Required]
         public string Username { get; private set; }
+        [Required]
+        [DataType(DataType.Password)]
         public string Password { get; private set; }
         public string Name { get; private set; }
         public string ?Email { get; private set; }
@@ -19,6 +23,18 @@ namespace ClassLibrary
         public ShiftType ?AvailableShift1 { get; private set; }
         public ShiftType ?AvailableShift2 { get; private set; }
         public string ProfilePicture { get; private set; }
+
+        public Employee() 
+        {
+
+        }
+        
+
+        public Employee(string username, string password)
+        {
+            Username = username;
+            Password = password;
+        }
 
         public Employee(string username, string password, string name, string email, string phone, decimal salary)
         {
