@@ -1,194 +1,194 @@
 ﻿namespace DesktopAppMediaBazaar
 {
-    partial class ManagerLandingForm
-    {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+	partial class ManagerLandingForm
+	{
+		/// <summary>
+		/// Required designer variable.
+		/// </summary>
+		private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+		/// <summary>
+		/// Clean up any resources being used.
+		/// </summary>
+		/// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+		protected override void Dispose(bool disposing)
+		{
+			if (disposing && (components != null))
+			{
+				components.Dispose();
+			}
+			base.Dispose(disposing);
+		}
 
-        #region Windows Form Designer generated code
+		#region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
+		/// <summary>
+		/// Required method for Designer support - do not modify
+		/// the contents of this method with the code editor.
+		/// </summary>
+		private void InitializeComponent()
+		{
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ManagerLandingForm));
-			this.labelWelcome = new System.Windows.Forms.Label();
-			this.panel1 = new System.Windows.Forms.Panel();
-			this.btnEmployees = new System.Windows.Forms.Button();
-			this.btnShifts = new System.Windows.Forms.Button();
-			this.pictureBox1 = new System.Windows.Forms.PictureBox();
-			this.pictureBox2 = new System.Windows.Forms.PictureBox();
-			this.pictureBox4 = new System.Windows.Forms.PictureBox();
-			this.label1 = new System.Windows.Forms.Label();
-			this.pictureBox3 = new System.Windows.Forms.PictureBox();
-			this.panel1.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
-			this.SuspendLayout();
+			labelWelcome = new Label();
+			panel1 = new Panel();
+			btnEmployees = new Button();
+			btnShifts = new Button();
+			pictureBox1 = new PictureBox();
+			pictureBox2 = new PictureBox();
+			pictureBox4 = new PictureBox();
+			label1 = new Label();
+			pictureBox3 = new PictureBox();
+			panel1.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+			((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+			((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
+			((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+			SuspendLayout();
 			// 
 			// labelWelcome
 			// 
-			this.labelWelcome.AutoSize = true;
-			this.labelWelcome.Font = new System.Drawing.Font("Century Gothic", 19F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.labelWelcome.Location = new System.Drawing.Point(260, 28);
-			this.labelWelcome.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-			this.labelWelcome.Name = "labelWelcome";
-			this.labelWelcome.Size = new System.Drawing.Size(202, 32);
-			this.labelWelcome.TabIndex = 0;
-			this.labelWelcome.Text = "labelWelcome";
+			labelWelcome.AutoSize = true;
+			labelWelcome.Font = new Font("Century Gothic", 19F, FontStyle.Regular, GraphicsUnit.Point);
+			labelWelcome.Location = new Point(260, 28);
+			labelWelcome.Margin = new Padding(2, 0, 2, 0);
+			labelWelcome.Name = "labelWelcome";
+			labelWelcome.Size = new Size(202, 32);
+			labelWelcome.TabIndex = 0;
+			labelWelcome.Text = "labelWelcome";
 			// 
 			// panel1
 			// 
-			this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.panel1.Controls.Add(this.btnEmployees);
-			this.panel1.Controls.Add(this.btnShifts);
-			this.panel1.Location = new System.Drawing.Point(1, 0);
-			this.panel1.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(221, 642);
-			this.panel1.TabIndex = 10;
+			panel1.BackColor = Color.FromArgb(64, 64, 64);
+			panel1.Controls.Add(btnEmployees);
+			panel1.Controls.Add(btnShifts);
+			panel1.Location = new Point(1, 0);
+			panel1.Margin = new Padding(2, 1, 2, 1);
+			panel1.Name = "panel1";
+			panel1.Size = new Size(221, 642);
+			panel1.TabIndex = 10;
 			// 
 			// btnEmployees
 			// 
-			this.btnEmployees.BackColor = System.Drawing.Color.Teal;
-			this.btnEmployees.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnEmployees.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnEmployees.ForeColor = System.Drawing.Color.White;
-			this.btnEmployees.Location = new System.Drawing.Point(0, 117);
-			this.btnEmployees.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnEmployees.Name = "btnEmployees";
-			this.btnEmployees.Size = new System.Drawing.Size(224, 72);
-			this.btnEmployees.TabIndex = 1;
-			this.btnEmployees.Text = "Employees";
-			this.btnEmployees.UseVisualStyleBackColor = false;
+			btnEmployees.BackColor = Color.Teal;
+			btnEmployees.FlatStyle = FlatStyle.Flat;
+			btnEmployees.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+			btnEmployees.ForeColor = Color.White;
+			btnEmployees.Location = new Point(0, 117);
+			btnEmployees.Margin = new Padding(2, 1, 2, 1);
+			btnEmployees.Name = "btnEmployees";
+			btnEmployees.Size = new Size(224, 72);
+			btnEmployees.TabIndex = 1;
+			btnEmployees.Text = "Employees";
+			btnEmployees.UseVisualStyleBackColor = false;
 			// 
 			// btnShifts
 			// 
-			this.btnShifts.BackColor = System.Drawing.Color.MediumSeaGreen;
-			this.btnShifts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnShifts.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnShifts.ForeColor = System.Drawing.Color.White;
-			this.btnShifts.Location = new System.Drawing.Point(-2, 210);
-			this.btnShifts.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnShifts.Name = "btnShifts";
-			this.btnShifts.Size = new System.Drawing.Size(226, 75);
-			this.btnShifts.TabIndex = 2;
-			this.btnShifts.Text = "Shifts";
-			this.btnShifts.UseVisualStyleBackColor = false;
+			btnShifts.BackColor = Color.MediumSeaGreen;
+			btnShifts.FlatStyle = FlatStyle.Flat;
+			btnShifts.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+			btnShifts.ForeColor = Color.White;
+			btnShifts.Location = new Point(-2, 210);
+			btnShifts.Margin = new Padding(2, 1, 2, 1);
+			btnShifts.Name = "btnShifts";
+			btnShifts.Size = new Size(226, 75);
+			btnShifts.TabIndex = 2;
+			btnShifts.Text = "Shifts";
+			btnShifts.UseVisualStyleBackColor = false;
 			// 
 			// pictureBox1
 			// 
-			this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-			this.pictureBox1.InitialImage = null;
-			this.pictureBox1.Location = new System.Drawing.Point(786, 121);
-			this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.pictureBox1.Name = "pictureBox1";
-			this.pictureBox1.Size = new System.Drawing.Size(453, 216);
-			this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-			this.pictureBox1.TabIndex = 11;
-			this.pictureBox1.TabStop = false;
+			pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+			pictureBox1.InitialImage = null;
+			pictureBox1.Location = new Point(786, 121);
+			pictureBox1.Margin = new Padding(2, 1, 2, 1);
+			pictureBox1.Name = "pictureBox1";
+			pictureBox1.Size = new Size(453, 216);
+			pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+			pictureBox1.TabIndex = 11;
+			pictureBox1.TabStop = false;
 			// 
 			// pictureBox2
 			// 
-			this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-			this.pictureBox2.Location = new System.Drawing.Point(965, 359);
-			this.pictureBox2.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.pictureBox2.Name = "pictureBox2";
-			this.pictureBox2.Size = new System.Drawing.Size(352, 273);
-			this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-			this.pictureBox2.TabIndex = 12;
-			this.pictureBox2.TabStop = false;
+			pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+			pictureBox2.Location = new Point(965, 359);
+			pictureBox2.Margin = new Padding(2, 1, 2, 1);
+			pictureBox2.Name = "pictureBox2";
+			pictureBox2.Size = new Size(352, 273);
+			pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
+			pictureBox2.TabIndex = 12;
+			pictureBox2.TabStop = false;
 			// 
 			// pictureBox4
 			// 
-			this.pictureBox4.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox4.Image")));
-			this.pictureBox4.Location = new System.Drawing.Point(260, 425);
-			this.pictureBox4.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.pictureBox4.Name = "pictureBox4";
-			this.pictureBox4.Size = new System.Drawing.Size(676, 185);
-			this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-			this.pictureBox4.TabIndex = 16;
-			this.pictureBox4.TabStop = false;
+			pictureBox4.Image = (Image)resources.GetObject("pictureBox4.Image");
+			pictureBox4.Location = new Point(260, 425);
+			pictureBox4.Margin = new Padding(2, 1, 2, 1);
+			pictureBox4.Name = "pictureBox4";
+			pictureBox4.Size = new Size(676, 185);
+			pictureBox4.SizeMode = PictureBoxSizeMode.StretchImage;
+			pictureBox4.TabIndex = 16;
+			pictureBox4.TabStop = false;
 			// 
 			// label1
 			// 
-			this.label1.AutoSize = true;
-			this.label1.Font = new System.Drawing.Font("Century Gothic", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label1.Location = new System.Drawing.Point(247, 82);
-			this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-			this.label1.Name = "label1";
-			this.label1.Size = new System.Drawing.Size(471, 23);
-			this.label1.TabIndex = 17;
-			this.label1.Text = "Here are some of the statistics of the company:";
+			label1.AutoSize = true;
+			label1.Font = new Font("Century Gothic", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			label1.Location = new Point(247, 82);
+			label1.Margin = new Padding(2, 0, 2, 0);
+			label1.Name = "label1";
+			label1.Size = new Size(471, 23);
+			label1.TabIndex = 17;
+			label1.Text = "Here are some of the statistics of the company:";
 			// 
 			// pictureBox3
 			// 
-			this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
-			this.pictureBox3.Location = new System.Drawing.Point(296, 135);
-			this.pictureBox3.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.pictureBox3.Name = "pictureBox3";
-			this.pictureBox3.Size = new System.Drawing.Size(448, 260);
-			this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-			this.pictureBox3.TabIndex = 18;
-			this.pictureBox3.TabStop = false;
+			pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
+			pictureBox3.Location = new Point(296, 135);
+			pictureBox3.Margin = new Padding(2, 1, 2, 1);
+			pictureBox3.Name = "pictureBox3";
+			pictureBox3.Size = new Size(448, 260);
+			pictureBox3.SizeMode = PictureBoxSizeMode.StretchImage;
+			pictureBox3.TabIndex = 18;
+			pictureBox3.TabStop = false;
 			// 
 			// ManagerLandingForm
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.White;
-			this.ClientSize = new System.Drawing.Size(1036, 497);
-			this.Controls.Add(this.pictureBox3);
-			this.Controls.Add(this.label1);
-			this.Controls.Add(this.pictureBox4);
-			this.Controls.Add(this.pictureBox2);
-			this.Controls.Add(this.pictureBox1);
-			this.Controls.Add(this.panel1);
-			this.Controls.Add(this.labelWelcome);
-			this.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.Name = "ManagerLandingForm";
-			this.Text = "ManagerLandingForm";
-			this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-			this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ManagerLandingForm_FormClosing);
-			this.panel1.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
-			this.ResumeLayout(false);
-			this.PerformLayout();
+			AutoScaleDimensions = new SizeF(7F, 15F);
+			AutoScaleMode = AutoScaleMode.Font;
+			BackColor = Color.White;
+			ClientSize = new Size(1345, 644);
+			Controls.Add(pictureBox3);
+			Controls.Add(label1);
+			Controls.Add(pictureBox4);
+			Controls.Add(pictureBox2);
+			Controls.Add(pictureBox1);
+			Controls.Add(panel1);
+			Controls.Add(labelWelcome);
+			FormBorderStyle = FormBorderStyle.FixedToolWindow;
+			Margin = new Padding(2, 1, 2, 1);
+			Name = "ManagerLandingForm";
+			StartPosition = FormStartPosition.CenterScreen;
+			Text = "ManagerLandingForm";
+			FormClosing += ManagerLandingForm_FormClosing;
+			panel1.ResumeLayout(false);
+			((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+			((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+			((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
+			((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+			ResumeLayout(false);
+			PerformLayout();
+		}
 
-        }
+		#endregion
 
-        #endregion
-
-        private Label labelWelcome;
-        private Panel panel1;
-        private Button btnEmployees;
-        private Button btnShifts;
-        private PictureBox pictureBox1;
-        private PictureBox pictureBox2;
-        private PictureBox pictureBox4;
-        private Label label1;
-        private PictureBox pictureBox3;
-    }
+		private Label labelWelcome;
+		private Panel panel1;
+		private Button btnEmployees;
+		private Button btnShifts;
+		private PictureBox pictureBox1;
+		private PictureBox pictureBox2;
+		private PictureBox pictureBox4;
+		private Label label1;
+		private PictureBox pictureBox3;
+	}
 }

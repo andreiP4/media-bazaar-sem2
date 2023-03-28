@@ -28,189 +28,189 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.label1 = new System.Windows.Forms.Label();
-			this.tbxSearch = new System.Windows.Forms.TextBox();
-			this.btnSearch = new System.Windows.Forms.Button();
-			this.btnEmployeeDetails = new System.Windows.Forms.Button();
-			this.btnDelete = new System.Windows.Forms.Button();
-			this.btnAdd = new System.Windows.Forms.Button();
-			this.lbxEmployees = new System.Windows.Forms.ListBox();
-			this.btnReset = new System.Windows.Forms.Button();
-			this.panel1 = new System.Windows.Forms.Panel();
-			this.btnEmployees = new System.Windows.Forms.Button();
-			this.btnShifts = new System.Windows.Forms.Button();
-			this.panel1.SuspendLayout();
-			this.SuspendLayout();
+			label1 = new Label();
+			tbxSearch = new TextBox();
+			btnSearch = new Button();
+			btnEmployeeDetails = new Button();
+			btnDelete = new Button();
+			btnAdd = new Button();
+			lbxEmployees = new ListBox();
+			btnReset = new Button();
+			panel1 = new Panel();
+			btnEmployees = new Button();
+			btnShifts = new Button();
+			panel1.SuspendLayout();
+			SuspendLayout();
 			// 
 			// label1
 			// 
-			this.label1.AutoSize = true;
-			this.label1.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label1.Location = new System.Drawing.Point(426, 32);
-			this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-			this.label1.Name = "label1";
-			this.label1.Size = new System.Drawing.Size(226, 32);
-			this.label1.TabIndex = 0;
-			this.label1.Text = "Employees Page";
+			label1.AutoSize = true;
+			label1.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
+			label1.Location = new Point(668, 37);
+			label1.Margin = new Padding(2, 0, 2, 0);
+			label1.Name = "label1";
+			label1.Size = new Size(226, 32);
+			label1.TabIndex = 0;
+			label1.Text = "Employees Page";
 			// 
 			// tbxSearch
 			// 
-			this.tbxSearch.Font = new System.Drawing.Font("Century Gothic", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.tbxSearch.Location = new System.Drawing.Point(272, 80);
-			this.tbxSearch.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.tbxSearch.Name = "tbxSearch";
-			this.tbxSearch.Size = new System.Drawing.Size(301, 29);
-			this.tbxSearch.TabIndex = 1;
+			tbxSearch.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
+			tbxSearch.Location = new Point(365, 93);
+			tbxSearch.Margin = new Padding(2, 1, 2, 1);
+			tbxSearch.Name = "tbxSearch";
+			tbxSearch.Size = new Size(430, 29);
+			tbxSearch.TabIndex = 1;
 			// 
 			// btnSearch
 			// 
-			this.btnSearch.BackColor = System.Drawing.Color.SeaGreen;
-			this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnSearch.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnSearch.ForeColor = System.Drawing.Color.White;
-			this.btnSearch.Location = new System.Drawing.Point(611, 80);
-			this.btnSearch.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnSearch.Name = "btnSearch";
-			this.btnSearch.Size = new System.Drawing.Size(117, 29);
-			this.btnSearch.TabIndex = 2;
-			this.btnSearch.Text = "Search";
-			this.btnSearch.UseVisualStyleBackColor = false;
-			this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
+			btnSearch.BackColor = Color.SeaGreen;
+			btnSearch.FlatStyle = FlatStyle.Flat;
+			btnSearch.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnSearch.ForeColor = Color.White;
+			btnSearch.Location = new Point(906, 107);
+			btnSearch.Margin = new Padding(2, 1, 2, 1);
+			btnSearch.Name = "btnSearch";
+			btnSearch.Size = new Size(131, 38);
+			btnSearch.TabIndex = 2;
+			btnSearch.Text = "Search";
+			btnSearch.UseVisualStyleBackColor = false;
+			btnSearch.Click += btnSearch_Click;
 			// 
 			// btnEmployeeDetails
 			// 
-			this.btnEmployeeDetails.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.btnEmployeeDetails.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnEmployeeDetails.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnEmployeeDetails.ForeColor = System.Drawing.Color.White;
-			this.btnEmployeeDetails.Location = new System.Drawing.Point(762, 159);
-			this.btnEmployeeDetails.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnEmployeeDetails.Name = "btnEmployeeDetails";
-			this.btnEmployeeDetails.Size = new System.Drawing.Size(307, 83);
-			this.btnEmployeeDetails.TabIndex = 3;
-			this.btnEmployeeDetails.Text = "View details of the selected employee";
-			this.btnEmployeeDetails.UseVisualStyleBackColor = false;
-			this.btnEmployeeDetails.Click += new System.EventHandler(this.btnEmployeeDetails_Click);
+			btnEmployeeDetails.BackColor = Color.FromArgb(64, 64, 64);
+			btnEmployeeDetails.FlatStyle = FlatStyle.Flat;
+			btnEmployeeDetails.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnEmployeeDetails.ForeColor = Color.White;
+			btnEmployeeDetails.Location = new Point(907, 164);
+			btnEmployeeDetails.Margin = new Padding(2, 1, 2, 1);
+			btnEmployeeDetails.Name = "btnEmployeeDetails";
+			btnEmployeeDetails.Size = new Size(307, 83);
+			btnEmployeeDetails.TabIndex = 3;
+			btnEmployeeDetails.Text = "View details of the selected employee";
+			btnEmployeeDetails.UseVisualStyleBackColor = false;
+			btnEmployeeDetails.Click += btnEmployeeDetails_Click;
 			// 
 			// btnDelete
 			// 
-			this.btnDelete.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnDelete.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnDelete.ForeColor = System.Drawing.Color.White;
-			this.btnDelete.Location = new System.Drawing.Point(762, 433);
-			this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnDelete.Name = "btnDelete";
-			this.btnDelete.Size = new System.Drawing.Size(307, 86);
-			this.btnDelete.TabIndex = 4;
-			this.btnDelete.Text = "Delete selected employee";
-			this.btnDelete.UseVisualStyleBackColor = false;
-			this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+			btnDelete.BackColor = Color.FromArgb(64, 64, 64);
+			btnDelete.FlatStyle = FlatStyle.Flat;
+			btnDelete.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnDelete.ForeColor = Color.White;
+			btnDelete.Location = new Point(907, 438);
+			btnDelete.Margin = new Padding(2, 1, 2, 1);
+			btnDelete.Name = "btnDelete";
+			btnDelete.Size = new Size(307, 86);
+			btnDelete.TabIndex = 4;
+			btnDelete.Text = "Delete selected employee";
+			btnDelete.UseVisualStyleBackColor = false;
+			btnDelete.Click += btnDelete_Click;
 			// 
 			// btnAdd
 			// 
-			this.btnAdd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnAdd.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnAdd.ForeColor = System.Drawing.Color.White;
-			this.btnAdd.Location = new System.Drawing.Point(762, 290);
-			this.btnAdd.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnAdd.Name = "btnAdd";
-			this.btnAdd.Size = new System.Drawing.Size(307, 82);
-			this.btnAdd.TabIndex = 5;
-			this.btnAdd.Text = "Add a new employee";
-			this.btnAdd.UseVisualStyleBackColor = false;
-			this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+			btnAdd.BackColor = Color.FromArgb(64, 64, 64);
+			btnAdd.FlatStyle = FlatStyle.Flat;
+			btnAdd.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnAdd.ForeColor = Color.White;
+			btnAdd.Location = new Point(907, 295);
+			btnAdd.Margin = new Padding(2, 1, 2, 1);
+			btnAdd.Name = "btnAdd";
+			btnAdd.Size = new Size(307, 82);
+			btnAdd.TabIndex = 5;
+			btnAdd.Text = "Add a new employee";
+			btnAdd.UseVisualStyleBackColor = false;
+			btnAdd.Click += btnAdd_Click;
 			// 
 			// lbxEmployees
 			// 
-			this.lbxEmployees.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.lbxEmployees.FormattingEnabled = true;
-			this.lbxEmployees.ItemHeight = 21;
-			this.lbxEmployees.Location = new System.Drawing.Point(283, 122);
-			this.lbxEmployees.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.lbxEmployees.Name = "lbxEmployees";
-			this.lbxEmployees.Size = new System.Drawing.Size(397, 424);
-			this.lbxEmployees.TabIndex = 6;
+			lbxEmployees.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			lbxEmployees.FormattingEnabled = true;
+			lbxEmployees.ItemHeight = 21;
+			lbxEmployees.Location = new Point(365, 137);
+			lbxEmployees.Margin = new Padding(2, 1, 2, 1);
+			lbxEmployees.Name = "lbxEmployees";
+			lbxEmployees.Size = new Size(430, 424);
+			lbxEmployees.TabIndex = 6;
 			// 
 			// btnReset
 			// 
-			this.btnReset.BackColor = System.Drawing.Color.IndianRed;
-			this.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnReset.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnReset.ForeColor = System.Drawing.Color.White;
-			this.btnReset.Location = new System.Drawing.Point(740, 80);
-			this.btnReset.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnReset.Name = "btnReset";
-			this.btnReset.Size = new System.Drawing.Size(117, 29);
-			this.btnReset.TabIndex = 7;
-			this.btnReset.Text = "Clear";
-			this.btnReset.UseVisualStyleBackColor = false;
-			this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+			btnReset.BackColor = Color.IndianRed;
+			btnReset.FlatStyle = FlatStyle.Flat;
+			btnReset.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnReset.ForeColor = Color.White;
+			btnReset.Location = new Point(1083, 107);
+			btnReset.Margin = new Padding(2, 1, 2, 1);
+			btnReset.Name = "btnReset";
+			btnReset.Size = new Size(131, 38);
+			btnReset.TabIndex = 7;
+			btnReset.Text = "Clear";
+			btnReset.UseVisualStyleBackColor = false;
+			btnReset.Click += btnReset_Click;
 			// 
 			// panel1
 			// 
-			this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.panel1.Controls.Add(this.btnEmployees);
-			this.panel1.Controls.Add(this.btnShifts);
-			this.panel1.Location = new System.Drawing.Point(1, 0);
-			this.panel1.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(221, 642);
-			this.panel1.TabIndex = 8;
+			panel1.BackColor = Color.FromArgb(64, 64, 64);
+			panel1.Controls.Add(btnEmployees);
+			panel1.Controls.Add(btnShifts);
+			panel1.Location = new Point(1, 0);
+			panel1.Margin = new Padding(2, 1, 2, 1);
+			panel1.Name = "panel1";
+			panel1.Size = new Size(221, 642);
+			panel1.TabIndex = 8;
 			// 
 			// btnEmployees
 			// 
-			this.btnEmployees.BackColor = System.Drawing.Color.Teal;
-			this.btnEmployees.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnEmployees.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnEmployees.ForeColor = System.Drawing.Color.White;
-			this.btnEmployees.Location = new System.Drawing.Point(-3, 137);
-			this.btnEmployees.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnEmployees.Name = "btnEmployees";
-			this.btnEmployees.Size = new System.Drawing.Size(224, 72);
-			this.btnEmployees.TabIndex = 1;
-			this.btnEmployees.Text = "Employees";
-			this.btnEmployees.UseVisualStyleBackColor = false;
+			btnEmployees.BackColor = Color.Teal;
+			btnEmployees.FlatStyle = FlatStyle.Flat;
+			btnEmployees.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+			btnEmployees.ForeColor = Color.White;
+			btnEmployees.Location = new Point(-3, 137);
+			btnEmployees.Margin = new Padding(2, 1, 2, 1);
+			btnEmployees.Name = "btnEmployees";
+			btnEmployees.Size = new Size(224, 72);
+			btnEmployees.TabIndex = 1;
+			btnEmployees.Text = "Employees";
+			btnEmployees.UseVisualStyleBackColor = false;
 			// 
 			// btnShifts
 			// 
-			this.btnShifts.BackColor = System.Drawing.Color.MediumSeaGreen;
-			this.btnShifts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnShifts.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnShifts.ForeColor = System.Drawing.Color.White;
-			this.btnShifts.Location = new System.Drawing.Point(-5, 231);
-			this.btnShifts.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnShifts.Name = "btnShifts";
-			this.btnShifts.Size = new System.Drawing.Size(226, 75);
-			this.btnShifts.TabIndex = 2;
-			this.btnShifts.Text = "Shifts";
-			this.btnShifts.UseVisualStyleBackColor = false;
-			this.btnShifts.Click += new System.EventHandler(this.btnShifts_Click);
+			btnShifts.BackColor = Color.MediumSeaGreen;
+			btnShifts.FlatStyle = FlatStyle.Flat;
+			btnShifts.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+			btnShifts.ForeColor = Color.White;
+			btnShifts.Location = new Point(-5, 231);
+			btnShifts.Margin = new Padding(2, 1, 2, 1);
+			btnShifts.Name = "btnShifts";
+			btnShifts.Size = new Size(226, 75);
+			btnShifts.TabIndex = 2;
+			btnShifts.Text = "Shifts";
+			btnShifts.UseVisualStyleBackColor = false;
+			btnShifts.Click += btnShifts_Click;
 			// 
 			// AdminEmployeesForm
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(1081, 649);
-			this.Controls.Add(this.panel1);
-			this.Controls.Add(this.btnReset);
-			this.Controls.Add(this.lbxEmployees);
-			this.Controls.Add(this.btnAdd);
-			this.Controls.Add(this.btnDelete);
-			this.Controls.Add(this.btnEmployeeDetails);
-			this.Controls.Add(this.btnSearch);
-			this.Controls.Add(this.tbxSearch);
-			this.Controls.Add(this.label1);
-			this.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.Name = "AdminEmployeesForm";
-			this.Text = "AdminEmployeesForm";
-			this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-			this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.AdminEmployeesForm_FormClosing);
-			this.panel1.ResumeLayout(false);
-			this.ResumeLayout(false);
-			this.PerformLayout();
-
+			AutoScaleDimensions = new SizeF(7F, 15F);
+			AutoScaleMode = AutoScaleMode.Font;
+			ClientSize = new Size(1345, 644);
+			Controls.Add(panel1);
+			Controls.Add(btnReset);
+			Controls.Add(lbxEmployees);
+			Controls.Add(btnAdd);
+			Controls.Add(btnDelete);
+			Controls.Add(btnEmployeeDetails);
+			Controls.Add(btnSearch);
+			Controls.Add(tbxSearch);
+			Controls.Add(label1);
+			FormBorderStyle = FormBorderStyle.FixedToolWindow;
+			Margin = new Padding(2, 1, 2, 1);
+			Name = "AdminEmployeesForm";
+			StartPosition = FormStartPosition.CenterScreen;
+			Text = "AdminEmployeesForm";
+			FormClosing += AdminEmployeesForm_FormClosing;
+			panel1.ResumeLayout(false);
+			ResumeLayout(false);
+			PerformLayout();
 		}
 
 		#endregion

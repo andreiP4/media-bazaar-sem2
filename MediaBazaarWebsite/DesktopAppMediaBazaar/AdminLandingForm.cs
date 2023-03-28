@@ -16,7 +16,7 @@ namespace DesktopAppMediaBazaar
 		UserController _userController;
 		DBHelper _dbHelper;
 		LoginForm _login;
-		
+
 		public AdminLandingForm(LoginForm login, DBHelper dbHelper)
 		{
 			InitializeComponent();

@@ -34,8 +34,8 @@ namespace DesktopAppMediaBazaar
 			string _password = txbPassword.Text;
 
 			User _loggedInuser = UserController.Login(_username, _password);
-			
-			
+
+
 			if (_loggedInuser == null)
 			{
 				MessageBox.Show("Incorrect login details, try again.");
