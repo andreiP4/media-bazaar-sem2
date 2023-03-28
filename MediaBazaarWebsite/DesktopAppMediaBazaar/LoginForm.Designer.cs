@@ -28,99 +28,99 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.label1 = new System.Windows.Forms.Label();
-			this.label2 = new System.Windows.Forms.Label();
-			this.label3 = new System.Windows.Forms.Label();
-			this.txbUsername = new System.Windows.Forms.TextBox();
-			this.txbPassword = new System.Windows.Forms.TextBox();
-			this.btnLogin = new System.Windows.Forms.Button();
-			this.SuspendLayout();
+			label1 = new Label();
+			label2 = new Label();
+			label3 = new Label();
+			txbUsername = new TextBox();
+			txbPassword = new TextBox();
+			btnLogin = new Button();
+			SuspendLayout();
 			// 
 			// label1
 			// 
-			this.label1.AutoSize = true;
-			this.label1.Font = new System.Drawing.Font("Century Gothic", 19F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label1.Location = new System.Drawing.Point(674, 136);
-			this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-			this.label1.Name = "label1";
-			this.label1.Size = new System.Drawing.Size(156, 32);
-			this.label1.TabIndex = 0;
-			this.label1.Text = "Login Page";
+			label1.AutoSize = true;
+			label1.Font = new Font("Century Gothic", 19F, FontStyle.Regular, GraphicsUnit.Point);
+			label1.Location = new Point(573, 184);
+			label1.Margin = new Padding(2, 0, 2, 0);
+			label1.Name = "label1";
+			label1.Size = new Size(156, 32);
+			label1.TabIndex = 0;
+			label1.Text = "Login Page";
 			// 
 			// label2
 			// 
-			this.label2.AutoSize = true;
-			this.label2.Font = new System.Drawing.Font("Century Gothic", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label2.Location = new System.Drawing.Point(596, 209);
-			this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-			this.label2.Name = "label2";
-			this.label2.Size = new System.Drawing.Size(103, 21);
-			this.label2.TabIndex = 1;
-			this.label2.Text = "Username:";
+			label2.AutoSize = true;
+			label2.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
+			label2.Location = new Point(495, 257);
+			label2.Margin = new Padding(2, 0, 2, 0);
+			label2.Name = "label2";
+			label2.Size = new Size(103, 21);
+			label2.TabIndex = 1;
+			label2.Text = "Username:";
 			// 
 			// label3
 			// 
-			this.label3.AutoSize = true;
-			this.label3.Font = new System.Drawing.Font("Century Gothic", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label3.Location = new System.Drawing.Point(596, 250);
-			this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-			this.label3.Name = "label3";
-			this.label3.Size = new System.Drawing.Size(95, 21);
-			this.label3.TabIndex = 2;
-			this.label3.Text = "Password:";
+			label3.AutoSize = true;
+			label3.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
+			label3.Location = new Point(495, 298);
+			label3.Margin = new Padding(2, 0, 2, 0);
+			label3.Name = "label3";
+			label3.Size = new Size(95, 21);
+			label3.TabIndex = 2;
+			label3.Text = "Password:";
 			// 
 			// txbUsername
 			// 
-			this.txbUsername.Font = new System.Drawing.Font("Century Gothic", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.txbUsername.Location = new System.Drawing.Point(711, 208);
-			this.txbUsername.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.txbUsername.Name = "txbUsername";
-			this.txbUsername.Size = new System.Drawing.Size(190, 29);
-			this.txbUsername.TabIndex = 3;
+			txbUsername.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
+			txbUsername.Location = new Point(604, 257);
+			txbUsername.Margin = new Padding(2, 1, 2, 1);
+			txbUsername.Name = "txbUsername";
+			txbUsername.Size = new Size(196, 29);
+			txbUsername.TabIndex = 3;
 			// 
 			// txbPassword
 			// 
-			this.txbPassword.Font = new System.Drawing.Font("Century Gothic", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.txbPassword.Location = new System.Drawing.Point(705, 249);
-			this.txbPassword.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.txbPassword.Name = "txbPassword";
-			this.txbPassword.PasswordChar = '*';
-			this.txbPassword.Size = new System.Drawing.Size(196, 29);
-			this.txbPassword.TabIndex = 4;
+			txbPassword.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
+			txbPassword.Location = new Point(604, 297);
+			txbPassword.Margin = new Padding(2, 1, 2, 1);
+			txbPassword.Name = "txbPassword";
+			txbPassword.PasswordChar = '*';
+			txbPassword.Size = new Size(196, 29);
+			txbPassword.TabIndex = 4;
 			// 
 			// btnLogin
 			// 
-			this.btnLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnLogin.Font = new System.Drawing.Font("Century Gothic", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnLogin.ForeColor = System.Drawing.Color.White;
-			this.btnLogin.Location = new System.Drawing.Point(628, 311);
-			this.btnLogin.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnLogin.Name = "btnLogin";
-			this.btnLogin.Size = new System.Drawing.Size(253, 47);
-			this.btnLogin.TabIndex = 5;
-			this.btnLogin.Text = "Login";
-			this.btnLogin.UseVisualStyleBackColor = false;
-			this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
+			btnLogin.BackColor = Color.FromArgb(64, 64, 64);
+			btnLogin.FlatStyle = FlatStyle.Flat;
+			btnLogin.Font = new Font("Century Gothic", 15F, FontStyle.Regular, GraphicsUnit.Point);
+			btnLogin.ForeColor = Color.White;
+			btnLogin.Location = new Point(527, 359);
+			btnLogin.Margin = new Padding(2, 1, 2, 1);
+			btnLogin.Name = "btnLogin";
+			btnLogin.Size = new Size(253, 47);
+			btnLogin.TabIndex = 5;
+			btnLogin.Text = "Login";
+			btnLogin.UseVisualStyleBackColor = false;
+			btnLogin.Click += btnLogin_Click;
 			// 
 			// LoginForm
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(1036, 497);
-			this.Controls.Add(this.btnLogin);
-			this.Controls.Add(this.txbPassword);
-			this.Controls.Add(this.txbUsername);
-			this.Controls.Add(this.label3);
-			this.Controls.Add(this.label2);
-			this.Controls.Add(this.label1);
-			this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-			this.Name = "LoginForm";
-			this.Text = "Form1";
-			this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-			this.ResumeLayout(false);
-			this.PerformLayout();
-
+			AutoScaleDimensions = new SizeF(7F, 15F);
+			AutoScaleMode = AutoScaleMode.Font;
+			ClientSize = new Size(1345, 644);
+			Controls.Add(btnLogin);
+			Controls.Add(txbPassword);
+			Controls.Add(txbUsername);
+			Controls.Add(label3);
+			Controls.Add(label2);
+			Controls.Add(label1);
+			FormBorderStyle = FormBorderStyle.FixedToolWindow;
+			Margin = new Padding(3, 2, 3, 2);
+			Name = "LoginForm";
+			StartPosition = FormStartPosition.CenterScreen;
+			Text = "Form1";
+			ResumeLayout(false);
+			PerformLayout();
 		}
 
 		#endregion

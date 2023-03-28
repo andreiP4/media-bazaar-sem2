@@ -11,24 +11,24 @@ using ClassLibrary;
 
 namespace DesktopAppMediaBazaar
 {
-    public partial class ManagerLandingForm : Form
-    {
-        UserController _userController;
-        DBHelper _dbHelper;
-        LoginForm _login;
+	public partial class ManagerLandingForm : Form
+	{
+		UserController _userController;
+		DBHelper _dbHelper;
+		LoginForm _login;
 
-        public ManagerLandingForm(LoginForm login, DBHelper dbHelper)
-        {
-            InitializeComponent();
-            _login = login;
-            _userController = _login.UserController;
-            labelWelcome.Text = "Welcome, " + _userController.LoggedInUser.Username + "!";
-            _dbHelper = dbHelper;
-        }
+		public ManagerLandingForm(LoginForm login, DBHelper dbHelper)
+		{
+			InitializeComponent();
+			_login = login;
+			_userController = _login.UserController;
+			labelWelcome.Text = "Welcome, " + _userController.LoggedInUser.Username + "!";
+			_dbHelper = dbHelper;
+		}
 
 		private void ManagerLandingForm_FormClosing(object sender, FormClosingEventArgs e)
 		{
-            _login.Close();
+			_login.Close();
 		}
 	}
 }

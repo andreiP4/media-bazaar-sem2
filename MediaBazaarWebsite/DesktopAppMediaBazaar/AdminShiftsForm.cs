@@ -17,7 +17,7 @@ namespace DesktopAppMediaBazaar
 		ShiftController _shiftController;
 		DBHelper _dbHelper;
 		LoginForm _login;
-		
+
 		public AdminShiftsForm(LoginForm login, DBHelper dbHelper)
 		{
 			InitializeComponent();
