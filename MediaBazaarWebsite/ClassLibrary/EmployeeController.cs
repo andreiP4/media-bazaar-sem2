@@ -41,7 +41,16 @@ namespace ClassLibrary
             return null;
         }
 
-		public bool Login(string username, string password)
+        public Employee Get(string username)
+        {
+            foreach (Employee employee in GetAll())
+            {
+                if (employee.Username == username) return employee;
+            }
+            return null;
+        }
+
+        public bool Login(string username, string password)
 		{
 			foreach (var emp in _employees)
 			{

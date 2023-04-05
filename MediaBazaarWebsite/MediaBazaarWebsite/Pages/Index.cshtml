@@ -4,7 +4,12 @@
 	ViewData["Title"] = "Home";
 }
 
-
+@{
+	if (Model._loggedIn)
+	{
+		<h1>Welcome, @Model._loggedInEmployee.Username !</h1>
+	}
+}
 
 
 <h2 class="mt-3 mb-2">Announcements:</h2>

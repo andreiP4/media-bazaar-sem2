@@ -26,6 +26,8 @@ namespace MediaBazaarWebsite.Pages
             bool isLoggedIn = _employeeController.Login(employee.Username, employee.Password);
             if (isLoggedIn)
             {
+                HttpContext.Session.SetString("username", employee.Username);
+
                 return RedirectToPage("Index");
             }
             else
