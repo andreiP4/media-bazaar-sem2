@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using ClassLibrary;
+using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 
 namespace MediaBazaarWebsite.Pages
 {

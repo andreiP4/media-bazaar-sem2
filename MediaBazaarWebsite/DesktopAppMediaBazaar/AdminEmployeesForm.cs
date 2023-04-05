@@ -7,12 +7,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ClassLibrary;
+using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
 
-	public partial class AdminEmployeesForm : Form
+    public partial class AdminEmployeesForm : Form
 	{
 		EmployeeController _employeeController;
 		ShiftController _shiftController;

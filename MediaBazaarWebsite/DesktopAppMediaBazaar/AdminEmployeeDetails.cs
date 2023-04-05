@@ -7,11 +7,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ClassLibrary;
+using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
-	public partial class AdminEmployeeDetails : Form
+    public partial class AdminEmployeeDetails : Form
 	{
 		EmployeeController _employeeController;
 		Employee _employee;

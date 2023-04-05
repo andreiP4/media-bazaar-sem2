@@ -7,11 +7,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ClassLibrary;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
-	public partial class AdminLandingForm : Form
+    public partial class AdminLandingForm : Form
 	{
 		UserController _userController;
 		DBHelper _dbHelper;

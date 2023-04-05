@@ -1,8 +1,10 @@
-﻿using ClassLibrary;
+﻿using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
-	public partial class AdminAddingEmployeeForm : Form
+    public partial class AdminAddingEmployeeForm : Form
 	{
 		EmployeeController _employeeController;
 		DBHelper _dbHelper;

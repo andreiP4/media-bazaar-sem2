@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ClassLibrary.Classes;
 
-namespace ClassLibrary
+namespace ClassLibrary.Controllers
 {
     public class ShiftController
     {

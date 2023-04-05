@@ -1,8 +1,10 @@
-using ClassLibrary;
+using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
-	public partial class LoginForm : Form
+    public partial class LoginForm : Form
 	{
 		DBHelper _dbHelper;
 		public UserController UserController { get; private set; } = new UserController();
