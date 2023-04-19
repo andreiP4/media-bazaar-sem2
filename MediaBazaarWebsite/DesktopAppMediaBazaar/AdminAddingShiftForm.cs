@@ -17,15 +17,13 @@ namespace DesktopAppMediaBazaar
 	{
 		EmployeeController _employeeController;
 		ShiftController _shiftController;
-		DBHelper _dbHelper;
 		LoginForm _login;
-		public AdminAddingShiftForm(LoginForm login, DBHelper dbHelper)
+		public AdminAddingShiftForm(LoginForm login)
 		{
 			InitializeComponent();
 			_login = login;
 			_employeeController = _login.EmployeeController;
 			_shiftController = _login.ShiftController;
-			_dbHelper = dbHelper;
 
 			foreach (var emp in _employeeController.GetAll())
 			{
@@ -67,13 +65,12 @@ namespace DesktopAppMediaBazaar
 				_shiftType = ShiftType.Morning;
 
 				Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-				_shiftController.AddShift(_newShift);
-				if (_dbHelper.CreateShift(_newShift))
+				if (_shiftController.AddShift(_newShift))
 					MessageBox.Show("The shift has been created successfully!");
 				else
 					MessageBox.Show("Error creating shift");
 
-				AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
+				AdminShiftsForm form = new AdminShiftsForm(_login);
 				this.Hide();
 				form.ShowDialog();
 			}
@@ -82,13 +79,12 @@ namespace DesktopAppMediaBazaar
 				_shiftType = ShiftType.Afternoon;
 
 				Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-				_shiftController.AddShift(_newShift);
-				if (_dbHelper.CreateShift(_newShift))
+				if (_shiftController.AddShift(_newShift))
 					MessageBox.Show("The shift has been created successfully!");
 				else
 					MessageBox.Show("Error creating shift");
 
-				AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
+				AdminShiftsForm form = new AdminShiftsForm(_login);
 				this.Hide();
 				form.ShowDialog();
 			}
@@ -97,13 +93,12 @@ namespace DesktopAppMediaBazaar
 				_shiftType = ShiftType.Evening;
 
 				Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-				_shiftController.AddShift(_newShift);
-				if (_dbHelper.CreateShift(_newShift))
+				if (_shiftController.AddShift(_newShift))
 					MessageBox.Show("The shift has been created successfully!");
 				else
 					MessageBox.Show("Error creating shift");
 
-				AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
+				AdminShiftsForm form = new AdminShiftsForm(_login);
 				this.Hide();
 				form.ShowDialog();
 			}
@@ -122,7 +117,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnBack_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
+			AdminShiftsForm form = new AdminShiftsForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}

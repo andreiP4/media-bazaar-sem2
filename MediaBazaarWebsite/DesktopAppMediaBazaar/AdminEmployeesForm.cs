@@ -18,28 +18,25 @@ namespace DesktopAppMediaBazaar
 	{
 		EmployeeController _employeeController;
 		ShiftController _shiftController;
-		DBHelper _dbHelper;
 		LoginForm _login;
 
-		public AdminEmployeesForm(LoginForm login, DBHelper dbHelper)
+		public AdminEmployeesForm(LoginForm login)
 		{
 			InitializeComponent();
 			_login = login;
 			_employeeController = _login.EmployeeController;
 			_shiftController = _login.ShiftController;
-			_dbHelper = dbHelper;
 
 			//_employeeController.ClearEmployees();
-			foreach (Employee employee in _dbHelper.ReadEmployees())
+			foreach (Employee employee in _employeeController.GetAll())
 			{
 				lbxEmployees.Items.Add(employee.ToString());
-				_employeeController.AddEmployee(employee);
 			}
 		}
 
 		private void btnAdd_Click(object sender, EventArgs e)
 		{
-			AdminAddingEmployeeForm form = new AdminAddingEmployeeForm(_login, _dbHelper);
+			AdminAddingEmployeeForm form = new AdminAddingEmployeeForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}
@@ -54,7 +51,7 @@ namespace DesktopAppMediaBazaar
 
 				Employee _employee = _employeeController.Get(_index);
 
-				AdminEmployeeDetails form = new AdminEmployeeDetails(_login, _employee, _dbHelper);
+				AdminEmployeeDetails form = new AdminEmployeeDetails(_login, _employee);
 				this.Hide();
 				form.ShowDialog();
 			}
@@ -71,7 +68,6 @@ namespace DesktopAppMediaBazaar
 				int _index = Convert.ToInt32(split[0]);
 
 				Employee _employee = _employeeController.Get(_index);
-				_dbHelper.DeleteEmployee(_employee);
 				_employeeController.RemoveEmployee(_employee);
 				lbxEmployees.Items.Clear();
 				foreach (Employee employee in _employeeController.GetAll())
@@ -104,7 +100,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnShifts_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
+			AdminShiftsForm form = new AdminShiftsForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}

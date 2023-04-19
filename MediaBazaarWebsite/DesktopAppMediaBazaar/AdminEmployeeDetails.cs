@@ -16,17 +16,17 @@ namespace DesktopAppMediaBazaar
     public partial class AdminEmployeeDetails : Form
 	{
 		EmployeeController _employeeController;
+		ShiftController _shiftController;
 		Employee _employee;
-		DBHelper _dbHelper;
 		LoginForm _login;
 
-		public AdminEmployeeDetails(LoginForm login, Employee employee, DBHelper dbhelper)
+		public AdminEmployeeDetails(LoginForm login, Employee employee)
 		{
 			InitializeComponent();
 			_login = login;
 			_employee = employee;
-			_dbHelper = dbhelper;
 			_employeeController = _login.EmployeeController;
+			_shiftController = _login.ShiftController;
 
 			tbxName.Text = _employee.Name;
 			tbxPhone.Text = _employee.Phone;
@@ -49,7 +49,7 @@ namespace DesktopAppMediaBazaar
 				cklEvening.Checked = true;
 			}
 
-			foreach (Shift shift in _dbHelper.ReadShifts(_employeeController))
+			foreach (Shift shift in _shiftController.GetAll())
 			{
 				if (shift.Date <= DateTime.Now)
 				{
@@ -61,13 +61,11 @@ namespace DesktopAppMediaBazaar
 				}
 			}
 
-
-
 		}
 
 		private void btnBack_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login, _dbHelper);
+			AdminEmployeesForm form = new AdminEmployeesForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}
@@ -98,9 +96,9 @@ namespace DesktopAppMediaBazaar
 					_employee.SetAvailableShifts(ShiftType.Afternoon, ShiftType.Evening);
 			}
 
-			_dbHelper.UpdateEmployee(_employee);
+			_employeeController.UpdateEmployee(_employee);
 
-			AdminEmployeesForm form = new AdminEmployeesForm(_login, _dbHelper);
+			AdminEmployeesForm form = new AdminEmployeesForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}

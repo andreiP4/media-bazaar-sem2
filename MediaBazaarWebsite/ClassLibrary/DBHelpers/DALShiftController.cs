@@ -139,7 +139,37 @@ namespace ClassLibrary.DBHelpers
 
 		public Shift GetById(int id)
 		{
-			throw new NotImplementedException();
+			try
+			{
+				Shift shift;
+				EmployeeController employeeController = new EmployeeController(new DALEmployeeController());
+
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM Shift Where Id = @id";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", id);
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							ShiftType type;
+							Enum.TryParse(dr[3].ToString(), true, out type);
+							shift = new Shift(Convert.ToInt32(dr[0]), Convert.ToDateTime(dr[2]), type);
+							shift.SetEmployee(employeeController.Get(Convert.ToInt32(dr[1])));
+							return shift;
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+			return null;
 		}
 
 		public bool Update(Shift shift)

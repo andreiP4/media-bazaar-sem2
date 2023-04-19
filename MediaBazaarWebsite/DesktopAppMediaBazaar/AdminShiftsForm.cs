@@ -17,34 +17,31 @@ namespace DesktopAppMediaBazaar
 	{
 		EmployeeController _employeeController;
 		ShiftController _shiftController;
-		DBHelper _dbHelper;
 		LoginForm _login;
 
-		public AdminShiftsForm(LoginForm login, DBHelper dbHelper)
+		public AdminShiftsForm(LoginForm login)
 		{
 			InitializeComponent();
 			_login = login;
 			_employeeController = _login.EmployeeController;
 			_shiftController = _login.ShiftController;
-			_dbHelper = dbHelper;
 
-			foreach (var shift in _dbHelper.ReadShifts(_employeeController))
+			foreach (var shift in _shiftController.GetAll())
 			{
 				lbxShifts.Items.Add(shift);
-				_shiftController.AddShift(shift);
 			}
 		}
 
 		private void btnAdd_Click(object sender, EventArgs e)
 		{
-			AdminAddingShiftForm form = new AdminAddingShiftForm(_login, _dbHelper);
+			AdminAddingShiftForm form = new AdminAddingShiftForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}
 
 		private void btnEmployees_Click_1(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login, _dbHelper);
+			AdminEmployeesForm form = new AdminEmployeesForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}
@@ -63,7 +60,6 @@ namespace DesktopAppMediaBazaar
 				int _index = Convert.ToInt32(split[0]);
 
 				Shift _shift = _shiftController.GetById(_index);
-				_dbHelper.DeleteShift(_shift);
 				_shiftController.DeleteShift(_shift);
 				lbxShifts.Items.Clear();
 				foreach (Shift shift in _shiftController.GetAll())

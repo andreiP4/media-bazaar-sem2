@@ -7,16 +7,14 @@ namespace DesktopAppMediaBazaar
     public partial class AdminAddingEmployeeForm : Form
 	{
 		EmployeeController _employeeController;
-		DBHelper _dbHelper;
 		ShiftController _shiftController;
 		LoginForm _login;
-		public AdminAddingEmployeeForm(LoginForm login, DBHelper dbHelper)
+		public AdminAddingEmployeeForm(LoginForm login)
 		{
 			InitializeComponent();
 			_login = login;
 			_employeeController = _login.EmployeeController;
 			_shiftController = _login.ShiftController;
-			_dbHelper = dbHelper;
 		}
 
 		private void btnCreate_Click(object sender, EventArgs e)
@@ -86,7 +84,7 @@ namespace DesktopAppMediaBazaar
 
 			employee.SetAvailableShifts(_availableShift1, _availableShift2);
 
-			if (_dbHelper.CreateEmployee(employee))
+			if (_employeeController.AddEmployee(employee))
 			{
 				MessageBox.Show("Employee has been added successfully");
 			}
@@ -95,14 +93,14 @@ namespace DesktopAppMediaBazaar
 				MessageBox.Show("Error creating employee");
 			}
 
-			AdminEmployeesForm form = new AdminEmployeesForm(_login, _dbHelper);
+			AdminEmployeesForm form = new AdminEmployeesForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}
 
 		private void btnBack_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login, _dbHelper);
+			AdminEmployeesForm form = new AdminEmployeesForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}

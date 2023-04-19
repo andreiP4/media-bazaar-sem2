@@ -17,10 +17,6 @@ namespace ClassLibrary.Controllers
         {
             _employeeDal = employeeController;
         }
-        //public void ClearEmployees()
-        //{
-        //    _employees.Clear();
-        //}
         public bool AddEmployee(Employee employee)
         {
             return _employeeDal.Create(employee);
@@ -28,6 +24,10 @@ namespace ClassLibrary.Controllers
         public bool RemoveEmployee(Employee employee)
         {
             return _employeeDal.Delete(employee);
+        }
+        public bool UpdateEmployee(Employee employee)
+        {
+            return _employeeDal.Update(employee);
         }
         public Employee[] GetAll()
         {
