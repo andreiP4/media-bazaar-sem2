@@ -35,7 +35,7 @@ namespace MediaBazaarWebsite.Pages
 
 			CancelledShiftController cancelledShiftController = new();
 			cancelledShiftController.Add(cancelledShift);
-			_shiftController.DeleteShift(_selectedShift);
+			//_shiftController.DeleteShift(_selectedShift);
 			return RedirectToPage("Index");
 		}
     }
