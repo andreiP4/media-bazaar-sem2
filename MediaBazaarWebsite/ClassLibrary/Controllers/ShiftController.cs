@@ -42,7 +42,7 @@ namespace ClassLibrary.Controllers
             return foundShifts.ToArray();
         }
 
-        public Shift Get(int id)
+        public Shift GetById(int id)
         {
             foreach (Shift shift in _shifts)
             {

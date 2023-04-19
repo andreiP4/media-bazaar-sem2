@@ -62,7 +62,7 @@ namespace DesktopAppMediaBazaar
 
 				int _index = Convert.ToInt32(split[0]);
 
-				Shift _shift = _shiftController.Get(_index);
+				Shift _shift = _shiftController.GetById(_index);
 				_dbHelper.DeleteShift(_shift);
 				_shiftController.DeleteShift(_shift);
 				lbxShifts.Items.Clear();

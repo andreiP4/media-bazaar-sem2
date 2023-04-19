@@ -36,6 +36,10 @@ namespace ClassLibrary.Classes
         {
             Employee = employee;
         }
+        public string GetType()
+        {
+            return Enum.GetName(ShiftType);
+        }
 
         public override string ToString()
         {
