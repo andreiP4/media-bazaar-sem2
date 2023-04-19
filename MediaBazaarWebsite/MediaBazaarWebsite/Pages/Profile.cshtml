@@ -1,94 +1,88 @@
 ﻿@page
 @model Profile
 @{
-    ViewData["Title"] = "Profile";
+	ViewData["Title"] = "Profile";
 }
 
 <div class="container">
-    <div class="row mt-5">
-        <div class="col-3">
-            <img src="~/css/profileImg.webp" style="width: 100%;" class="border" />
-        </div>
-
-        @{
-            if (Model._loggedIn)
-            {
-                <div class="col-9">
-                    <h1>@Model._loggedInEmployee.Name</h1>
-                    <h4>Employee(HARDCODED)</h4>
-
-                    <div class="row mt-4">
-                        <div class="col-3">
-                            <h5>Email:</h5>
-                        </div>
-                        <div class="col-3">
-                            <h5>@Model._loggedInEmployee.Email</h5>
-                        </div>
-                    </div>
-                    <div class="row mt-2">
-                        <div class="col-3">
-                            <h5>Username:</h5>
-                        </div>
-                        <div class="col-3">
-                            <h5>@Model._loggedInEmployee.Username</h5>
-                        </div>
-                    </div>
-                    <div class="row mt-2">
-                        <div class="col-3">
-                            <h5>Phone:</h5>
-                        </div>
-                        <div class="col-3">
-                            <h5>@Model._loggedInEmployee.Phone</h5>
-                        </div>
-                    </div>
-                    <div class="row mt-2">
-                        <div class="col-3">
-                            <h5>Hire date:</h5>
-                        </div>
-                        <div class="col-3">
-                            <h5>@Model._loggedInEmployee.HireDate.ToShortDateString()</h5>
-                        </div>
-                    </div>
-                    <div class="row mt-2">
-                        <div class="col-3">
-                            <h5>Available shift(s):</h5>
-                        </div>
-
-                        @{
-                            if (Model._loggedInEmployee.AvailableShift1 != null)
-                            {
-                                <div class="col-3">
-                                    <h5>@Model._loggedInEmployee.AvailableShift1</h5>
-                                </div>
-
-                                <br>
-                            }
-                            if (Model._loggedInEmployee.AvailableShift2 != null)
-                            {
-                                <div class="col-3">
-                                    <h5>@Model._loggedInEmployee.AvailableShift2</h5>
-                                </div>
-
-                                <br>
-                            }
-                            if (Model._loggedInEmployee.AvailableShift1 == null && Model._loggedInEmployee.AvailableShift2 == null)
-                            {
-                                <div class="col-3">
-                                    <h5>Available shifts were not specified</h5>
-                                </div>
-                            }
-                        }
-
-                    </div>
+	<div class="row mt-5">
+		<div class="col-3">
+			<img src="~/css/profileImg.webp" style="width: 100%;" class="border" />
+		</div>
 
 
-                    <button class="btn btn-primary btn-lg mt-3">Reset password</button>
+		<div class="col-9">
+			<h1>@Model._loggedInEmployee.Name</h1>
+			<h4>Employee(HARDCODED)</h4>
+
+			<div class="row mt-4">
+				<div class="col-3">
+					<h5>Email:</h5>
+				</div>
+				<div class="col-3">
+					<h5>@Model._loggedInEmployee.Email</h5>
+				</div>
+			</div>
+			<div class="row mt-2">
+				<div class="col-3">
+					<h5>Username:</h5>
+				</div>
+				<div class="col-3">
+					<h5>@Model._loggedInEmployee.Username</h5>
+				</div>
+			</div>
+			<div class="row mt-2">
+				<div class="col-3">
+					<h5>Phone:</h5>
+				</div>
+				<div class="col-3">
+					<h5>@Model._loggedInEmployee.Phone</h5>
+				</div>
+			</div>
+			<div class="row mt-2">
+				<div class="col-3">
+					<h5>Hire date:</h5>
+				</div>
+				<div class="col-3">
+					<h5>@Model._loggedInEmployee.HireDate.ToShortDateString()</h5>
+				</div>
+			</div>
+			<div class="row mt-2">
+				<div class="col-3">
+					<h5>Available shift(s):</h5>
+				</div>
+
+				@{
+					if (Model._loggedInEmployee.AvailableShift1 != null)
+					{
+						<div class="col-3">
+							<h5>@Model._loggedInEmployee.AvailableShift1</h5>
+						</div>
+
+						<br>
+					}
+					if (Model._loggedInEmployee.AvailableShift2 != null)
+					{
+						<div class="col-3">
+							<h5>@Model._loggedInEmployee.AvailableShift2</h5>
+						</div>
+
+						<br>
+					}
+					if (Model._loggedInEmployee.AvailableShift1 == null && Model._loggedInEmployee.AvailableShift2 == null)
+					{
+						<div class="col-3">
+							<h5>Available shifts were not specified</h5>
+						</div>
+					}
+				}
+
+			</div>
 
 
+			<button class="btn btn-primary btn-lg mt-3">Reset password</button>
 
-                </div>
-            }
-        }
-        
-    </div>
+		</div>
+
+	</div>
 </div>

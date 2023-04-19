@@ -4,51 +4,42 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ClassLibrary.Classes;
+using ClassLibrary.Interfaces;
 
 namespace ClassLibrary.Controllers
 {
     public class ShiftController
     {
-        private List<Shift> _shifts;
+        private IShiftController _shiftDal;
 
-        public ShiftController()
+        public ShiftController(IShiftController shiftController)
         {
-            _shifts = new List<Shift>();
+            _shiftDal = shiftController;
         }
 
-        public void AddShift(Shift shift)
+        public bool AddShift(Shift shift)
         {
-            _shifts.Add(shift);
+            return _shiftDal.Create(shift);
         }
 
-        public void DeleteShift(Shift shift)
+        public bool DeleteShift(Shift shift)
         {
-            _shifts.Remove(shift);
+            return _shiftDal.Delete(shift);
         }
 
         public Shift[] GetAll()
         {
-            return _shifts.ToArray();
+            return _shiftDal.GetAll();
         }
 
-        public Shift[] GetAll(Employee employee)
+        public Shift[] GetAllAssigned(Employee employee)
         {
-            List<Shift> foundShifts = new();
-            foreach (Shift shift in _shifts)
-            {
-                if (shift.Employee == employee)
-                    foundShifts.Add(shift);
-            }
-            return foundShifts.ToArray();
+            return _shiftDal.GetAllAssigned(employee);
         }
 
         public Shift GetById(int id)
         {
-            foreach (Shift shift in _shifts)
-            {
-                if (shift.Id == id) return shift;
-            }
-            return null;
+            return _shiftDal.GetById(id);
         }
     }
 }

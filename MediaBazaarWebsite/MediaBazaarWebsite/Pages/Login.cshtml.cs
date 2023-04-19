@@ -13,14 +13,10 @@ namespace MediaBazaarWebsite.Pages
         [BindProperty]
         public Employee employee { get; set; }
 
-        private EmployeeController _employeeController = new EmployeeController();
-        private DBHelper _dbHelper = new DBHelper();
+        private EmployeeController _employeeController;
         public LoginModel()
         {
-            foreach (Employee employee in _dbHelper.ReadEmployees())
-            {
-                _employeeController.AddEmployee(employee);
-            }
+			_employeeController = new(new DALEmployeeController());
         }
 
         public IActionResult OnPost()

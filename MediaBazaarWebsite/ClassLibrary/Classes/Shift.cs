@@ -10,7 +10,6 @@ namespace ClassLibrary.Classes
     {
         public int Id { get; private set; }
         public Employee Employee { get; private set; }
-        public int EmployeeId { get; private set; }
         public DateTime Date { get; private set; }
         public ShiftType ShiftType { get; private set; }
 
@@ -19,20 +18,25 @@ namespace ClassLibrary.Classes
         public Shift(Employee employee, DateTime date, ShiftType shift)
         {
             Employee = employee;
-            EmployeeId = employee.Id;
             Date = date;
             ShiftType = shift;
         }
 
-        public Shift(int id, int employeeId, DateTime date, ShiftType shift)
+        public Shift(int id, DateTime date, ShiftType shift)
         {
             Id = id;
-            EmployeeId = employeeId;
             Date = date;
             ShiftType = shift;
         }
+		public Shift(int id, Employee employee, DateTime date, ShiftType shift)
+		{
+			Id = id;
+			Date = date;
+			ShiftType = shift;
+            Employee = employee;
+		}
 
-        public void SetEmployee(Employee employee)
+		public void SetEmployee(Employee employee)
         {
             Employee = employee;
         }
@@ -43,7 +47,6 @@ namespace ClassLibrary.Classes
 
         public override string ToString()
         {
-
             return $"{Id}: {Employee.Name} on {DateOnly.FromDateTime(Date)} in the {ShiftType}";
         }
     }

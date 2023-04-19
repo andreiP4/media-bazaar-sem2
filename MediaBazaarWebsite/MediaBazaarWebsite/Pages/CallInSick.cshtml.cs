@@ -13,21 +13,12 @@ namespace MediaBazaarWebsite.Pages
 		public string _reason { get; set; }
         private ShiftController _shiftController;
 		private EmployeeController _employeeController;
-		private DBHelper _dbHelper = new DBHelper();
 		private Employee _loggedInEmployee;
 
 		public CallInSickModel()
 		{
-            _shiftController = new();
-			_employeeController = new();
-			foreach (Shift shift in _dbHelper.ReadShifts(_employeeController))
-			{
-				_shiftController.AddShift(shift);
-			}
-			foreach (Employee employee in _dbHelper.ReadEmployees())
-			{
-				_employeeController.AddEmployee(employee);
-			}
+            _shiftController = new(new DALShiftController());
+			_employeeController = new(new DALEmployeeController());
 		}
         public void OnGet(int id)
         {

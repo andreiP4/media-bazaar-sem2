@@ -4,42 +4,43 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ClassLibrary.Classes;
+using ClassLibrary.Interfaces;
 
 namespace ClassLibrary.Controllers
 {
     public class EmployeeController
     {
-        public List<Employee> _employees;
+        private IEmployeeController _employeeDal;
 
         public Employee? LoggedInEmployee { get; private set; }
-        public EmployeeController()
+        public EmployeeController(IEmployeeController employeeController)
         {
-            _employees = new List<Employee>();
+            _employeeDal = employeeController;
         }
-        public void ClearEmployees()
+        //public void ClearEmployees()
+        //{
+        //    _employees.Clear();
+        //}
+        public bool AddEmployee(Employee employee)
         {
-            _employees.Clear();
+            return _employeeDal.Create(employee);
         }
-        public void AddEmployee(Employee employee)
+        public bool RemoveEmployee(Employee employee)
         {
-            _employees.Add(employee);
-        }
-        public void RemoveEmployee(Employee employee)
-        {
-            _employees.Remove(employee);
+            return _employeeDal.Delete(employee);
         }
         public Employee[] GetAll()
         {
-            return _employees.ToArray();
+            return _employeeDal.GetAll();
         }
 
         public Employee Get(int id)
         {
-            foreach (Employee employee in GetAll())
-            {
-                if (employee.Id == id) return employee;
-            }
-            return null;
+			foreach (Employee employee in GetAll())
+			{
+				if (employee.Id == id) return employee;
+			}
+			return null;
         }
 
         public Employee Get(string username)
@@ -53,7 +54,7 @@ namespace ClassLibrary.Controllers
 
         public bool Login(string username, string password)
         {
-            foreach (var emp in _employees)
+            foreach (var emp in GetAll())
             {
                 if (emp.Username == username && emp.Password == password)
                 {

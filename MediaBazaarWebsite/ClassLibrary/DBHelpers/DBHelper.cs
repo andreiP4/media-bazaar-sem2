@@ -10,7 +10,7 @@ using ClassLibrary.Controllers;
 
 namespace ClassLibrary.DBHelpers
 {
-    public class DBHelper
+    public class DBHelper1
     {
         private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar; User Id = dbi501708_mbazaar; Password = mediabazaardb;";
 
@@ -192,9 +192,9 @@ namespace ClassLibrary.DBHelpers
 
                         while (dr.Read())
                         {
-                            ShiftType shift;
-                            Enum.TryParse(dr[3].ToString(), true, out shift);
-                            Shift newShift = new Shift(Convert.ToInt32(dr[0]), Convert.ToInt32(dr[1]), Convert.ToDateTime(dr[2]), shift);
+                            ShiftType type;
+                            Enum.TryParse(dr[3].ToString(), true, out type);
+                            Shift newShift = new Shift(Convert.ToInt32(dr[0]), Convert.ToDateTime(dr[2]), type);
                             newShift.SetEmployee(employeeController.Get(Convert.ToInt32(dr[1])));
                             shifts.Add(newShift);
                         }
