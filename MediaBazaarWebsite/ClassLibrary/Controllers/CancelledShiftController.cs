@@ -1,4 +1,5 @@
 ﻿using ClassLibrary.Classes;
+using ClassLibrary.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,24 +10,32 @@ namespace ClassLibrary.Controllers
 {
 	public class CancelledShiftController
 	{
-        private List<CancelledShift> _cancelledShifts = new List<CancelledShift>();
-        public CancelledShiftController()
+        private ICancelledShiftController _cancelledShiftDal;
+        public CancelledShiftController(ICancelledShiftController cancelledShiftController)
         {
-            
+            _cancelledShiftDal = cancelledShiftController;
         }
-        public CancelledShift[] GetAll()
+        public bool Add(CancelledShift cancelledShift)
         {
-            return _cancelledShifts.ToArray();
+            return _cancelledShiftDal.Create(cancelledShift);
         }
-        public void Add(CancelledShift cancelledShift)
+        public bool Delete(CancelledShift cancelledShift)
         {
-            _cancelledShifts.Add(cancelledShift);
+            return _cancelledShiftDal.Delete(cancelledShift);
         }
-        public void Delete(CancelledShift cancelledShift)
+        public CancelledShift GetById(int id)
         {
-            _cancelledShifts.Remove(cancelledShift);
+            return _cancelledShiftDal.GetById(id);
         }
-        public void Search()
+        public CancelledShift[] GetAllAssigned(Employee employee)
+        {
+            return _cancelledShiftDal.GetAllAssigned(employee);
+        }
+		public CancelledShift[] GetAll()
+		{
+			return _cancelledShiftDal.GetAll();
+		}
+		public void Search()
         {
             // later change
         }
