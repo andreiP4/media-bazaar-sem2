@@ -1,0 +1,180 @@
+﻿using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ClassLibrary.DBHelpers
+{
+	public class DALShiftController : IShiftController
+	{
+		private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar; User Id = dbi501708_mbazaar; Password = mediabazaardb;";
+
+		public bool Create(Shift shift)
+		{
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "INSERT INTO Shift (EmployeeId, Date, ShiftType) VALUES (@employeeid, @date, @shiftType)";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@employeeid", shift.Employee.Id);
+						cmd.Parameters.AddWithValue("@date", shift.Date);
+						cmd.Parameters.AddWithValue("@shiftType", shift.ShiftType.ToString());
+
+						conn.Open();
+						int result = cmd.ExecuteNonQuery();
+
+						if (result < 0) return false;
+					}
+
+				}
+				return true;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
+		}
+
+		public bool Delete(Shift shift)
+		{
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "DELETE FROM Shift WHERE Id = @id";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", shift.Id);
+
+						conn.Open();
+						int result = cmd.ExecuteNonQuery();
+
+						if (result < 0) return false;
+					}
+				}
+				return true;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
+		}
+
+		public Shift[] GetAll()
+		{
+			try
+			{
+				List<Shift> shifts = new();
+				EmployeeController employeeController = new EmployeeController(new DALEmployeeController());
+
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM Shift";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							ShiftType type;
+							Enum.TryParse(dr[3].ToString(), true, out type);
+							Shift newShift = new Shift(Convert.ToInt32(dr[0]), Convert.ToDateTime(dr[2]), type);
+							newShift.SetEmployee(employeeController.Get(Convert.ToInt32(dr[1])));
+							shifts.Add(newShift);
+						}
+					}
+
+				}
+				return shifts.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+		}
+		public Shift[] GetAllAssigned(Employee employee)
+		{
+			try
+			{
+				List<Shift> shifts = new();
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM Shift WHERE EmployeeId = @id";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", employee.Id);
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							ShiftType type;
+							Enum.TryParse(dr[3].ToString(), true, out type);
+							Shift newShift = new Shift(Convert.ToInt32(dr[0]), employee, Convert.ToDateTime(dr[2]), type);
+
+							shifts.Add(newShift);
+						}
+					}
+
+				}
+				return shifts.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+		}
+
+		public Shift GetById(int id)
+		{
+			try
+			{
+				Shift shift;
+				EmployeeController employeeController = new EmployeeController(new DALEmployeeController());
+
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM Shift Where Id = @id";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", id);
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							ShiftType type;
+							Enum.TryParse(dr[3].ToString(), true, out type);
+							shift = new Shift(Convert.ToInt32(dr[0]), Convert.ToDateTime(dr[2]), type);
+							shift.SetEmployee(employeeController.Get(Convert.ToInt32(dr[1])));
+							return shift;
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+			return null;
+		}
+
+		public bool Update(Shift shift)
+		{
+			throw new NotImplementedException();
+		}
+	}
+}

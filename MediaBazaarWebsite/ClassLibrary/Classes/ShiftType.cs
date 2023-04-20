@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassLibrary
+namespace ClassLibrary.Classes
 {
-	public enum ShiftType
-	{
-		Morning,
-		Afternoon,
-		Evening
-	}
+    public enum ShiftType
+    {
+        Morning,
+        Afternoon,
+        Evening
+    }
 }

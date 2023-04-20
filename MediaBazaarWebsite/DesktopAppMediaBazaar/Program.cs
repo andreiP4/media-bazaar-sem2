@@ -1,4 +1,4 @@
-using ClassLibrary;
+using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
@@ -14,9 +14,7 @@ namespace DesktopAppMediaBazaar
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            DBHelper _dbHelper = new DBHelper();
-
-            Application.Run(new LoginForm(_dbHelper));
+            Application.Run(new LoginForm());
         }
     }
 }

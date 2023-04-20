@@ -4,10 +4,9 @@
 	ViewData["Title"] = "Home";
 }
 
+<h1>Welcome, @Model._loggedInEmployee.Username !</h1>
 
-
-
-<h2 class="mt-3 mb-2">Announcements:</h2>
+<h2 class="mt-3 mb-2">Announcements(HARDCODED):</h2>
 <div class="row">
 	<div class="col">
 		<div class="card">
@@ -41,36 +40,64 @@
 
 <h2 class="mt-3">Shifts:</h2>
 <div class="row">
-	<div class="col">
-		<div class="card">
-			<div class="card-body">
-				<h5 class="card-title">Wednesday(March 22)</h5>
-				<p class="card-text">8am - 4pm</p>
+	@{
+		int i = 0;
+	}
+	@foreach (var shift in Model._assignedShifts)
+	{
+		<div class="col-3">
+			<div class="card">
+				<div class="card-body">
+					<h5 class="card-title">
+						@shift.Date.ToShortDateString()
+					</h5>
+					@{
+						if (shift.ShiftType == ClassLibrary.Classes.ShiftType.Morning)
+						{
+							<p class="card-text">8am - 12pm</p>
+						}
+						else if (shift.ShiftType == ClassLibrary.Classes.ShiftType.Afternoon)
+						{
+							<p class="card-text">12pm - 4pm</p>
+						}
+						else if (shift.ShiftType == ClassLibrary.Classes.ShiftType.Evening)
+						{
+							<p class="card-text">4pm - 8pm</p>
+						}
+					}
+					@*<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+				Call in sick
+				</button>*@
+					<a asp-page="/CallInSick" asp-route-id="@shift.Id" class="btn btn-primary">More details</a>
+
+					@*<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+				<div class="modal-dialog">
+				<div class="modal-content">
+				<div class="modal-header">
+				<h1 class="modal-title fs-5" id="exampleModalLabel">Call in sick for @shift.Date.ToShortDateString()</h1>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+				<form method="post" asp-page-handler="Send">
+				<label asp-for="_reason">Reason:  </label>
+				<input type="text" asp-for="_reason" placeholder="Type your reason..." class="inputs"><br />
+				<span asp-validation-for="_reason" style="color: red"></span><br />
+				<input type="hidden" class="inputs" asp-for="@Model.index">
+
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				<button type="submit" class="btn btn-primary">Send</button>
+
+				</form>
+
+				</div>
+
+				</div>
+				</div>
+				</div>*@
+
+				</div>
 			</div>
 		</div>
-	</div>
-	<div class="col">
-		<div class="card">
-			<div class="card-body">
-				<h4 class="card-title">Friday(March 24)</h4>
-				<p class="card-text">4pm - 8pm</p>
-			</div>
-		</div>
-	</div>
-	<div class="col">
-		<div class="card">
-			<div class="card-body">
-				<h4 class="card-title">Saturday(March 25)</h4>
-				<p class="card-text">8am - 4pm</p>
-			</div>
-		</div>
-	</div>
-	<div class="col">
-		<div class="card">
-			<div class="card-body">
-				<h4 class="card-title">Sunday(March 26)</h4>
-				<p class="card-text">8am - 4pm</p>
-			</div>
-		</div>
-	</div>
+		i++;
+	}
 </div>

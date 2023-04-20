@@ -4,13 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassLibrary
+namespace ClassLibrary.Classes
 {
-	public class User
-	{
+    public class User
+    {
         public User()
         {
-            
+
         }
         public User(string username, string password, bool isAdmin)
         {
@@ -19,10 +19,10 @@ namespace ClassLibrary
             IsAdmin = isAdmin;
         }
         public int Id { get; set; }
-		public string Username { get; set; }
-		public string Password { get; set; }
+        public string Username { get; set; }
+        public string Password { get; set; }
         public bool IsAdmin { get; set; }
 
 
-	}
+    }
 }

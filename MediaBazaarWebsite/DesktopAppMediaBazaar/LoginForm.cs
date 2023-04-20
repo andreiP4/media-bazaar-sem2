@@ -1,31 +1,25 @@
-using ClassLibrary;
+using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
-	public partial class LoginForm : Form
+    public partial class LoginForm : Form
 	{
-		DBHelper _dbHelper;
 		public UserController UserController { get; private set; } = new UserController();
-		public EmployeeController EmployeeController { get; private set; } = new EmployeeController();
-		public ShiftController ShiftController { get; private set; } = new ShiftController();
+		public EmployeeController EmployeeController { get; private set; } = new (new DALEmployeeController());
+		public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
 
 
 
-		public LoginForm(DBHelper dbHelper)
+		public LoginForm()
 		{
 			InitializeComponent();
-			_dbHelper = dbHelper;
 
 			UserController.AddUser(new User("admin1", "123", true));
 			UserController.AddUser(new User("admin2", "123", true));
 			UserController.AddUser(new User("mgr1", "123", false));
 			UserController.AddUser(new User("mgr2", "123", false));
-
-			foreach (Employee employee in _dbHelper.ReadEmployees())
-			{
-				EmployeeController.AddEmployee(employee);
-			}
-
 		}
 
 		private void btnLogin_Click(object sender, EventArgs e)
@@ -44,14 +38,14 @@ namespace DesktopAppMediaBazaar
 
 			if (_loggedInuser.IsAdmin)
 			{
-				AdminLandingForm form = new AdminLandingForm(this, _dbHelper);
+				AdminLandingForm form = new AdminLandingForm(this);
 				this.Hide();
 				form.ShowDialog();
 			}
 
 			else if (_loggedInuser.IsAdmin == false)
 			{
-				ManagerLandingForm form = new ManagerLandingForm(this, _dbHelper);
+				ManagerLandingForm form = new ManagerLandingForm(this);
 				this.Hide();
 				form.ShowDialog();
 			}

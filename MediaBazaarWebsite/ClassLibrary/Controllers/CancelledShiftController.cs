@@ -1,0 +1,43 @@
+﻿using ClassLibrary.Classes;
+using ClassLibrary.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ClassLibrary.Controllers
+{
+	public class CancelledShiftController
+	{
+        private ICancelledShiftController _cancelledShiftDal;
+        public CancelledShiftController(ICancelledShiftController cancelledShiftController)
+        {
+            _cancelledShiftDal = cancelledShiftController;
+        }
+        public bool Add(CancelledShift cancelledShift)
+        {
+            return _cancelledShiftDal.Create(cancelledShift);
+        }
+        public bool Delete(CancelledShift cancelledShift)
+        {
+            return _cancelledShiftDal.Delete(cancelledShift);
+        }
+        public CancelledShift GetById(int id)
+        {
+            return _cancelledShiftDal.GetById(id);
+        }
+        public CancelledShift[] GetAllAssigned(Employee employee)
+        {
+            return _cancelledShiftDal.GetAllAssigned(employee);
+        }
+		public CancelledShift[] GetAll()
+		{
+			return _cancelledShiftDal.GetAll();
+		}
+		public void Search()
+        {
+            // later change
+        }
+    }
+}

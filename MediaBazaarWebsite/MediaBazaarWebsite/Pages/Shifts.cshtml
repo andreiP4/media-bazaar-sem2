@@ -1,10 +1,20 @@
 ﻿@page
-@model Pages_Shifts
+@model Shifts
 @{
     ViewData["Title"] = "Shifts";
 }
 
 <h1>@ViewData["Title"]</h1>
+
+
+@{
+	foreach(var shift in Model._assignedShifts)
+	{
+		<h3>Date: @shift.Date</h3>
+		<h3>Shiftype: @shift.ShiftType</h3>
+
+	}
+}
 
 
 <body>
