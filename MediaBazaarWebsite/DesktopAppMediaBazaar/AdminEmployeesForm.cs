@@ -49,7 +49,7 @@ namespace DesktopAppMediaBazaar
 
 				int _index = Convert.ToInt32(split[0]);
 
-				Employee _employee = _employeeController.Get(_index);
+				Employee _employee = _employeeController.GetById(_index);
 
 				AdminEmployeeDetails form = new AdminEmployeeDetails(_login, _employee);
 				this.Hide();
@@ -67,7 +67,7 @@ namespace DesktopAppMediaBazaar
 
 				int _index = Convert.ToInt32(split[0]);
 
-				Employee _employee = _employeeController.Get(_index);
+				Employee _employee = _employeeController.GetById(_index);
 				_employeeController.RemoveEmployee(_employee);
 				lbxEmployees.Items.Clear();
 				foreach (Employee employee in _employeeController.GetAll())

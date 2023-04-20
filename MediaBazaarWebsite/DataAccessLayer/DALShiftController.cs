@@ -90,7 +90,7 @@ namespace ClassLibrary.DBHelpers
 							ShiftType type;
 							Enum.TryParse(dr[3].ToString(), true, out type);
 							Shift newShift = new Shift(Convert.ToInt32(dr[0]), Convert.ToDateTime(dr[2]), type);
-							newShift.SetEmployee(employeeController.Get(Convert.ToInt32(dr[1])));
+							newShift.SetEmployee(employeeController.GetById(Convert.ToInt32(dr[1])));
 							shifts.Add(newShift);
 						}
 					}
@@ -159,7 +159,7 @@ namespace ClassLibrary.DBHelpers
 							ShiftType type;
 							Enum.TryParse(dr[3].ToString(), true, out type);
 							shift = new Shift(Convert.ToInt32(dr[0]), Convert.ToDateTime(dr[2]), type);
-							shift.SetEmployee(employeeController.Get(Convert.ToInt32(dr[1])));
+							shift.SetEmployee(employeeController.GetById(Convert.ToInt32(dr[1])));
 							return shift;
 						}
 					}

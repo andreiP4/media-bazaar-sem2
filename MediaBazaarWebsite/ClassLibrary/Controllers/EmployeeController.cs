@@ -34,7 +34,7 @@ namespace ClassLibrary.Controllers
             return _employeeDal.GetAll();
         }
 
-        public Employee Get(int id)
+        public Employee GetById(int id)
         {
 			foreach (Employee employee in GetAll())
 			{

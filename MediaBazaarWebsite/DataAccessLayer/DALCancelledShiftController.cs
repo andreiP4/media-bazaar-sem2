@@ -1,7 +1,10 @@
 ﻿using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 using ClassLibrary.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,27 +16,184 @@ namespace DataAccessLayer
 		private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar; User Id = dbi501708_mbazaar; Password = mediabazaardb;";
 		public bool Create(CancelledShift cancelledShift)
 		{
-			throw new NotImplementedException();
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "INSERT INTO CancelledShift (ShiftID, AssignedEmployeeID, NewEmployeeID, Reason) VALUES " +
+						"(@shiftId, @assignedEmployeeId, @newEmployeeId, @reason)";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@shiftId", cancelledShift.Shift.Id);
+						cmd.Parameters.AddWithValue("@assignedEmployeeId", cancelledShift.AssignedEmployee.Id);
+						if(cancelledShift.NewEmployee != null)
+						{
+							cmd.Parameters.AddWithValue("@newEmployeeId", cancelledShift.NewEmployee.Id);
+						}
+						else
+						{
+							cmd.Parameters.AddWithValue("@newEmployeeId",  (object)DBNull.Value);
+						}
+						cmd.Parameters.AddWithValue("@reason", cancelledShift.Reason);
+
+						conn.Open();
+						int result = cmd.ExecuteNonQuery();
+
+						if (result < 0) return false;
+					}
+
+				}
+				return true;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
 		}
 
 		public bool Delete(CancelledShift cancelledShift)
 		{
-			throw new NotImplementedException();
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "INSERT FROM CancelledShift WHERE Id = @id";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", cancelledShift.Id);
+
+						conn.Open();
+						int result = cmd.ExecuteNonQuery();
+
+						if (result < 0) return false;
+					}
+				}
+				return true;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
 		}
 
 		public CancelledShift[] GetAll()
 		{
-			throw new NotImplementedException();
+			try
+			{
+				List<CancelledShift> cancelledShifts = new();
+				EmployeeController _employeeController = new(new DALEmployeeController());
+				ShiftController _shiftController = new (new DALShiftController());
+
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM CancelledShift";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							Shift shift = _shiftController.GetById(Convert.ToInt32(dr[1]));
+							Employee assignedEmployee = _employeeController.GetById(Convert.ToInt32(dr[2]));
+							Employee? newEmployee = _employeeController.GetById(Convert.ToInt32(dr[3]));
+
+							CancelledShift newCancelledShift = new CancelledShift(Convert.ToInt32(dr[0]), shift, 
+								assignedEmployee, newEmployee, dr[4].ToString());
+
+							cancelledShifts.Add(newCancelledShift);
+						}
+					}
+
+				}
+				return cancelledShifts.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
 		}
 
-		public CancelledShift[] GetAllAssigned(Employee employee)
+		public CancelledShift[] GetAllAssigned(Employee employee) // is employee supposed to be for Assigned employee
+																  // or new Employee
 		{
-			throw new NotImplementedException();
+			try
+			{
+				List<CancelledShift> cancelledShifts = new();
+				EmployeeController _employeeController = new(new DALEmployeeController());
+				ShiftController _shiftController = new(new DALShiftController());
+
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM CancelledShift WHERE NewEmployeeID = @id"; // I put new Employee here, idk
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", employee.Id);
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							Shift shift = _shiftController.GetById(Convert.ToInt32(dr[1]));
+							Employee assignedEmployee = _employeeController.GetById(Convert.ToInt32(dr[2]));
+							Employee? newEmployee = _employeeController.GetById(Convert.ToInt32(dr[3]));
+
+							CancelledShift newCancelledShift = new CancelledShift(Convert.ToInt32(dr[0]), shift,
+								assignedEmployee, newEmployee, dr[4].ToString());
+
+							cancelledShifts.Add(newCancelledShift);
+						}
+					}
+
+				}
+				return cancelledShifts.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
 		}
 
 		public CancelledShift GetById(int id)
 		{
-			throw new NotImplementedException();
+			try
+			{
+				CancelledShift cancelledShift;
+				EmployeeController _employeeController = new(new DALEmployeeController());
+				ShiftController _shiftController = new(new DALShiftController());
+
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM CancelledShift WHERE Id = @id"; 
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", id);
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							Shift shift = _shiftController.GetById(Convert.ToInt32(dr[1]));
+							Employee assignedEmployee = _employeeController.GetById(Convert.ToInt32(dr[2]));
+							Employee? newEmployee = _employeeController.GetById(Convert.ToInt32(dr[3]));
+
+							cancelledShift = new CancelledShift(Convert.ToInt32(dr[0]), shift, 
+								assignedEmployee, newEmployee, dr[4].ToString());
+							return cancelledShift;
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+			return null;
 		}
 
 		public bool Update(CancelledShift cancelledShift)

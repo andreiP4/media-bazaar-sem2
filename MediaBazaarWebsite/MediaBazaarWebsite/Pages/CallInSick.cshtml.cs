@@ -12,10 +12,8 @@ namespace MediaBazaarWebsite.Pages
         public Shift _selectedShift;
 		[BindProperty]
 		public string _reason { get; set; }
-		private int Id { get; set; } = 5;
         private ShiftController _shiftController;
 		private EmployeeController _employeeController;
-		//private Employee _loggedInEmployee;
 
 		public CallInSickModel()
 		{
@@ -24,15 +22,14 @@ namespace MediaBazaarWebsite.Pages
 		}
         public void OnGet(int id)
         {
-			Id = id;
 			_selectedShift = _shiftController.GetById(id);
-			_employeeController.LoggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username")); ;
 		}
 		public IActionResult OnPost()
 		{
+			int idTest = Convert.ToInt16(HttpContext.GetRouteData().Values["id"]);
 			CancelledShift cancelledShift = new CancelledShift();
 			cancelledShift.AssignedEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
-			cancelledShift.Shift = _shiftController.GetById(Id);
+			cancelledShift.Shift = _shiftController.GetById(idTest);
 			cancelledShift.Reason = _reason;
 
 			CancelledShiftController cancelledShiftController = new(new DALCancelledShiftController());
