@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lbxShifts = new ListBox();
             btnAdd = new Button();
             btnDelete = new Button();
             panel1 = new Panel();
@@ -36,19 +35,15 @@
             btnShifts = new Button();
             label1 = new Label();
             monthCalendar1 = new MonthCalendar();
+            textBox1 = new TextBox();
+            listBox1 = new ListBox();
+            button1 = new Button();
+            flowLayoutPanel = new FlowLayoutPanel();
+            comboBox1 = new ComboBox();
+            label2 = new Label();
+            label3 = new Label();
             panel1.SuspendLayout();
             SuspendLayout();
-            // 
-            // lbxShifts
-            // 
-            lbxShifts.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            lbxShifts.FormattingEnabled = true;
-            lbxShifts.ItemHeight = 23;
-            lbxShifts.Location = new Point(563, 246);
-            lbxShifts.Margin = new Padding(2, 1, 2, 1);
-            lbxShifts.Name = "lbxShifts";
-            lbxShifts.Size = new Size(390, 211);
-            lbxShifts.TabIndex = 0;
             // 
             // btnAdd
             // 
@@ -56,7 +51,7 @@
             btnAdd.FlatStyle = FlatStyle.Flat;
             btnAdd.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
             btnAdd.ForeColor = Color.White;
-            btnAdd.Location = new Point(563, 478);
+            btnAdd.Location = new Point(726, 536);
             btnAdd.Margin = new Padding(2, 1, 2, 1);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(189, 69);
@@ -71,7 +66,7 @@
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
             btnDelete.ForeColor = Color.White;
-            btnDelete.Location = new Point(756, 479);
+            btnDelete.Location = new Point(919, 537);
             btnDelete.Margin = new Padding(2, 1, 2, 1);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(197, 68);
@@ -124,7 +119,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(860, 49);
+            label1.Location = new Point(820, 89);
             label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
             label1.Size = new Size(185, 39);
@@ -133,36 +128,103 @@
             // 
             // monthCalendar1
             // 
-            monthCalendar1.Location = new Point(995, 246);
+            monthCalendar1.Location = new Point(790, 172);
             monthCalendar1.Margin = new Padding(10, 12, 10, 12);
             monthCalendar1.Name = "monthCalendar1";
             monthCalendar1.TabIndex = 10;
+            monthCalendar1.DateChanged += monthCalendar1_DateChanged;
+            monthCalendar1.DateSelected += monthCalendar1_DateSelected;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(498, 198);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(187, 27);
+            textBox1.TabIndex = 12;
+            // 
+            // listBox1
+            // 
+            listBox1.FormattingEnabled = true;
+            listBox1.ItemHeight = 20;
+            listBox1.Location = new Point(498, 285);
+            listBox1.Name = "listBox1";
+            listBox1.Size = new Size(279, 204);
+            listBox1.TabIndex = 13;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(692, 196);
+            button1.Name = "button1";
+            button1.Size = new Size(68, 29);
+            button1.TabIndex = 14;
+            button1.Text = "search";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // flowLayoutPanel
+            // 
+            flowLayoutPanel.AutoScroll = true;
+            flowLayoutPanel.FlowDirection = FlowDirection.TopDown;
+            flowLayoutPanel.Location = new Point(1083, 178);
+            flowLayoutPanel.Name = "flowLayoutPanel";
+            flowLayoutPanel.Size = new Size(309, 329);
+            flowLayoutPanel.TabIndex = 15;
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(498, 251);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(262, 28);
+            comboBox1.TabIndex = 16;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(498, 172);
+            label2.Name = "label2";
+            label2.Size = new Size(129, 20);
+            label2.TabIndex = 17;
+            label2.Text = "Search employees";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(498, 228);
+            label3.Name = "label3";
+            label3.Size = new Size(131, 20);
+            label3.TabIndex = 18;
+            label3.Text = "Select department";
             // 
             // AdminShiftsForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1537, 859);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(comboBox1);
+            Controls.Add(flowLayoutPanel);
+            Controls.Add(button1);
+            Controls.Add(listBox1);
+            Controls.Add(textBox1);
             Controls.Add(monthCalendar1);
             Controls.Add(label1);
             Controls.Add(panel1);
             Controls.Add(btnDelete);
             Controls.Add(btnAdd);
-            Controls.Add(lbxShifts);
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Margin = new Padding(2, 1, 2, 1);
             Name = "AdminShiftsForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "AdminShiftsForm";
             FormClosing += AdminShiftsForm_FormClosing;
+            Load += AdminShiftsForm_Load;
             panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private ListBox lbxShifts;
         private Button btnAdd;
         private Button btnDelete;
         private Panel panel1;
@@ -170,5 +232,12 @@
         private Button btnShifts;
         private Label label1;
         private MonthCalendar monthCalendar1;
+        private TextBox textBox1;
+        private ListBox listBox1;
+        private Button button1;
+        private FlowLayoutPanel flowLayoutPanel;
+        private ComboBox comboBox1;
+        private Label label2;
+        private Label label3;
     }
 }
