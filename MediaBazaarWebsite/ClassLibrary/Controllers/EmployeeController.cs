@@ -12,7 +12,7 @@ namespace ClassLibrary.Controllers
     {
         private IEmployeeController _employeeDal;
 
-        public Employee? LoggedInEmployee { get; private set; }
+        public Employee? LoggedInEmployee { get; set; }
         public EmployeeController(IEmployeeController employeeController)
         {
             _employeeDal = employeeController;

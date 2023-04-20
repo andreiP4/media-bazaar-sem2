@@ -23,6 +23,7 @@ namespace ClassLibrary.Classes
         public ShiftType? AvailableShift1 { get; private set; }
         public ShiftType? AvailableShift2 { get; private set; }
         public string ProfilePicture { get; private set; }
+        public Department Department { get; set; }
 
         public Employee()
         {

@@ -4,7 +4,7 @@ using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
-    public partial class AdminAddingEmployeeForm : Form
+	public partial class AdminAddingEmployeeForm : Form
 	{
 		EmployeeController _employeeController;
 		ShiftController _shiftController;

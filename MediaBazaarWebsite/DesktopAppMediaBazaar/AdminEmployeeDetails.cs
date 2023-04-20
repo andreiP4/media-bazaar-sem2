@@ -13,7 +13,7 @@ using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
-    public partial class AdminEmployeeDetails : Form
+	public partial class AdminEmployeeDetails : Form
 	{
 		EmployeeController _employeeController;
 		ShiftController _shiftController;
