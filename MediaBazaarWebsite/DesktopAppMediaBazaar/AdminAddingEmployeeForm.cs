@@ -109,5 +109,10 @@ namespace DesktopAppMediaBazaar
         {
             _login.Close();
         }
+
+        private void comboBoxDepartment_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
