@@ -15,8 +15,10 @@ namespace ClassLibrary.Controllers
         {
             _cancelledShiftDal = cancelledShiftController;
         }
-        public bool Add(CancelledShift cancelledShift)
+        public bool Add(CancelledShift cancelledShift, IShiftController shiftController)
         {
+            cancelledShift.Shift.IsCancelled = true;
+            shiftController.Update(cancelledShift.Shift);
             return _cancelledShiftDal.Create(cancelledShift);
         }
         public bool Delete(CancelledShift cancelledShift)

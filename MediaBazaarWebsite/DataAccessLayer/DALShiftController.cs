@@ -183,7 +183,34 @@ namespace ClassLibrary.DBHelpers
 
 		public bool Update(Shift shift)
 		{
-			throw new NotImplementedException();
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "UPDATE Shift SET EmployeeId = @employeeId, Date = @date, ShiftType = @shiftType, IsCancelled = @isCancelled " + "WHERE Id = @id";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", shift.Id);
+						cmd.Parameters.AddWithValue("@employeeid", shift.Employee.Id);
+						cmd.Parameters.AddWithValue("@date", shift.Date);
+						cmd.Parameters.AddWithValue("@shiftType", shift.ShiftType.ToString());
+						cmd.Parameters.AddWithValue("@isCancelled", shift.IsCancelled);
+
+						conn.Open();
+						int result = cmd.ExecuteNonQuery();
+
+						if (result < 0) return false;
+					}
+
+				}
+				return true;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
+
 		}
 	}
 }

@@ -31,9 +31,10 @@ namespace MediaBazaarWebsite.Pages
 			cancelledShift.AssignedEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
 			cancelledShift.Shift = _shiftController.GetById(idTest);
 			cancelledShift.Reason = _reason;
+			//_shiftController.GetById(idTest).IsCancelled = true;
 
 			CancelledShiftController cancelledShiftController = new(new DALCancelledShiftController());
-			cancelledShiftController.Add(cancelledShift);
+			cancelledShiftController.Add(cancelledShift, new DALShiftController());
 			//_shiftController.DeleteShift(_selectedShift);
 			return RedirectToPage("Index");
 		}
