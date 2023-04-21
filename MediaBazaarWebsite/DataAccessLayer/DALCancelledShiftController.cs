@@ -10,7 +10,7 @@ namespace DataAccessLayer
 {
 	public class DALCancelledShiftController : ICancelledShiftController
 	{
-		private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar; User Id = dbi501708_mbazaar; Password = mediabazaardb;";
+		private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar2; User Id = dbi501708_mbazaar2; Password = mediabazaardb2;";
 		public bool Create(CancelledShift cancelledShift)
 		{
 			throw new NotImplementedException();

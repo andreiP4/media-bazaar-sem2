@@ -12,7 +12,7 @@ namespace ClassLibrary.DBHelpers
 {
 	public class DALShiftController : IShiftController
 	{
-		private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar; User Id = dbi501708_mbazaar; Password = mediabazaardb;";
+		private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar2; User Id = dbi501708_mbazaar2; Password = mediabazaardb2;";
 
 		public bool Create(Shift shift)
 		{
