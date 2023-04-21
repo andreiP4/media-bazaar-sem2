@@ -30,19 +30,11 @@ namespace ClassLibrary.Classes
 
         }
 
-
-        public Employee(string username, string password, string name)
+        public Employee(string username, string password, Department department, string name, string email, string phone, decimal salary)
         {
             Username = username;
             Password = password;
-            Name = name;
-            HireDate = DateTime.Now;
-        }
-
-        public Employee(string username, string password, string name, string email, string phone, decimal salary)
-        {
-            Username = username;
-            Password = password;
+            Department = department;
             Name = name;
             Email = email;
             Phone = phone;
@@ -51,12 +43,13 @@ namespace ClassLibrary.Classes
             ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
         }
 
-        public Employee(int id, string username, string password, string name, string email, string phone, decimal salary, ShiftType availableShift1, ShiftType availableShift2, DateTime hireDate)
+        public Employee(int id, string username, string password, Department department, string name, string email, string phone, decimal salary, DateTime hireDate, ShiftType availableShift1, ShiftType availableShift2)
         {
             Id = id;
             Username = username;
             Password = password;
             Name = name;
+            Department = department;
             Email = email;
             Phone = phone;
             Salary = salary;
@@ -83,6 +76,7 @@ namespace ClassLibrary.Classes
         public void SetShift(ShiftType shiftType)
         {
             AvailableShift1 = shiftType;
+            AvailableShift2 = null;
         }
 
         public override string ToString()

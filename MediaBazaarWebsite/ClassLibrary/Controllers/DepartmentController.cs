@@ -16,15 +16,15 @@ namespace ClassLibrary.Controllers
         {
             _departmentDAL = departmentController;
         }
-        public bool AddDepartment(Department department)
+        public bool Create(Department department)
         {
             return _departmentDAL.Create(department);
         }
-        public bool RemoveDepartment(Department department)
+        public bool Remove(Department department)
         {
             return _departmentDAL.Delete(department);
         }
-        public bool UpdateDepartment(Department department)
+        public bool Update(Department department)
         {
             return _departmentDAL.Update(department);
         }

@@ -53,15 +53,15 @@ namespace DesktopAppMediaBazaar
 			this.Close();
 		}
 
-		private void btnAddDepartment_Click(object sender, EventArgs e)
-		{
-			if (tbDepartmentName.Text != string.Empty)
-			{
-				Department department = new Department(tbDepartmentName.Text);
-				_departmentController.AddDepartment(department);
-				lbDepartments.Items.Add(department.Name);
-			}
-		}
+        private void btnAddDepartment_Click(object sender, EventArgs e)
+        {
+            if (tbDepartmentName.Text != string.Empty)
+            {
+                Department department = new Department(tbDepartmentName.Text);
+                _departmentController.Create(department);
+                lbDepartments.Items.Add(department.Name);
+            }
+        }
 
 		private void btnCancelledShifts_Click(object sender, EventArgs e)
 		{

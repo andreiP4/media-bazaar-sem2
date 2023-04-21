@@ -10,11 +10,13 @@ using System.Windows.Forms;
 using ClassLibrary.Classes;
 using ClassLibrary.Controllers;
 using ClassLibrary.DBHelpers;
+using DataAccessLayer;
 
 namespace DesktopAppMediaBazaar
 {
 	public partial class AdminEmployeeDetails : Form
 	{
+		DepartmentController _departmentController = new(new DALDepartments());
 		EmployeeController _employeeController;
 		ShiftController _shiftController;
 		Employee _employee;
@@ -35,6 +37,11 @@ namespace DesktopAppMediaBazaar
 			numUpDownSalary.Value = _employee.Salary;
 			lbxShiftsWorked.Items.Clear();
 			lbxFutureShifts.Items.Clear();
+
+			foreach (Department department in _departmentController.GetAll())
+			{
+				comboBoxDepartment.Items.Add(department.Name);
+			}
 
 			if (_employee.AvailableShift1 == ShiftType.Morning || _employee.AvailableShift2 == ShiftType.Morning)
 			{
@@ -76,6 +83,13 @@ namespace DesktopAppMediaBazaar
 			string username = tbxUsername.Text;
 			string phone = tbxPhone.Text;
 			decimal salary = numUpDownSalary.Value;
+
+			string departmentName = null;
+			if (comboBoxDepartment.SelectedIndex != -1)
+			{
+				departmentName = comboBoxDepartment.SelectedItem.ToString();
+			}
+			Department? _department = _departmentController.Get(departmentName);
 
 			_employee.ChangeDetails(name, username, phone, salary);
 

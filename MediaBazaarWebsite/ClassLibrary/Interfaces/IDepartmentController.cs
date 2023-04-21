@@ -14,6 +14,7 @@ namespace ClassLibrary.Interfaces
         public bool Update(Department department);
         public bool Delete(Department department);
         public Department[] GetAll();
-        public Department GetById(int id);
+        public Department Get(int id);
+        public Department Get(string name);
     }
 }

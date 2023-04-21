@@ -1,5 +1,7 @@
 ﻿using ClassLibrary.Classes;
 using ClassLibrary.Interfaces;
+using ClassLibrary.Controllers;
+using DataAccessLayer;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -11,7 +13,7 @@ namespace ClassLibrary.DBHelpers
 {
 	public class DALEmployeeController : IEmployeeController
 	{
-		private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar; User Id = dbi501708_mbazaar; Password = mediabazaardb;";
+		private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar2; User Id = dbi501708_mbazaar2; Password = mediabazaardb2;";
 
 
 		public bool Create(Employee employee)
@@ -20,12 +22,13 @@ namespace ClassLibrary.DBHelpers
 			{
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "INSERT INTO Employee (Username, Password, Name, Email, Phone, AvailableShift1, AvailableShift2, ProfilePicture, Salary, HireDate) VALUES (@username, @password, @name, @email, @phone, @availableShift1, @availableShift2, @profilepicture, @salary, @hiredate)";
+					string sql = "INSERT INTO Employee (Username, Password, DepartmentID, Name, Email, Phone, AvailableShift1, AvailableShift2, ProfilePicture, Salary, HireDate) VALUES (@username, @password, @departmentID, @name, @email, @phone, @availableShift1, @availableShift2, @profilepicture, @salary, @hiredate)";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
 						cmd.Parameters.AddWithValue("@username", employee.Username);
 						cmd.Parameters.AddWithValue("@password", employee.Password);
+						cmd.Parameters.AddWithValue("@departmentID", employee.Department.Id);
 						cmd.Parameters.AddWithValue("@name", employee.Name);
 						cmd.Parameters.AddWithValue("@email", employee.Email);
 						cmd.Parameters.AddWithValue("@phone", employee.Phone);
@@ -81,6 +84,7 @@ namespace ClassLibrary.DBHelpers
 			try
 			{
 				List<Employee> employees = new();
+				DepartmentController _departmentController = new(new DALDepartments());
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
 					string sql = "SELECT * FROM Employee";
@@ -92,11 +96,12 @@ namespace ClassLibrary.DBHelpers
 
 						while (dr.Read())
 						{
+							Department department = _departmentController.Get(Convert.ToInt32(dr[3]));
 							ShiftType shift1, shift2;
-							Enum.TryParse(dr[6].ToString(), true, out shift1);
-							Enum.TryParse(dr[7].ToString(), true, out shift2);
+							Enum.TryParse(dr[9].ToString(), true, out shift1);
+							Enum.TryParse(dr[10].ToString(), true, out shift2);
 
-							employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[3].ToString(), dr[4].ToString(), dr[5].ToString(), Convert.ToDecimal(dr[9]), shift1, shift2, Convert.ToDateTime(dr[10])));
+							employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), department, dr[4].ToString(), dr[5].ToString(), dr[6].ToString(), Convert.ToDecimal(dr[7]), Convert.ToDateTime(dr[8]), shift1, shift2));
 						}
 					}
 
@@ -120,13 +125,14 @@ namespace ClassLibrary.DBHelpers
 			{
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "UPDATE Employee SET Username = @username, Password = @password, Name = @name, Email = @email, Phone = @phone, AvailableShift1 = @availableShift1, AvailableShift2 = @availableShift2, ProfilePicture = @profilepicture, Salary = @salary, HireDate = @hiredate WHERE Id = @id";
+					string sql = "UPDATE Employee SET Username = @username, Password = @password, DepartmentID = @departmentID, Name = @name, Email = @email, Phone = @phone, AvailableShift1 = @availableShift1, AvailableShift2 = @availableShift2, ProfilePicture = @profilepicture, Salary = @salary, HireDate = @hiredate WHERE Id = @id";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
 						cmd.Parameters.AddWithValue("@id", employee.Id);
 						cmd.Parameters.AddWithValue("@username", employee.Username);
 						cmd.Parameters.AddWithValue("@password", employee.Password);
+						cmd.Parameters.AddWithValue("@departmentID", employee.Department.Id);
 						cmd.Parameters.AddWithValue("@name", employee.Name);
 						cmd.Parameters.AddWithValue("@email", employee.Email);
 						cmd.Parameters.AddWithValue("@phone", employee.Phone);

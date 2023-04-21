@@ -28,323 +28,329 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			label1 = new Label();
-			label2 = new Label();
-			label3 = new Label();
-			label4 = new Label();
-			label5 = new Label();
-			label6 = new Label();
-			label7 = new Label();
-			tbxName = new TextBox();
-			tbxUsername = new TextBox();
-			tbxPhone = new TextBox();
-			lblResistrationDate = new Label();
-			numUpDownSalary = new NumericUpDown();
-			label8 = new Label();
-			lbxShiftsWorked = new ListBox();
-			lbxFutureShifts = new ListBox();
-			label9 = new Label();
-			btnSave = new Button();
-			btnBack = new Button();
-			cklEvening = new CheckBox();
-			cklAfternoon = new CheckBox();
-			cklMorning = new CheckBox();
-			comboBoxDepartment = new ComboBox();
-			label10 = new Label();
-			((System.ComponentModel.ISupportInitialize)numUpDownSalary).BeginInit();
-			SuspendLayout();
+			this.label1 = new System.Windows.Forms.Label();
+			this.label2 = new System.Windows.Forms.Label();
+			this.label3 = new System.Windows.Forms.Label();
+			this.label4 = new System.Windows.Forms.Label();
+			this.label5 = new System.Windows.Forms.Label();
+			this.label6 = new System.Windows.Forms.Label();
+			this.label7 = new System.Windows.Forms.Label();
+			this.tbxName = new System.Windows.Forms.TextBox();
+			this.tbxUsername = new System.Windows.Forms.TextBox();
+			this.tbxPhone = new System.Windows.Forms.TextBox();
+			this.lblResistrationDate = new System.Windows.Forms.Label();
+			this.numUpDownSalary = new System.Windows.Forms.NumericUpDown();
+			this.label8 = new System.Windows.Forms.Label();
+			this.lbxShiftsWorked = new System.Windows.Forms.ListBox();
+			this.lbxFutureShifts = new System.Windows.Forms.ListBox();
+			this.label9 = new System.Windows.Forms.Label();
+			this.btnSave = new System.Windows.Forms.Button();
+			this.btnBack = new System.Windows.Forms.Button();
+			this.cklEvening = new System.Windows.Forms.CheckBox();
+			this.cklAfternoon = new System.Windows.Forms.CheckBox();
+			this.cklMorning = new System.Windows.Forms.CheckBox();
+			this.comboBoxDepartment = new System.Windows.Forms.ComboBox();
+			this.label10 = new System.Windows.Forms.Label();
+			((System.ComponentModel.ISupportInitialize)(this.numUpDownSalary)).BeginInit();
+			this.SuspendLayout();
 			// 
 			// label1
 			// 
-			label1.AutoSize = true;
-			label1.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label1.Location = new Point(956, 43);
-			label1.Margin = new Padding(4, 0, 4, 0);
-			label1.Name = "label1";
-			label1.Size = new Size(601, 62);
-			label1.TabIndex = 0;
-			label1.Text = "Employee Details Page";
+			this.label1.AutoSize = true;
+			this.label1.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label1.Location = new System.Drawing.Point(515, 20);
+			this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(307, 32);
+			this.label1.TabIndex = 0;
+			this.label1.Text = "Employee Details Page";
 			// 
 			// label2
 			// 
-			label2.AutoSize = true;
-			label2.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label2.Location = new Point(559, 177);
-			label2.Margin = new Padding(4, 0, 4, 0);
-			label2.Name = "label2";
-			label2.Size = new Size(132, 42);
-			label2.TabIndex = 1;
-			label2.Text = "Name:";
+			this.label2.AutoSize = true;
+			this.label2.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label2.Location = new System.Drawing.Point(301, 83);
+			this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label2.Name = "label2";
+			this.label2.Size = new System.Drawing.Size(69, 21);
+			this.label2.TabIndex = 1;
+			this.label2.Text = "Name:";
 			// 
 			// label3
 			// 
-			label3.AutoSize = true;
-			label3.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label3.Location = new Point(559, 269);
-			label3.Margin = new Padding(4, 0, 4, 0);
-			label3.Name = "label3";
-			label3.Size = new Size(197, 42);
-			label3.TabIndex = 2;
-			label3.Text = "Username:";
+			this.label3.AutoSize = true;
+			this.label3.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label3.Location = new System.Drawing.Point(301, 126);
+			this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label3.Name = "label3";
+			this.label3.Size = new System.Drawing.Size(103, 21);
+			this.label3.TabIndex = 2;
+			this.label3.Text = "Username:";
 			// 
 			// label4
 			// 
-			label4.AutoSize = true;
-			label4.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label4.Location = new Point(559, 365);
-			label4.Margin = new Padding(4, 0, 4, 0);
-			label4.Name = "label4";
-			label4.Size = new Size(136, 42);
-			label4.TabIndex = 3;
-			label4.Text = "Phone:";
+			this.label4.AutoSize = true;
+			this.label4.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label4.Location = new System.Drawing.Point(301, 171);
+			this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label4.Name = "label4";
+			this.label4.Size = new System.Drawing.Size(72, 21);
+			this.label4.TabIndex = 3;
+			this.label4.Text = "Phone:";
 			// 
 			// label5
 			// 
-			label5.AutoSize = true;
-			label5.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label5.Location = new Point(550, 850);
-			label5.Margin = new Padding(4, 0, 4, 0);
-			label5.Name = "label5";
-			label5.Size = new Size(271, 42);
-			label5.TabIndex = 4;
-			label5.Text = "Available time:";
+			this.label5.AutoSize = true;
+			this.label5.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label5.Location = new System.Drawing.Point(296, 398);
+			this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label5.Name = "label5";
+			this.label5.Size = new System.Drawing.Size(142, 21);
+			this.label5.TabIndex = 4;
+			this.label5.Text = "Available time:";
 			// 
 			// label6
 			// 
-			label6.AutoSize = true;
-			label6.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label6.Location = new Point(550, 610);
-			label6.Margin = new Padding(4, 0, 4, 0);
-			label6.Name = "label6";
-			label6.Size = new Size(128, 42);
-			label6.TabIndex = 5;
-			label6.Text = "Salary:";
+			this.label6.AutoSize = true;
+			this.label6.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label6.Location = new System.Drawing.Point(296, 286);
+			this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label6.Name = "label6";
+			this.label6.Size = new System.Drawing.Size(67, 21);
+			this.label6.TabIndex = 5;
+			this.label6.Text = "Salary:";
 			// 
 			// label7
 			// 
-			label7.AutoSize = true;
-			label7.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label7.Location = new Point(550, 491);
-			label7.Margin = new Padding(4, 0, 4, 0);
-			label7.Name = "label7";
-			label7.Size = new Size(319, 42);
-			label7.TabIndex = 6;
-			label7.Text = "Registration date:";
+			this.label7.AutoSize = true;
+			this.label7.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label7.Location = new System.Drawing.Point(296, 230);
+			this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label7.Name = "label7";
+			this.label7.Size = new System.Drawing.Size(165, 21);
+			this.label7.TabIndex = 6;
+			this.label7.Text = "Registration date:";
 			// 
 			// tbxName
 			// 
-			tbxName.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			tbxName.Location = new Point(780, 177);
-			tbxName.Margin = new Padding(4, 2, 4, 2);
-			tbxName.Name = "tbxName";
-			tbxName.Size = new Size(201, 50);
-			tbxName.TabIndex = 7;
+			this.tbxName.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.tbxName.Location = new System.Drawing.Point(420, 83);
+			this.tbxName.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.tbxName.Name = "tbxName";
+			this.tbxName.Size = new System.Drawing.Size(110, 29);
+			this.tbxName.TabIndex = 7;
 			// 
 			// tbxUsername
 			// 
-			tbxUsername.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			tbxUsername.Location = new Point(780, 265);
-			tbxUsername.Margin = new Padding(4, 2, 4, 2);
-			tbxUsername.Name = "tbxUsername";
-			tbxUsername.Size = new Size(201, 50);
-			tbxUsername.TabIndex = 8;
+			this.tbxUsername.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.tbxUsername.Location = new System.Drawing.Point(420, 124);
+			this.tbxUsername.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.tbxUsername.Name = "tbxUsername";
+			this.tbxUsername.Size = new System.Drawing.Size(110, 29);
+			this.tbxUsername.TabIndex = 8;
 			// 
 			// tbxPhone
 			// 
-			tbxPhone.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			tbxPhone.Location = new Point(780, 365);
-			tbxPhone.Margin = new Padding(4, 2, 4, 2);
-			tbxPhone.Name = "tbxPhone";
-			tbxPhone.Size = new Size(201, 50);
-			tbxPhone.TabIndex = 9;
+			this.tbxPhone.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.tbxPhone.Location = new System.Drawing.Point(420, 171);
+			this.tbxPhone.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.tbxPhone.Name = "tbxPhone";
+			this.tbxPhone.Size = new System.Drawing.Size(110, 29);
+			this.tbxPhone.TabIndex = 9;
 			// 
 			// lblResistrationDate
 			// 
-			lblResistrationDate.AutoSize = true;
-			lblResistrationDate.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			lblResistrationDate.Location = new Point(903, 493);
-			lblResistrationDate.Margin = new Padding(4, 0, 4, 0);
-			lblResistrationDate.Name = "lblResistrationDate";
-			lblResistrationDate.Size = new Size(328, 42);
-			lblResistrationDate.TabIndex = 10;
-			lblResistrationDate.Text = "lblResistrationDate";
+			this.lblResistrationDate.AutoSize = true;
+			this.lblResistrationDate.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.lblResistrationDate.Location = new System.Drawing.Point(486, 231);
+			this.lblResistrationDate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.lblResistrationDate.Name = "lblResistrationDate";
+			this.lblResistrationDate.Size = new System.Drawing.Size(169, 21);
+			this.lblResistrationDate.TabIndex = 10;
+			this.lblResistrationDate.Text = "lblResistrationDate";
 			// 
 			// numUpDownSalary
 			// 
-			numUpDownSalary.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			numUpDownSalary.Location = new Point(675, 610);
-			numUpDownSalary.Margin = new Padding(6, 4, 6, 4);
-			numUpDownSalary.Maximum = new decimal(new int[] { 1000000000, 0, 0, 0 });
-			numUpDownSalary.Name = "numUpDownSalary";
-			numUpDownSalary.Size = new Size(390, 50);
-			numUpDownSalary.TabIndex = 13;
+			this.numUpDownSalary.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.numUpDownSalary.Location = new System.Drawing.Point(363, 286);
+			this.numUpDownSalary.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+			this.numUpDownSalary.Maximum = new decimal(new int[] {
+            1000000000,
+            0,
+            0,
+            0});
+			this.numUpDownSalary.Name = "numUpDownSalary";
+			this.numUpDownSalary.Size = new System.Drawing.Size(210, 29);
+			this.numUpDownSalary.TabIndex = 13;
 			// 
 			// label8
 			// 
-			label8.AutoSize = true;
-			label8.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label8.Location = new Point(1534, 149);
-			label8.Margin = new Padding(4, 0, 4, 0);
-			label8.Name = "label8";
-			label8.Size = new Size(246, 42);
-			label8.TabIndex = 14;
-			label8.Text = "Shifts worked:";
+			this.label8.AutoSize = true;
+			this.label8.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label8.Location = new System.Drawing.Point(826, 70);
+			this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label8.Name = "label8";
+			this.label8.Size = new System.Drawing.Size(127, 21);
+			this.label8.TabIndex = 14;
+			this.label8.Text = "Shifts worked:";
 			// 
 			// lbxShiftsWorked
 			// 
-			lbxShiftsWorked.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			lbxShiftsWorked.FormattingEnabled = true;
-			lbxShiftsWorked.ItemHeight = 42;
-			lbxShiftsWorked.Location = new Point(1534, 201);
-			lbxShiftsWorked.Margin = new Padding(4, 2, 4, 2);
-			lbxShiftsWorked.Name = "lbxShiftsWorked";
-			lbxShiftsWorked.Size = new Size(765, 340);
-			lbxShiftsWorked.TabIndex = 15;
+			this.lbxShiftsWorked.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.lbxShiftsWorked.FormattingEnabled = true;
+			this.lbxShiftsWorked.ItemHeight = 21;
+			this.lbxShiftsWorked.Location = new System.Drawing.Point(826, 94);
+			this.lbxShiftsWorked.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.lbxShiftsWorked.Name = "lbxShiftsWorked";
+			this.lbxShiftsWorked.Size = new System.Drawing.Size(414, 151);
+			this.lbxShiftsWorked.TabIndex = 15;
 			// 
 			// lbxFutureShifts
 			// 
-			lbxFutureShifts.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			lbxFutureShifts.FormattingEnabled = true;
-			lbxFutureShifts.ItemHeight = 42;
-			lbxFutureShifts.Location = new Point(1534, 713);
-			lbxFutureShifts.Margin = new Padding(4, 2, 4, 2);
-			lbxFutureShifts.Name = "lbxFutureShifts";
-			lbxFutureShifts.Size = new Size(765, 298);
-			lbxFutureShifts.TabIndex = 17;
+			this.lbxFutureShifts.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.lbxFutureShifts.FormattingEnabled = true;
+			this.lbxFutureShifts.ItemHeight = 21;
+			this.lbxFutureShifts.Location = new System.Drawing.Point(826, 334);
+			this.lbxFutureShifts.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.lbxFutureShifts.Name = "lbxFutureShifts";
+			this.lbxFutureShifts.Size = new System.Drawing.Size(414, 130);
+			this.lbxFutureShifts.TabIndex = 17;
 			// 
 			// label9
 			// 
-			label9.AutoSize = true;
-			label9.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label9.Location = new Point(1534, 646);
-			label9.Margin = new Padding(4, 0, 4, 0);
-			label9.Name = "label9";
-			label9.Size = new Size(221, 42);
-			label9.TabIndex = 16;
-			label9.Text = "Future shifts:";
+			this.label9.AutoSize = true;
+			this.label9.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label9.Location = new System.Drawing.Point(826, 303);
+			this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label9.Name = "label9";
+			this.label9.Size = new System.Drawing.Size(116, 21);
+			this.label9.TabIndex = 16;
+			this.label9.Text = "Future shifts:";
 			// 
 			// btnSave
 			// 
-			btnSave.BackColor = Color.SeaGreen;
-			btnSave.FlatStyle = FlatStyle.Flat;
-			btnSave.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			btnSave.ForeColor = Color.White;
-			btnSave.Location = new Point(1296, 1137);
-			btnSave.Margin = new Padding(4, 2, 4, 2);
-			btnSave.Name = "btnSave";
-			btnSave.Size = new Size(331, 151);
-			btnSave.TabIndex = 18;
-			btnSave.Text = "Save changes";
-			btnSave.UseVisualStyleBackColor = false;
-			btnSave.Click += btnSave_Click;
+			this.btnSave.BackColor = System.Drawing.Color.SeaGreen;
+			this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnSave.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.btnSave.ForeColor = System.Drawing.Color.White;
+			this.btnSave.Location = new System.Drawing.Point(698, 533);
+			this.btnSave.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.btnSave.Name = "btnSave";
+			this.btnSave.Size = new System.Drawing.Size(178, 71);
+			this.btnSave.TabIndex = 18;
+			this.btnSave.Text = "Save changes";
+			this.btnSave.UseVisualStyleBackColor = false;
+			this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
 			// 
 			// btnBack
 			// 
-			btnBack.BackColor = Color.Brown;
-			btnBack.FlatStyle = FlatStyle.Flat;
-			btnBack.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			btnBack.ForeColor = Color.White;
-			btnBack.Location = new Point(845, 1137);
-			btnBack.Margin = new Padding(4, 2, 4, 2);
-			btnBack.Name = "btnBack";
-			btnBack.Size = new Size(321, 151);
-			btnBack.TabIndex = 19;
-			btnBack.Text = "Go back";
-			btnBack.UseVisualStyleBackColor = false;
-			btnBack.Click += btnBack_Click;
+			this.btnBack.BackColor = System.Drawing.Color.Brown;
+			this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.btnBack.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.btnBack.ForeColor = System.Drawing.Color.White;
+			this.btnBack.Location = new System.Drawing.Point(455, 533);
+			this.btnBack.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.btnBack.Name = "btnBack";
+			this.btnBack.Size = new System.Drawing.Size(173, 71);
+			this.btnBack.TabIndex = 19;
+			this.btnBack.Text = "Go back";
+			this.btnBack.UseVisualStyleBackColor = false;
+			this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
 			// 
 			// cklEvening
 			// 
-			cklEvening.AutoSize = true;
-			cklEvening.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			cklEvening.Location = new Point(852, 978);
-			cklEvening.Margin = new Padding(4, 2, 4, 2);
-			cklEvening.Name = "cklEvening";
-			cklEvening.Size = new Size(186, 46);
-			cklEvening.TabIndex = 22;
-			cklEvening.Text = "Evening";
-			cklEvening.UseVisualStyleBackColor = true;
+			this.cklEvening.AutoSize = true;
+			this.cklEvening.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.cklEvening.Location = new System.Drawing.Point(459, 458);
+			this.cklEvening.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.cklEvening.Name = "cklEvening";
+			this.cklEvening.Size = new System.Drawing.Size(99, 25);
+			this.cklEvening.TabIndex = 22;
+			this.cklEvening.Text = "Evening";
+			this.cklEvening.UseVisualStyleBackColor = true;
 			// 
 			// cklAfternoon
 			// 
-			cklAfternoon.AutoSize = true;
-			cklAfternoon.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			cklAfternoon.Location = new Point(852, 917);
-			cklAfternoon.Margin = new Padding(4, 2, 4, 2);
-			cklAfternoon.Name = "cklAfternoon";
-			cklAfternoon.Size = new Size(220, 46);
-			cklAfternoon.TabIndex = 21;
-			cklAfternoon.Text = "Afternoon";
-			cklAfternoon.UseVisualStyleBackColor = true;
+			this.cklAfternoon.AutoSize = true;
+			this.cklAfternoon.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.cklAfternoon.Location = new System.Drawing.Point(459, 430);
+			this.cklAfternoon.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.cklAfternoon.Name = "cklAfternoon";
+			this.cklAfternoon.Size = new System.Drawing.Size(120, 25);
+			this.cklAfternoon.TabIndex = 21;
+			this.cklAfternoon.Text = "Afternoon";
+			this.cklAfternoon.UseVisualStyleBackColor = true;
 			// 
 			// cklMorning
 			// 
-			cklMorning.AutoSize = true;
-			cklMorning.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			cklMorning.Location = new Point(852, 850);
-			cklMorning.Margin = new Padding(4, 2, 4, 2);
-			cklMorning.Name = "cklMorning";
-			cklMorning.Size = new Size(188, 46);
-			cklMorning.TabIndex = 20;
-			cklMorning.Text = "Morning";
-			cklMorning.UseVisualStyleBackColor = true;
+			this.cklMorning.AutoSize = true;
+			this.cklMorning.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.cklMorning.Location = new System.Drawing.Point(459, 398);
+			this.cklMorning.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.cklMorning.Name = "cklMorning";
+			this.cklMorning.Size = new System.Drawing.Size(100, 25);
+			this.cklMorning.TabIndex = 20;
+			this.cklMorning.Text = "Morning";
+			this.cklMorning.UseVisualStyleBackColor = true;
 			// 
 			// comboBoxDepartment
 			// 
-			comboBoxDepartment.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
-			comboBoxDepartment.FormattingEnabled = true;
-			comboBoxDepartment.Location = new Point(791, 724);
-			comboBoxDepartment.Name = "comboBoxDepartment";
-			comboBoxDepartment.Size = new Size(396, 50);
-			comboBoxDepartment.TabIndex = 24;
+			this.comboBoxDepartment.Font = new System.Drawing.Font("Century Gothic", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.comboBoxDepartment.FormattingEnabled = true;
+			this.comboBoxDepartment.Location = new System.Drawing.Point(426, 339);
+			this.comboBoxDepartment.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.comboBoxDepartment.Name = "comboBoxDepartment";
+			this.comboBoxDepartment.Size = new System.Drawing.Size(215, 29);
+			this.comboBoxDepartment.TabIndex = 24;
 			// 
 			// label10
 			// 
-			label10.AutoSize = true;
-			label10.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
-			label10.Location = new Point(550, 727);
-			label10.Name = "label10";
-			label10.Size = new Size(235, 42);
-			label10.TabIndex = 23;
-			label10.Text = "Department:";
+			this.label10.AutoSize = true;
+			this.label10.Font = new System.Drawing.Font("Century Gothic", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label10.Location = new System.Drawing.Point(296, 341);
+			this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+			this.label10.Name = "label10";
+			this.label10.Size = new System.Drawing.Size(123, 21);
+			this.label10.TabIndex = 23;
+			this.label10.Text = "Department:";
 			// 
 			// AdminEmployeeDetails
 			// 
-			AutoScaleDimensions = new SizeF(13F, 32F);
-			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(2498, 1374);
-			Controls.Add(comboBoxDepartment);
-			Controls.Add(label10);
-			Controls.Add(cklEvening);
-			Controls.Add(cklAfternoon);
-			Controls.Add(cklMorning);
-			Controls.Add(btnBack);
-			Controls.Add(btnSave);
-			Controls.Add(lbxFutureShifts);
-			Controls.Add(label9);
-			Controls.Add(lbxShiftsWorked);
-			Controls.Add(label8);
-			Controls.Add(numUpDownSalary);
-			Controls.Add(lblResistrationDate);
-			Controls.Add(tbxPhone);
-			Controls.Add(tbxUsername);
-			Controls.Add(tbxName);
-			Controls.Add(label7);
-			Controls.Add(label6);
-			Controls.Add(label5);
-			Controls.Add(label4);
-			Controls.Add(label3);
-			Controls.Add(label2);
-			Controls.Add(label1);
-			FormBorderStyle = FormBorderStyle.FixedToolWindow;
-			Margin = new Padding(4, 2, 4, 2);
-			Name = "AdminEmployeeDetails";
-			StartPosition = FormStartPosition.CenterScreen;
-			Text = "AdminEmployeeDetails";
-			FormClosing += AdminEmployeeDetails_FormClosing;
-			((System.ComponentModel.ISupportInitialize)numUpDownSalary).EndInit();
-			ResumeLayout(false);
-			PerformLayout();
+			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.ClientSize = new System.Drawing.Size(1345, 644);
+			this.Controls.Add(this.comboBoxDepartment);
+			this.Controls.Add(this.label10);
+			this.Controls.Add(this.cklEvening);
+			this.Controls.Add(this.cklAfternoon);
+			this.Controls.Add(this.cklMorning);
+			this.Controls.Add(this.btnBack);
+			this.Controls.Add(this.btnSave);
+			this.Controls.Add(this.lbxFutureShifts);
+			this.Controls.Add(this.label9);
+			this.Controls.Add(this.lbxShiftsWorked);
+			this.Controls.Add(this.label8);
+			this.Controls.Add(this.numUpDownSalary);
+			this.Controls.Add(this.lblResistrationDate);
+			this.Controls.Add(this.tbxPhone);
+			this.Controls.Add(this.tbxUsername);
+			this.Controls.Add(this.tbxName);
+			this.Controls.Add(this.label7);
+			this.Controls.Add(this.label6);
+			this.Controls.Add(this.label5);
+			this.Controls.Add(this.label4);
+			this.Controls.Add(this.label3);
+			this.Controls.Add(this.label2);
+			this.Controls.Add(this.label1);
+			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+			this.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+			this.Name = "AdminEmployeeDetails";
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+			this.Text = "AdminEmployeeDetails";
+			((System.ComponentModel.ISupportInitialize)(this.numUpDownSalary)).EndInit();
+			this.ResumeLayout(false);
+			this.PerformLayout();
+
 		}
 
 		#endregion

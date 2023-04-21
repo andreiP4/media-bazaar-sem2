@@ -93,7 +93,7 @@ namespace DataAccessLayer
             }
         }
 
-        public Department GetById(int id)
+        public Department Get(int id)
         {
             foreach (Department department in GetAll()) 
             {
@@ -102,7 +102,16 @@ namespace DataAccessLayer
             return null;
         }
 
-        public bool Update(Department department)
+		public Department Get(string name)
+		{
+			foreach (Department department in GetAll())
+			{
+				if (department.Name == name) return department;
+			}
+			return null;
+		}
+
+		public bool Update(Department department)
         {
             try
             {
