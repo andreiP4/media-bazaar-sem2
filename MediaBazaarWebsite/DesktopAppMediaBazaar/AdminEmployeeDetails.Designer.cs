@@ -240,6 +240,7 @@
 			this.btnSave.TabIndex = 18;
 			this.btnSave.Text = "Save changes";
 			this.btnSave.UseVisualStyleBackColor = false;
+			this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
 			// 
 			// btnBack
 			// 
@@ -254,6 +255,7 @@
 			this.btnBack.TabIndex = 19;
 			this.btnBack.Text = "Go back";
 			this.btnBack.UseVisualStyleBackColor = false;
+			this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
 			// 
 			// cklEvening
 			// 

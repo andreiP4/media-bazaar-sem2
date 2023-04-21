@@ -58,7 +58,7 @@ namespace DesktopAppMediaBazaar
             if (tbDepartmentName.Text != string.Empty)
             {
                 Department department = new Department(tbDepartmentName.Text);
-                _departmentController.AddDepartment(department);
+                _departmentController.Create(department);
                 lbDepartments.Items.Add(department.Name);
             }
         }
