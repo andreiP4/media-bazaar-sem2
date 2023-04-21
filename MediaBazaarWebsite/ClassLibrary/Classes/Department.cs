@@ -8,9 +8,9 @@ namespace ClassLibrary.Classes
 {
 	public class Department
 	{
-        public Department()
+        public Department(string name)
         {
-            
+            Name = name;
         }
         public int Id { get; set; }
         public string Name { get; set; }

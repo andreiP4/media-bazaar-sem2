@@ -7,28 +7,28 @@
 <div class="container">
 	<div class="row mt-5">
 		<div class="col-3">
-			<img src="~/css/profileImg.webp" style="width: 100%;" class="border" />
+			<img src="@Model._loggedInEmployee.ProfilePicture" style="width: 100%;" class="border" />
 		</div>
 
 
 		<div class="col-9">
 			<h1>@Model._loggedInEmployee.Name</h1>
-			<h4>Employee(HARDCODED)</h4>
+			<h4>Employee - Department: @Model._loggedInEmployee.Department.Name</h4>
 
 			<div class="row mt-4">
-				<div class="col-3">
-					<h5>Email:</h5>
-				</div>
-				<div class="col-3">
-					<h5>@Model._loggedInEmployee.Email</h5>
-				</div>
-			</div>
-			<div class="row mt-2">
 				<div class="col-3">
 					<h5>Username:</h5>
 				</div>
 				<div class="col-3">
 					<h5>@Model._loggedInEmployee.Username</h5>
+				</div>
+			</div>
+			<div class="row mt-2">
+				<div class="col-3">
+					<h5>Email:</h5>
+				</div>
+				<div class="col-3">
+					<h5>@Model._loggedInEmployee.Email</h5>
 				</div>
 			</div>
 			<div class="row mt-2">
@@ -49,27 +49,31 @@
 			</div>
 			<div class="row mt-2">
 				<div class="col-3">
+					<h5>Salary:</h5>
+				</div>
+				<div class="col-3">
+					<h5>@Model._loggedInEmployee.Salary</h5>
+				</div>
+			</div>
+			<div class="row mt-2">
+				<div class="col-3">
 					<h5>Available shift(s):</h5>
 				</div>
 
 				@{
-					if (Model._loggedInEmployee.AvailableShift1 != null)
+					if (Model._loggedInEmployee.AvailableShift1 != null && Model._loggedInEmployee.AvailableShift2 != null)
+					{
+						<div class="col-3">
+							<h5>@Model._loggedInEmployee.AvailableShift1, @Model._loggedInEmployee.AvailableShift2</h5>
+						</div>
+					}
+					else if (Model._loggedInEmployee.AvailableShift1 != null)
 					{
 						<div class="col-3">
 							<h5>@Model._loggedInEmployee.AvailableShift1</h5>
 						</div>
-
-						<br>
 					}
-					if (Model._loggedInEmployee.AvailableShift2 != null)
-					{
-						<div class="col-3">
-							<h5>@Model._loggedInEmployee.AvailableShift2</h5>
-						</div>
-
-						<br>
-					}
-					if (Model._loggedInEmployee.AvailableShift1 == null && Model._loggedInEmployee.AvailableShift2 == null)
+					else
 					{
 						<div class="col-3">
 							<h5>Available shifts were not specified</h5>

@@ -30,19 +30,11 @@ namespace ClassLibrary.Classes
 
         }
 
-
-        public Employee(string username, string password, string name)
+        public Employee(string username, string password, Department department, string name, string email, string phone, decimal salary)
         {
             Username = username;
             Password = password;
-            Name = name;
-            HireDate = DateTime.Now;
-        }
-
-        public Employee(string username, string password, string name, string email, string phone, decimal salary)
-        {
-            Username = username;
-            Password = password;
+            Department = department;
             Name = name;
             Email = email;
             Phone = phone;
