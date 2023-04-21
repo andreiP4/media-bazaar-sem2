@@ -1,6 +1,7 @@
 using ClassLibrary.Classes;
 using ClassLibrary.Controllers;
 using ClassLibrary.DBHelpers;
+using DataAccessLayer;
 
 namespace DesktopAppMediaBazaar
 {
@@ -10,7 +11,7 @@ namespace DesktopAppMediaBazaar
 		public EmployeeController EmployeeController { get; private set; } = new (new DALEmployeeController());
 		public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
 
-
+		public CancelledShiftController CancelledShiftController { get; private set; } = new(new DALCancelledShiftController());
 
 		public LoginForm()
 		{

@@ -25,5 +25,14 @@ namespace ClassLibrary.Classes
         public Employee AssignedEmployee { get; set; }
         public string Reason { get; set; }
         public Employee? NewEmployee { get; set; }
-    }
+
+		public override string ToString()
+		{
+            return $"{Id}: for {AssignedEmployee.Name}(id: {AssignedEmployee.Id}; email: {AssignedEmployee.Email}); on {Shift.Date.ToShortDateString()} in the {Shift.GetType()} {System.Environment.NewLine}Reason: {Reason}";
+		}
+        public string GetShortToString()
+        {
+            return $"{Id}: {Shift.GetType()} of {Shift.Date.ToShortDateString()} for {AssignedEmployee.Name}(id: {AssignedEmployee.Id})";
+		}
+	}
 }
