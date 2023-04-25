@@ -20,13 +20,14 @@ namespace ClassLibrary.DBHelpers
 			{
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "INSERT INTO Shift (EmployeeId, Date, ShiftType) VALUES (@employeeid, @date, @shiftType)";
+					string sql = "INSERT INTO Shift (EmployeeId, Date, ShiftType, IsCancelled) VALUES (@employeeid, @date, @shiftType, @isCancelled)";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
 						cmd.Parameters.AddWithValue("@employeeid", shift.Employee.Id);
 						cmd.Parameters.AddWithValue("@date", shift.Date);
-						cmd.Parameters.AddWithValue("@shiftType", shift.ShiftType.ToString());
+						cmd.Parameters.AddWithValue("@shiftType", shift.Type);
+						cmd.Parameters.AddWithValue("@isCancelled", 0);
 
 						conn.Open();
 						int result = cmd.ExecuteNonQuery();
@@ -87,10 +88,10 @@ namespace ClassLibrary.DBHelpers
 
 						while (dr.Read())
 						{
-							ShiftType type;
-							Enum.TryParse(dr[3].ToString(), true, out type);
-							Shift newShift = new Shift(Convert.ToInt32(dr[0]), Convert.ToDateTime(dr[2]), type);
-							newShift.SetEmployee(employeeController.Get(Convert.ToInt32(dr[1])));
+							
+							Employee employee = employeeController.Get(Convert.ToInt32(dr[1]));
+
+							Shift newShift = new Shift(Convert.ToInt32(dr[0]), employee, Convert.ToDateTime(dr[2]), Convert.ToInt32(dr[3]));
 							shifts.Add(newShift);
 						}
 					}
@@ -120,10 +121,7 @@ namespace ClassLibrary.DBHelpers
 
 						while (dr.Read())
 						{
-							ShiftType type;
-							Enum.TryParse(dr[3].ToString(), true, out type);
-							Shift newShift = new Shift(Convert.ToInt32(dr[0]), employee, Convert.ToDateTime(dr[2]), type);
-
+							Shift newShift = new Shift(Convert.ToInt32(dr[0]), employee, Convert.ToDateTime(dr[2]), Convert.ToInt32(dr[3]));
 							shifts.Add(newShift);
 						}
 					}
@@ -154,12 +152,10 @@ namespace ClassLibrary.DBHelpers
 						conn.Open();
 						SqlDataReader dr = cmd.ExecuteReader();
 
-						while (dr.Read())
+						if (dr.Read())
 						{
-							ShiftType type;
-							Enum.TryParse(dr[3].ToString(), true, out type);
-							shift = new Shift(Convert.ToInt32(dr[0]), Convert.ToDateTime(dr[2]), type);
-							shift.SetEmployee(employeeController.Get(Convert.ToInt32(dr[1])));
+							Employee employee = employeeController.Get(Convert.ToInt32(dr[1]));
+							shift = new Shift(Convert.ToInt32(dr[0]), employee, Convert.ToDateTime(dr[2]), Convert.ToInt32(dr[3]));
 							return shift;
 						}
 					}

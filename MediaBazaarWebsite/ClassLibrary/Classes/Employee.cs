@@ -20,8 +20,7 @@ namespace ClassLibrary.Classes
         public string? Phone { get; private set; }
         public decimal Salary { get; private set; }
         public DateTime HireDate { get; private set; }
-        public ShiftType? AvailableShift1 { get; private set; }
-        public ShiftType? AvailableShift2 { get; private set; }
+        public int Shifts { get; private set; }
         public string ProfilePicture { get; private set; }
         public Department Department { get; set; }
 
@@ -30,7 +29,7 @@ namespace ClassLibrary.Classes
 
         }
 
-        public Employee(string username, string password, Department department, string name, string email, string phone, decimal salary)
+        public Employee(string username, string password, Department department, string name, string email, string phone, decimal salary, int shifts)
         {
             Username = username;
             Password = password;
@@ -41,23 +40,23 @@ namespace ClassLibrary.Classes
             Salary = salary;
             HireDate = DateTime.Now;
             ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
+            Shifts = shifts;
         }
 
-        public Employee(int id, string username, string password, Department department, string name, string email, string phone, decimal salary, DateTime hireDate, ShiftType availableShift1, ShiftType availableShift2)
-        {
+		public Employee(int id, string username, string password, Department department, string name, string email, string phone, decimal salary, DateTime hireDate, string profilePicture, int shifts)
+		{
             Id = id;
             Username = username;
-            Password = password;
-            Name = name;
-            Department = department;
-            Email = email;
-            Phone = phone;
-            Salary = salary;
-            AvailableShift1 = availableShift1;
-            AvailableShift2 = availableShift2;
+			Password = password;
+			Department = department;
+			Name = name;
+			Email = email;
+			Phone = phone;
+			Salary = salary;
             HireDate = hireDate;
-            ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
-        }
+            ProfilePicture = profilePicture;
+			Shifts = shifts;
+		}
 
         public void ChangeDetails(string name, string username, string phone, decimal salary)
         {
@@ -65,18 +64,6 @@ namespace ClassLibrary.Classes
             Username = username;
             Phone = phone;
             Salary = salary;
-        }
-
-        public void SetAvailableShifts(ShiftType shiftType1, ShiftType shiftType2)
-        {
-            AvailableShift1 = shiftType1;
-            AvailableShift2 = shiftType2;
-        }
-
-        public void SetShift(ShiftType shiftType)
-        {
-            AvailableShift1 = shiftType;
-            AvailableShift2 = null;
         }
 
         public override string ToString()

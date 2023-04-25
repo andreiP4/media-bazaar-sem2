@@ -37,8 +37,7 @@ namespace DesktopAppMediaBazaar
                 departmentName = comboBoxDepartment.SelectedItem.ToString();
             }
             Department? _department = _departmentController.Get(departmentName);
-            ShiftType _availableShift1;
-            ShiftType _availableShift2;
+            int _shifts = 0;
 
             if (_name.Length == 0 || _password.Length == 0 || _username.Length == 0)
             {
@@ -51,8 +50,6 @@ namespace DesktopAppMediaBazaar
                 MessageBox.Show("Salary cannot be 0!");
                 return;
             }
-
-            Employee employee = new Employee(_username, _password, _department, _name, _email, _phone, _salary);
 
             if (cklMorning.Checked == true && cklAfternoon.Checked == true && cklEvening.Checked == true)
             {
@@ -70,25 +67,31 @@ namespace DesktopAppMediaBazaar
                 {
                     if (cklMorning.Checked == true && cklAfternoon.Checked == true)
                     {
-                        employee.SetAvailableShifts(ShiftType.Morning, ShiftType.Afternoon);
+                        _shifts.AddShift(ShiftType.Morning);
+                        _shifts.AddShift(ShiftType.Afternoon);
 
                     }
                     else if (cklMorning.Checked == true && cklEvening.Checked == true)
                     {
-                        employee.SetAvailableShifts(ShiftType.Morning, ShiftType.Evening);
-                    }
+						_shifts.AddShift(ShiftType.Morning);
+						_shifts.AddShift(ShiftType.Evening);
+					}
                     else if (cklAfternoon.Checked == true && cklEvening.Checked == true)
                     {
-                        employee.SetAvailableShifts(ShiftType.Afternoon, ShiftType.Evening);
-                    }
-                    else if (cklMorning.Checked == true) employee.SetShift(ShiftType.Morning);
-                    else if (cklAfternoon.Checked == true) employee.SetShift(ShiftType.Afternoon);
-                    else if (cklEvening.Checked == true) employee.SetShift(ShiftType.Evening);
+						_shifts.AddShift(ShiftType.Afternoon);
+						_shifts.AddShift(ShiftType.Evening);
+					}
+                    else if (cklMorning.Checked == true) _shifts.AddShift(ShiftType.Morning);
+					else if (cklAfternoon.Checked == true) _shifts.AddShift(ShiftType.Afternoon);
+					else if (cklEvening.Checked == true) _shifts.AddShift(ShiftType.Evening);
                 }
             }
 
+			Employee employee = new Employee(_username, _password, _department, _name, _email, _phone, _salary, _shifts);
 
-            if (_employeeController.AddEmployee(employee))
+
+
+			if (_employeeController.AddEmployee(employee))
             {
                 MessageBox.Show("Employee has been added successfully");
             }
