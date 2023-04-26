@@ -26,6 +26,7 @@ namespace DesktopAppMediaBazaar
 			_employeeController = _login.EmployeeController;
 			_shiftController = _login.ShiftController;
 
+			lbxShifts.Items.Clear();
 			foreach (var shift in _shiftController.GetAll())
 			{
 				lbxShifts.Items.Add(shift);

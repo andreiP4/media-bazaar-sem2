@@ -26,7 +26,7 @@ namespace DataAccessLayer
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
 						cmd.Parameters.AddWithValue("@shiftId", cancelledShift.Shift.Id);
-						cmd.Parameters.AddWithValue("@assignedEmployeeId", cancelledShift.AssignedEmployee.Id);
+						cmd.Parameters.AddWithValue("@assignedEmployeeId", cancelledShift.Shift.Employee.Id);
 						if(cancelledShift.NewEmployee != null)
 						{
 							cmd.Parameters.AddWithValue("@newEmployeeId", cancelledShift.NewEmployee.Id);

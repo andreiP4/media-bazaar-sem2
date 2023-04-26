@@ -11,7 +11,7 @@
 	foreach(var shift in Model._assignedShifts)
 	{
 		<h3>Date: @shift.Date</h3>
-		<h3>Shiftype: @shift.ShiftType</h3>
+		<h3>Shiftype: @shift.GetType()</h3>
 
 	}
 }

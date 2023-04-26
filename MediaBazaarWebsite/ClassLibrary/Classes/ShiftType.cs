@@ -8,8 +8,8 @@ namespace ClassLibrary.Classes
 {
     public enum ShiftType
     {
-        Morning,
-        Afternoon,
-        Evening
+        Morning = 0b0001,
+        Afternoon = 0b0010,
+        Evening = 0b0100
     }
 }

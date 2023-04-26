@@ -9,34 +9,32 @@ namespace ClassLibrary.Classes
     public class Shift
     {
         public Shift() { }
-        public Shift(Employee employee, DateTime date, ShiftType shift)
+        public Shift(Employee employee, DateTime date, int shift)
         {
             Employee = employee;
             Date = date;
-            ShiftType = shift;
-            IsCancelled = false;
+            Type = shift;
         }
 
-        public Shift(int id, DateTime date, ShiftType shift)
+        public Shift(int id, DateTime date, int shift)
         {
             Id = id;
             Date = date;
-            ShiftType = shift;
-            IsCancelled = false;
+            Type = shift;
         }
-		public Shift(int id, Employee employee, DateTime date, ShiftType shift, bool isCancelled)
+		public Shift(int id, Employee employee, DateTime date, int shift, bool isCancelled)
 		{
 			Id = id;
 			Date = date;
-			ShiftType = shift;
+			Type = shift;
             Employee = employee;
             IsCancelled = isCancelled;
 		}
 		public int Id { get; private set; }
 		public Employee Employee { get; private set; }
 		public DateTime Date { get; private set; }
-		public ShiftType ShiftType { get; private set; }
-        public bool IsCancelled { get; set; }
+		public int Type { get; private set; }
+		public bool IsCancelled { get; set; }
 
 		public void SetEmployee(Employee employee)
         {
@@ -44,12 +42,12 @@ namespace ClassLibrary.Classes
         }
         public string GetType()
         {
-            return Enum.GetName(ShiftType);
+            return Enum.GetName((ShiftType)Type);
         }
 
         public override string ToString()
         {
-            return $"{Id}: {Employee.Name} on {DateOnly.FromDateTime(Date)} in the {ShiftType}";
+            return $"{Id}: {Employee.Name} on {DateOnly.FromDateTime(Date)} in the {GetType()}";
         }
     }
 }

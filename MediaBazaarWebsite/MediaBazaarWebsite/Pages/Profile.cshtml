@@ -1,4 +1,5 @@
 ﻿@page
+@using ClassLibrary.Classes;
 @model Profile
 @{
 	ViewData["Title"] = "Profile";
@@ -61,24 +62,23 @@
 				</div>
 
 				@{
-					if (Model._loggedInEmployee.AvailableShift1 != null && Model._loggedInEmployee.AvailableShift2 != null)
+					int shifts = Model._loggedInEmployee.Shifts;
+					string _shifts = string.Empty;
+					if (shifts.HasShift(ShiftType.Morning))
 					{
-						<div class="col-3">
-							<h5>@Model._loggedInEmployee.AvailableShift1, @Model._loggedInEmployee.AvailableShift2</h5>
-						</div>
+						_shifts += "Morning ";
 					}
-					else if (Model._loggedInEmployee.AvailableShift1 != null)
+					if (shifts.HasShift(ShiftType.Afternoon))
 					{
-						<div class="col-3">
-							<h5>@Model._loggedInEmployee.AvailableShift1</h5>
-						</div>
+						_shifts += "Afternoon ";
 					}
-					else
+					if (shifts.HasShift(ShiftType.Evening))
 					{
-						<div class="col-3">
-							<h5>Available shifts were not specified</h5>
-						</div>
+						_shifts += "Evening ";
 					}
+					<div class="col-3">
+						<h5>@_shifts</h5>
+					</div>
 				}
 
 			</div>
