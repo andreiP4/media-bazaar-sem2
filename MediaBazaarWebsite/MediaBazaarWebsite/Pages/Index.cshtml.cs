@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using ClassLibrary.Classes;
@@ -26,7 +27,22 @@ namespace MediaBazaarWebsite.Pages
             {
                 _loggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
             }
-            _assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
-		}
+            var now = DateTime.Now;
+            var startOfWeek = now.AddDays(-(int)now.DayOfWeek + 1);
+            List<Shift> allAssignedShifts = new List<Shift>();
+
+            for (int i = 0; i < 7; i++)
+            {
+                var date = startOfWeek.AddDays(i);
+                for (int j = 0; j < 3; j++)
+                {
+                    var type = (ShiftType)j;
+                    var shifts = _shiftController.GetAllAssigned(DateOnly.FromDateTime(date), (int)type, _loggedInEmployee);
+                    allAssignedShifts.AddRange(shifts);
+                }
+            }
+
+            _assignedShifts = allAssignedShifts.ToArray();
+        }
     }
 }

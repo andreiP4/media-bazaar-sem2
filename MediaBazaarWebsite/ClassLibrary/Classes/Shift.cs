@@ -22,21 +22,21 @@ namespace ClassLibrary.Classes
             Date = date;
             Type = shift;
         }
-		public Shift(int id, Employee employee, DateTime date, int shift, bool isCancelled)
-		{
-			Id = id;
-			Date = date;
-			Type = shift;
+        public Shift(int id, Employee employee, DateTime date, int shift, bool isCancelled)
+        {
+            Id = id;
+            Date = date;
+            Type = shift;
             Employee = employee;
             IsCancelled = isCancelled;
-		}
-		public int Id { get; private set; }
-		public Employee Employee { get; private set; }
-		public DateTime Date { get; private set; }
-		public int Type { get; private set; }
-		public bool IsCancelled { get; set; }
+        }
+        public int Id { get; private set; }
+        public Employee Employee { get; private set; }
+        public DateTime Date { get; private set; }
+        public int Type { get; private set; }
+        public bool IsCancelled { get; set; }
 
-		public void SetEmployee(Employee employee)
+        public void SetEmployee(Employee employee)
         {
             Employee = employee;
         }
@@ -48,6 +48,16 @@ namespace ClassLibrary.Classes
         public override string ToString()
         {
             return $"{Id}: {Employee.Name} on {DateOnly.FromDateTime(Date)} in the {GetType()}";
+        }
+        public void Deconstruct(out DateTime date, out Dictionary<ShiftType, bool> shifts)
+        {
+            date = Date;
+            shifts = new Dictionary<ShiftType, bool>
+            {
+                { ShiftType.Morning, Type == (int)ShiftType.Morning },
+                { ShiftType.Afternoon, Type == (int)ShiftType.Afternoon },
+                { ShiftType.Evening, Type == (int)ShiftType.Evening }
+            };
         }
     }
 }

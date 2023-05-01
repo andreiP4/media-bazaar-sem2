@@ -1,71 +1,34 @@
 ﻿@page
+@using ClassLibrary.Classes;
 @model Shifts
 @{
     ViewData["Title"] = "Shifts";
 }
-
 <h1>@ViewData["Title"]</h1>
-
-
-@{
-	foreach(var shift in Model._assignedShifts)
-	{
-		<h3>Date: @shift.Date</h3>
-		<h3>Shiftype: @shift.GetType()</h3>
-
-	}
-}
-
-
-<body>
-	<button class="btn btn-dark mt-3 mb-3">Previous Week</button>
-	<button class="btn btn-dark mt-3 mb-3">Next Week</button>
-
-	<table class="table">
-		<thead class="thead-dark">
-			<tr>
-				<th>Day</th>
-				<th>Monday (20 march)</th>
-				<th>Tuesday (21 march)</th>
-				<th>Wednesday (22 march)</th>
-				<th>Thursday (23 march)</th>
-				<th>Friday (24 march)</th>
-				<th>Saturday (25 march)</th>
-				<th>Sunday (26 march)</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td>Morning Shift</td>
-				<td>8am - 12pm</td>
-				<td> - </td>
-				<td>8am - 12pm</td>
-				<td> - </td>
-				<td> - </td>
-				<td>8am - 12pm</td>
-				<td>8am - 12pm</td>
-			</tr>
-			<tr>
-				<td>Afternoon Shift</td>
-				<td> - </td>
-				<td>12pm - 4pm</td>
-				<td>12pm - 4pm</td>
-				<td> - </td>
-				<td> - </td>
-				<td>12pm - 4pm</td>
-				<td>12pm - 4pm</td>
-			</tr>
-			<tr>
-				<td>Evening Shift</td>
-				<td> - </td>
-				<td>4pm - 8pm</td>
-				<td> - </td>
-				<td> - </td>
-				<td>4pm - 8pm </td>
-				<td> - </td>
-				<td> - </td>
-			</tr>			
-		</tbody>
-	</table>
-
-</body>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Morning</th>
+            <th scope="col">Day</th>
+            <th scope="col">Evening</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var (date, shifts) in Model.Shift)
+        {
+            <tr class="@(date == DateOnly.FromDateTime(DateTime.Today) ? "table-primary" : "")">
+                <th>@date.ToString("dd, MMMM, dddd ")</th>
+                <td class="@(shifts[ShiftType.Morning] ? "bg-success" : "bg-danger")">
+                    @(shifts[ShiftType.Morning] ? "Not working" : "Working")
+                </td>
+                <td class="@(shifts[ShiftType.Afternoon] ? "bg-success" : "bg-danger")">
+                    @(shifts[ShiftType.Afternoon] ? "Not working" : "Working")
+                </td>
+                <td class="@(shifts[ShiftType.Evening] ? "bg-success" : "bg-danger")">
+                    @(shifts[ShiftType.Evening] ? "Not working" : "Working")
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
