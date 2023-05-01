@@ -32,9 +32,9 @@ namespace ClassLibrary.Controllers
             return _shiftDal.GetAll();
         }
 
-        public Shift[] GetAllAssigned(DateOnly dateOnly, int type, Employee employee)
+        public Shift[] GetAllAssigned(Employee employee)
         {
-            return _shiftDal.GetAllAssigned(dateOnly, type, employee);
+            return _shiftDal.GetAllAssigned(employee);
         }
 
         public Shift GetById(int id)

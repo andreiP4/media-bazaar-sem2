@@ -110,7 +110,7 @@ namespace ClassLibrary.DBHelpers
 				return null;
 			}
 		}
-		public Shift[] GetAllAssigned(DateOnly date, int type, Employee employee)
+		public Shift[] GetAllAssigned(Employee employee)
 		{
 			try
 			{

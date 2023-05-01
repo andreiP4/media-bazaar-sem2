@@ -17,13 +17,18 @@ namespace MediaBazaarWebsite.Pages
         public Employee _loggedInEmployee;
         private readonly EmployeeController employeeController = new EmployeeController(new DALEmployeeController());
         private readonly ShiftController shiftController = new ShiftController(new DALShiftController());
-        public Shift[] _assignedShifts;
-        public Dictionary<DateOnly, Dictionary<ShiftType, bool>> Shift { get; set; } = new Dictionary<DateOnly, Dictionary<ShiftType, bool>>();
-
+        public bool[][] Shift { get; set; } = new bool[7][];
+        public List<string> WeekDays { get; set; } = new List<string> { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+        public DateTime CurrentDate { get; set; } = DateTime.Today;
         public Shifts(ILogger<Shifts> logger, IHttpContextAccessor httpContextAccessor)
         {
             _httpContextAccessor = httpContextAccessor;
             _logger = logger;
+            int numShiftTypes = Enum.GetValues(typeof(ShiftType)).Length - 1;
+            for (int i = 0; i < 7; i++)
+            {
+                Shift[i] = new bool[numShiftTypes];
+            }
         }
 
         public IActionResult OnGet(User user)
@@ -35,27 +40,23 @@ namespace MediaBazaarWebsite.Pages
 
             var now = DateTime.Now;
             var startOfWeek = now.AddDays(-(int)now.DayOfWeek + 1);
+            int numShiftTypes = Enum.GetValues(typeof(ShiftType)).Length - 1;
             for (int i = 0; i < 7; i++)
             {
-                var date = startOfWeek.AddDays(i);
-                Shift[DateOnly.FromDateTime(date)] = new Dictionary<ShiftType, bool>();
-                foreach (ShiftType type in Enum.GetValues(typeof(ShiftType)))
+                Shift[i] = new bool[numShiftTypes];
+                for (int j = 0; j < numShiftTypes; j++)
                 {
-                    Shift[DateOnly.FromDateTime(date)][type] = false;
-                }
-                for (int j = 0; j < 3; j++)
-                {
-                    var type = (ShiftType)j;
-                    var shifts = shiftController.GetAllAssigned(DateOnly.FromDateTime(date), (int)type, _loggedInEmployee);
+                    var type = (ShiftType)(j + 1);
+                    var shifts = shiftController.GetAllAssigned(_loggedInEmployee);
                     bool isWorking = shifts.Length > 0;
 
                     if (isWorking)
                     {
-                        Shift[DateOnly.FromDateTime(date)][type] = false;
+                        Shift[i][j] = true;
                     }
                     else
                     {
-                        Shift[DateOnly.FromDateTime(date)][type] = true;
+                        Shift[i][j] = false;
                     }
                 }
             }

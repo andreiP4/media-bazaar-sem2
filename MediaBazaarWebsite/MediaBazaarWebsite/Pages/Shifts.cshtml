@@ -5,30 +5,54 @@
     ViewData["Title"] = "Shifts";
 }
 <h1>@ViewData["Title"]</h1>
-<table class="table table-bordered">
+
+<pre>
+    @{
+        for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
+        {
+            for (int shiftIndex = 1; shiftIndex < Model.Shift[dayIndex].Length; shiftIndex++)
+            {
+                @($"{dayIndex}-{shiftIndex}: {Model.Shift[dayIndex][shiftIndex]} ")
+                ;
+            }
+            @("\n")
+            ;
+        }
+    }
+</pre>
+<table class="table">
     <thead>
         <tr>
-            <th scope="col">Day</th>
-            <th scope="col">Morning</th>
-            <th scope="col">Day</th>
-            <th scope="col">Evening</th>
+            <th>Shift Type</th>
+            @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
+            {
+                var day = Model.WeekDays[dayIndex];
+                var date = Model.CurrentDate.AddDays(dayIndex - (int)Model.CurrentDate.DayOfWeek + 1);
+                <th class="@(date.Date == DateTime.Today ? "bg-info" : "")">@day<br />@date.ToString("dd-MM-yyyy")</th>
+            }
         </tr>
     </thead>
     <tbody>
-        @foreach (var (date, shifts) in Model.Shift)
-        {
-            <tr class="@(date == DateOnly.FromDateTime(DateTime.Today) ? "table-primary" : "")">
-                <th>@date.ToString("dd, MMMM, dddd ")</th>
-                <td class="@(shifts[ShiftType.Morning] ? "bg-success" : "bg-danger")">
-                    @(shifts[ShiftType.Morning] ? "Not working" : "Working")
-                </td>
-                <td class="@(shifts[ShiftType.Afternoon] ? "bg-success" : "bg-danger")">
-                    @(shifts[ShiftType.Afternoon] ? "Not working" : "Working")
-                </td>
-                <td class="@(shifts[ShiftType.Evening] ? "bg-success" : "bg-danger")">
-                    @(shifts[ShiftType.Evening] ? "Not working" : "Working")
-                </td>
-            </tr>
-        }
+        <tr>
+            <td>Morning</td>
+            @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
+            {
+                <td class="@(Model.Shift[dayIndex][1] ? "bg-danger" : "bg-success")">@((Model.Shift[dayIndex][1] ? "Working" : "Not Working"))</td>
+            }
+        </tr>
+        <tr>
+            <td>Afternoon</td>
+            @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
+            {
+               <td class="@(Model.Shift[dayIndex][2] ? "bg-danger" : "bg-success")">@((Model.Shift[dayIndex][2] ? "Working" : "Not Working"))</td>
+            }
+        </tr>
+        <tr>
+            <td>Evening</td>
+            @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
+            {
+                <td class="@(Model.Shift[dayIndex][3] ? "bg-danger" : "bg-success")">@((Model.Shift[dayIndex][3] ? "Working" : "Not Working"))</td>
+            }
+        </tr>
     </tbody>
 </table>
