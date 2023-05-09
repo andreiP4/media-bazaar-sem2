@@ -26,7 +26,6 @@ namespace DesktopAppMediaBazaar
 			_employeeController = _login.EmployeeController;
 			_shiftController = _login.ShiftController;
 
-			//_employeeController.ClearEmployees();
 			foreach (Employee employee in _employeeController.GetAll())
 			{
 				lbxEmployees.Items.Add(employee.ToString());

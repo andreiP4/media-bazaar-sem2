@@ -28,9 +28,6 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			lbxShifts = new ListBox();
-			btnAdd = new Button();
-			btnDelete = new Button();
 			label1 = new Label();
 			panel1 = new Panel();
 			btnCancelledShifts = new Button();
@@ -49,58 +46,24 @@
 			flowLayoutPanelEvening = new FlowLayoutPanel();
 			lblSelectedDate = new Label();
 			label5 = new Label();
+			btnAddMorning = new Button();
+			btnDeleteMorning = new Button();
+			label6 = new Label();
+			btnDeleteAfternoon = new Button();
+			btnAddAfternoon = new Button();
+			btnDeleteEvening = new Button();
+			btnAddEvening = new Button();
 			panel1.SuspendLayout();
 			SuspendLayout();
-			// 
-			// lbxShifts
-			// 
-			lbxShifts.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			lbxShifts.FormattingEnabled = true;
-			lbxShifts.ItemHeight = 34;
-			lbxShifts.Location = new Point(532, 877);
-			lbxShifts.Margin = new Padding(4, 2, 4, 2);
-			lbxShifts.Name = "lbxShifts";
-			lbxShifts.Size = new Size(812, 344);
-			lbxShifts.TabIndex = 0;
-			// 
-			// btnAdd
-			// 
-			btnAdd.BackColor = Color.FromArgb(64, 64, 64);
-			btnAdd.FlatStyle = FlatStyle.Flat;
-			btnAdd.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			btnAdd.ForeColor = Color.White;
-			btnAdd.Location = new Point(1506, 819);
-			btnAdd.Margin = new Padding(4, 2, 4, 2);
-			btnAdd.Name = "btnAdd";
-			btnAdd.Size = new Size(526, 176);
-			btnAdd.TabIndex = 1;
-			btnAdd.Text = "Add a new Shift";
-			btnAdd.UseVisualStyleBackColor = false;
-			btnAdd.Click += btnAdd_Click;
-			// 
-			// btnDelete
-			// 
-			btnDelete.BackColor = Color.FromArgb(64, 64, 64);
-			btnDelete.FlatStyle = FlatStyle.Flat;
-			btnDelete.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			btnDelete.ForeColor = Color.White;
-			btnDelete.Location = new Point(1506, 1054);
-			btnDelete.Margin = new Padding(4, 2, 4, 2);
-			btnDelete.Name = "btnDelete";
-			btnDelete.Size = new Size(526, 174);
-			btnDelete.TabIndex = 3;
-			btnDelete.Text = "Delete the selected shift";
-			btnDelete.UseVisualStyleBackColor = false;
-			btnDelete.Click += btnDelete_Click;
 			// 
 			// label1
 			// 
 			label1.AutoSize = true;
 			label1.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label1.Location = new Point(870, 48);
+			label1.Location = new Point(943, 51);
 			label1.Margin = new Padding(4, 0, 4, 0);
 			label1.Name = "label1";
-			label1.Size = new Size(257, 55);
+			label1.Size = new Size(293, 62);
 			label1.TabIndex = 3;
 			label1.Text = "Shifts Page";
 			// 
@@ -115,7 +78,7 @@
 			panel1.Location = new Point(2, 2);
 			panel1.Margin = new Padding(4, 2, 4, 2);
 			panel1.Name = "panel1";
-			panel1.Size = new Size(378, 1284);
+			panel1.Size = new Size(410, 1370);
 			panel1.TabIndex = 5;
 			// 
 			// btnCancelledShifts
@@ -124,10 +87,10 @@
 			btnCancelledShifts.FlatStyle = FlatStyle.Flat;
 			btnCancelledShifts.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
 			btnCancelledShifts.ForeColor = Color.White;
-			btnCancelledShifts.Location = new Point(-5, 855);
+			btnCancelledShifts.Location = new Point(-5, 912);
 			btnCancelledShifts.Margin = new Padding(6);
 			btnCancelledShifts.Name = "btnCancelledShifts";
-			btnCancelledShifts.Size = new Size(384, 150);
+			btnCancelledShifts.Size = new Size(416, 160);
 			btnCancelledShifts.TabIndex = 15;
 			btnCancelledShifts.Text = "Cancelled shifts";
 			btnCancelledShifts.UseVisualStyleBackColor = false;
@@ -139,10 +102,10 @@
 			btnLogout.FlatStyle = FlatStyle.Flat;
 			btnLogout.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
 			btnLogout.ForeColor = Color.White;
-			btnLogout.Location = new Point(-6, 1046);
+			btnLogout.Location = new Point(-6, 1116);
 			btnLogout.Margin = new Padding(6);
 			btnLogout.Name = "btnLogout";
-			btnLogout.Size = new Size(388, 150);
+			btnLogout.Size = new Size(420, 160);
 			btnLogout.TabIndex = 13;
 			btnLogout.Text = "Log out";
 			btnLogout.UseVisualStyleBackColor = false;
@@ -153,10 +116,10 @@
 			btnDepartments.FlatStyle = FlatStyle.Flat;
 			btnDepartments.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
 			btnDepartments.ForeColor = Color.White;
-			btnDepartments.Location = new Point(-6, 660);
+			btnDepartments.Location = new Point(-6, 704);
 			btnDepartments.Margin = new Padding(6);
 			btnDepartments.Name = "btnDepartments";
-			btnDepartments.Size = new Size(388, 150);
+			btnDepartments.Size = new Size(420, 160);
 			btnDepartments.TabIndex = 3;
 			btnDepartments.Text = "Departments";
 			btnDepartments.UseVisualStyleBackColor = false;
@@ -168,10 +131,10 @@
 			btnEmployees.FlatStyle = FlatStyle.Flat;
 			btnEmployees.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
 			btnEmployees.ForeColor = Color.White;
-			btnEmployees.Location = new Point(-6, 274);
+			btnEmployees.Location = new Point(-6, 292);
 			btnEmployees.Margin = new Padding(4, 2, 4, 2);
 			btnEmployees.Name = "btnEmployees";
-			btnEmployees.Size = new Size(384, 144);
+			btnEmployees.Size = new Size(416, 154);
 			btnEmployees.TabIndex = 1;
 			btnEmployees.Text = "Employees";
 			btnEmployees.UseVisualStyleBackColor = false;
@@ -183,10 +146,10 @@
 			btnShifts.FlatStyle = FlatStyle.Flat;
 			btnShifts.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
 			btnShifts.ForeColor = Color.White;
-			btnShifts.Location = new Point(-8, 462);
+			btnShifts.Location = new Point(-9, 493);
 			btnShifts.Margin = new Padding(4, 2, 4, 2);
 			btnShifts.Name = "btnShifts";
-			btnShifts.Size = new Size(388, 150);
+			btnShifts.Size = new Size(420, 160);
 			btnShifts.TabIndex = 2;
 			btnShifts.Text = "Shifts";
 			btnShifts.UseVisualStyleBackColor = false;
@@ -198,10 +161,10 @@
 			buttonSearch.FlatStyle = FlatStyle.Flat;
 			buttonSearch.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
 			buttonSearch.ForeColor = Color.White;
-			buttonSearch.Location = new Point(466, 639);
+			buttonSearch.Location = new Point(505, 678);
 			buttonSearch.Margin = new Padding(4, 2, 4, 2);
 			buttonSearch.Name = "buttonSearch";
-			buttonSearch.Size = new Size(368, 92);
+			buttonSearch.Size = new Size(399, 98);
 			buttonSearch.TabIndex = 16;
 			buttonSearch.Text = "Search";
 			buttonSearch.UseVisualStyleBackColor = false;
@@ -210,30 +173,30 @@
 			// label2
 			// 
 			label2.AutoSize = true;
-			label2.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label2.Location = new Point(1006, 158);
+			label2.Font = new Font("Century Gothic", 15F, FontStyle.Bold, GraphicsUnit.Point);
+			label2.Location = new Point(1122, 178);
 			label2.Name = "label2";
-			label2.Size = new Size(141, 37);
+			label2.Size = new Size(179, 47);
 			label2.TabIndex = 6;
 			label2.Text = "Morning";
 			// 
 			// label3
 			// 
 			label3.AutoSize = true;
-			label3.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label3.Location = new Point(1369, 158);
+			label3.Font = new Font("Century Gothic", 15F, FontStyle.Bold, GraphicsUnit.Point);
+			label3.Location = new Point(1483, 169);
 			label3.Name = "label3";
-			label3.Size = new Size(167, 37);
+			label3.Size = new Size(212, 47);
 			label3.TabIndex = 7;
 			label3.Text = "Afternoon";
 			// 
 			// label4
 			// 
 			label4.AutoSize = true;
-			label4.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label4.Location = new Point(1744, 158);
+			label4.Font = new Font("Century Gothic", 15F, FontStyle.Bold, GraphicsUnit.Point);
+			label4.Location = new Point(1910, 169);
 			label4.Name = "label4";
-			label4.Size = new Size(139, 37);
+			label4.Size = new Size(173, 47);
 			label4.TabIndex = 8;
 			label4.Text = "Evening";
 			// 
@@ -242,16 +205,15 @@
 			flowLayoutPanelMorning.AutoScroll = true;
 			flowLayoutPanelMorning.FlowDirection = FlowDirection.TopDown;
 			flowLayoutPanelMorning.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			flowLayoutPanelMorning.Location = new Point(967, 257);
+			flowLayoutPanelMorning.Location = new Point(1061, 349);
 			flowLayoutPanelMorning.Name = "flowLayoutPanelMorning";
-			flowLayoutPanelMorning.Size = new Size(267, 474);
+			flowLayoutPanelMorning.Size = new Size(290, 750);
 			flowLayoutPanelMorning.TabIndex = 9;
 			// 
 			// monthCalendar1
 			// 
 			monthCalendar1.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			monthCalendar1.Location = new Point(532, 315);
-			monthCalendar1.Margin = new Padding(8);
+			monthCalendar1.Location = new Point(559, 319);
 			monthCalendar1.Name = "monthCalendar1";
 			monthCalendar1.TabIndex = 10;
 			monthCalendar1.DateSelected += monthCalendar1_DateSelected;
@@ -260,9 +222,9 @@
 			// 
 			comboBoxDepartment.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
 			comboBoxDepartment.FormattingEnabled = true;
-			comboBoxDepartment.Location = new Point(613, 234);
+			comboBoxDepartment.Location = new Point(677, 166);
 			comboBoxDepartment.Name = "comboBoxDepartment";
-			comboBoxDepartment.Size = new Size(326, 45);
+			comboBoxDepartment.Size = new Size(353, 50);
 			comboBoxDepartment.TabIndex = 11;
 			comboBoxDepartment.SelectedIndexChanged += comboBoxDepartment_SelectedIndexChanged;
 			// 
@@ -271,9 +233,9 @@
 			flowLayoutPanelAfternoon.AutoScroll = true;
 			flowLayoutPanelAfternoon.FlowDirection = FlowDirection.TopDown;
 			flowLayoutPanelAfternoon.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			flowLayoutPanelAfternoon.Location = new Point(1327, 257);
+			flowLayoutPanelAfternoon.Location = new Point(1451, 349);
 			flowLayoutPanelAfternoon.Name = "flowLayoutPanelAfternoon";
-			flowLayoutPanelAfternoon.Size = new Size(262, 474);
+			flowLayoutPanelAfternoon.Size = new Size(290, 750);
 			flowLayoutPanelAfternoon.TabIndex = 10;
 			// 
 			// flowLayoutPanelEvening
@@ -281,36 +243,139 @@
 			flowLayoutPanelEvening.AutoScroll = true;
 			flowLayoutPanelEvening.FlowDirection = FlowDirection.TopDown;
 			flowLayoutPanelEvening.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			flowLayoutPanelEvening.Location = new Point(1706, 257);
+			flowLayoutPanelEvening.Location = new Point(1861, 349);
 			flowLayoutPanelEvening.Name = "flowLayoutPanelEvening";
-			flowLayoutPanelEvening.Size = new Size(267, 474);
+			flowLayoutPanelEvening.Size = new Size(290, 750);
 			flowLayoutPanelEvening.TabIndex = 10;
 			// 
 			// lblSelectedDate
 			// 
 			lblSelectedDate.AutoSize = true;
 			lblSelectedDate.Font = new Font("Century Gothic", 13.125F, FontStyle.Bold, GraphicsUnit.Point);
-			lblSelectedDate.Location = new Point(1389, 68);
+			lblSelectedDate.Location = new Point(559, 242);
 			lblSelectedDate.Name = "lblSelectedDate";
-			lblSelectedDate.Size = new Size(88, 37);
+			lblSelectedDate.Size = new Size(0, 41);
 			lblSelectedDate.TabIndex = 12;
-			lblSelectedDate.Text = "Date";
 			// 
 			// label5
 			// 
 			label5.AutoSize = true;
 			label5.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label5.Location = new Point(387, 237);
+			label5.Location = new Point(432, 169);
 			label5.Name = "label5";
-			label5.Size = new Size(207, 37);
+			label5.Size = new Size(235, 42);
 			label5.TabIndex = 17;
 			label5.Text = "Department:";
 			// 
+			// btnAddMorning
+			// 
+			btnAddMorning.BackColor = Color.SeaGreen;
+			btnAddMorning.FlatStyle = FlatStyle.Flat;
+			btnAddMorning.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnAddMorning.ForeColor = Color.White;
+			btnAddMorning.Location = new Point(1061, 241);
+			btnAddMorning.Margin = new Padding(4, 2, 4, 2);
+			btnAddMorning.Name = "btnAddMorning";
+			btnAddMorning.Size = new Size(141, 77);
+			btnAddMorning.TabIndex = 18;
+			btnAddMorning.Text = "Add";
+			btnAddMorning.UseVisualStyleBackColor = false;
+			btnAddMorning.Click += btnAddMorning_Click;
+			// 
+			// btnDeleteMorning
+			// 
+			btnDeleteMorning.BackColor = Color.IndianRed;
+			btnDeleteMorning.FlatStyle = FlatStyle.Flat;
+			btnDeleteMorning.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnDeleteMorning.ForeColor = Color.White;
+			btnDeleteMorning.Location = new Point(1210, 241);
+			btnDeleteMorning.Margin = new Padding(4, 2, 4, 2);
+			btnDeleteMorning.Name = "btnDeleteMorning";
+			btnDeleteMorning.Size = new Size(141, 77);
+			btnDeleteMorning.TabIndex = 19;
+			btnDeleteMorning.Text = "Delete";
+			btnDeleteMorning.UseVisualStyleBackColor = false;
+			// 
+			// label6
+			// 
+			label6.AutoSize = true;
+			label6.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+			label6.Location = new Point(432, 242);
+			label6.Name = "label6";
+			label6.Size = new Size(96, 42);
+			label6.TabIndex = 22;
+			label6.Text = "Day:";
+			// 
+			// btnDeleteAfternoon
+			// 
+			btnDeleteAfternoon.BackColor = Color.IndianRed;
+			btnDeleteAfternoon.FlatStyle = FlatStyle.Flat;
+			btnDeleteAfternoon.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnDeleteAfternoon.ForeColor = Color.White;
+			btnDeleteAfternoon.Location = new Point(1600, 235);
+			btnDeleteAfternoon.Margin = new Padding(4, 2, 4, 2);
+			btnDeleteAfternoon.Name = "btnDeleteAfternoon";
+			btnDeleteAfternoon.Size = new Size(141, 77);
+			btnDeleteAfternoon.TabIndex = 24;
+			btnDeleteAfternoon.Text = "Delete";
+			btnDeleteAfternoon.UseVisualStyleBackColor = false;
+			// 
+			// btnAddAfternoon
+			// 
+			btnAddAfternoon.BackColor = Color.SeaGreen;
+			btnAddAfternoon.FlatStyle = FlatStyle.Flat;
+			btnAddAfternoon.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnAddAfternoon.ForeColor = Color.White;
+			btnAddAfternoon.Location = new Point(1451, 235);
+			btnAddAfternoon.Margin = new Padding(4, 2, 4, 2);
+			btnAddAfternoon.Name = "btnAddAfternoon";
+			btnAddAfternoon.Size = new Size(141, 77);
+			btnAddAfternoon.TabIndex = 23;
+			btnAddAfternoon.Text = "Add";
+			btnAddAfternoon.UseVisualStyleBackColor = false;
+			btnAddAfternoon.Click += btnAddAfternoon_Click;
+			// 
+			// btnDeleteEvening
+			// 
+			btnDeleteEvening.BackColor = Color.IndianRed;
+			btnDeleteEvening.FlatStyle = FlatStyle.Flat;
+			btnDeleteEvening.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnDeleteEvening.ForeColor = Color.White;
+			btnDeleteEvening.Location = new Point(2010, 235);
+			btnDeleteEvening.Margin = new Padding(4, 2, 4, 2);
+			btnDeleteEvening.Name = "btnDeleteEvening";
+			btnDeleteEvening.Size = new Size(141, 77);
+			btnDeleteEvening.TabIndex = 26;
+			btnDeleteEvening.Text = "Delete";
+			btnDeleteEvening.UseVisualStyleBackColor = false;
+			// 
+			// btnAddEvening
+			// 
+			btnAddEvening.BackColor = Color.SeaGreen;
+			btnAddEvening.FlatStyle = FlatStyle.Flat;
+			btnAddEvening.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			btnAddEvening.ForeColor = Color.White;
+			btnAddEvening.Location = new Point(1861, 235);
+			btnAddEvening.Margin = new Padding(4, 2, 4, 2);
+			btnAddEvening.Name = "btnAddEvening";
+			btnAddEvening.Size = new Size(141, 77);
+			btnAddEvening.TabIndex = 25;
+			btnAddEvening.Text = "Add";
+			btnAddEvening.UseVisualStyleBackColor = false;
+			btnAddEvening.Click += btnAddEvening_Click;
+			// 
 			// AdminShiftsForm
 			// 
-			AutoScaleDimensions = new SizeF(12F, 30F);
+			AutoScaleDimensions = new SizeF(13F, 32F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(2306, 1288);
+			ClientSize = new Size(2498, 1374);
+			Controls.Add(btnDeleteEvening);
+			Controls.Add(btnAddEvening);
+			Controls.Add(btnDeleteAfternoon);
+			Controls.Add(btnAddAfternoon);
+			Controls.Add(label6);
+			Controls.Add(btnDeleteMorning);
+			Controls.Add(btnAddMorning);
 			Controls.Add(label5);
 			Controls.Add(buttonSearch);
 			Controls.Add(lblSelectedDate);
@@ -324,9 +389,6 @@
 			Controls.Add(label2);
 			Controls.Add(panel1);
 			Controls.Add(label1);
-			Controls.Add(btnDelete);
-			Controls.Add(btnAdd);
-			Controls.Add(lbxShifts);
 			FormBorderStyle = FormBorderStyle.FixedToolWindow;
 			Margin = new Padding(4, 2, 4, 2);
 			Name = "AdminShiftsForm";
@@ -339,10 +401,6 @@
 		}
 
 		#endregion
-
-		private ListBox lbxShifts;
-		private Button btnAdd;
-		private Button btnDelete;
 		private Label label1;
 		private Panel panel1;
 		private Button btnLogout;
@@ -361,5 +419,12 @@
 		private Label lblSelectedDate;
 		private Button buttonSearch;
 		private Label label5;
+		private Button btnAddMorning;
+		private Button btnDeleteMorning;
+		private Label label6;
+		private Button btnDeleteAfternoon;
+		private Button btnAddAfternoon;
+		private Button btnDeleteEvening;
+		private Button btnAddEvening;
 	}
 }

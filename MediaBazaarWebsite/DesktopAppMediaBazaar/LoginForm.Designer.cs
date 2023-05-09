@@ -40,10 +40,10 @@
 			// 
 			label1.AutoSize = true;
 			label1.Font = new Font("Century Gothic", 19F, FontStyle.Regular, GraphicsUnit.Point);
-			label1.Location = new Point(573, 184);
-			label1.Margin = new Padding(2, 0, 2, 0);
+			label1.Location = new Point(1064, 393);
+			label1.Margin = new Padding(4, 0, 4, 0);
 			label1.Name = "label1";
-			label1.Size = new Size(156, 32);
+			label1.Size = new Size(305, 62);
 			label1.TabIndex = 0;
 			label1.Text = "Login Page";
 			// 
@@ -51,10 +51,10 @@
 			// 
 			label2.AutoSize = true;
 			label2.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
-			label2.Location = new Point(495, 257);
-			label2.Margin = new Padding(2, 0, 2, 0);
+			label2.Location = new Point(919, 548);
+			label2.Margin = new Padding(4, 0, 4, 0);
 			label2.Name = "label2";
-			label2.Size = new Size(103, 21);
+			label2.Size = new Size(197, 42);
 			label2.TabIndex = 1;
 			label2.Text = "Username:";
 			// 
@@ -62,31 +62,33 @@
 			// 
 			label3.AutoSize = true;
 			label3.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
-			label3.Location = new Point(495, 298);
-			label3.Margin = new Padding(2, 0, 2, 0);
+			label3.Location = new Point(919, 636);
+			label3.Margin = new Padding(4, 0, 4, 0);
 			label3.Name = "label3";
-			label3.Size = new Size(95, 21);
+			label3.Size = new Size(186, 42);
 			label3.TabIndex = 2;
 			label3.Text = "Password:";
 			// 
 			// txbUsername
 			// 
 			txbUsername.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
-			txbUsername.Location = new Point(604, 257);
-			txbUsername.Margin = new Padding(2, 1, 2, 1);
+			txbUsername.Location = new Point(1122, 548);
+			txbUsername.Margin = new Padding(4, 2, 4, 2);
 			txbUsername.Name = "txbUsername";
-			txbUsername.Size = new Size(196, 29);
+			txbUsername.Size = new Size(361, 50);
 			txbUsername.TabIndex = 3;
+			txbUsername.Text = "admin1";
 			// 
 			// txbPassword
 			// 
 			txbPassword.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
-			txbPassword.Location = new Point(604, 297);
-			txbPassword.Margin = new Padding(2, 1, 2, 1);
+			txbPassword.Location = new Point(1122, 634);
+			txbPassword.Margin = new Padding(4, 2, 4, 2);
 			txbPassword.Name = "txbPassword";
 			txbPassword.PasswordChar = '*';
-			txbPassword.Size = new Size(196, 29);
+			txbPassword.Size = new Size(361, 50);
 			txbPassword.TabIndex = 4;
+			txbPassword.Text = "123";
 			// 
 			// btnLogin
 			// 
@@ -94,10 +96,10 @@
 			btnLogin.FlatStyle = FlatStyle.Flat;
 			btnLogin.Font = new Font("Century Gothic", 15F, FontStyle.Regular, GraphicsUnit.Point);
 			btnLogin.ForeColor = Color.White;
-			btnLogin.Location = new Point(527, 359);
-			btnLogin.Margin = new Padding(2, 1, 2, 1);
+			btnLogin.Location = new Point(979, 766);
+			btnLogin.Margin = new Padding(4, 2, 4, 2);
 			btnLogin.Name = "btnLogin";
-			btnLogin.Size = new Size(253, 47);
+			btnLogin.Size = new Size(470, 100);
 			btnLogin.TabIndex = 5;
 			btnLogin.Text = "Login";
 			btnLogin.UseVisualStyleBackColor = false;
@@ -105,9 +107,9 @@
 			// 
 			// LoginForm
 			// 
-			AutoScaleDimensions = new SizeF(7F, 15F);
+			AutoScaleDimensions = new SizeF(13F, 32F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(1345, 644);
+			ClientSize = new Size(2498, 1374);
 			Controls.Add(btnLogin);
 			Controls.Add(txbPassword);
 			Controls.Add(txbUsername);
@@ -115,7 +117,7 @@
 			Controls.Add(label2);
 			Controls.Add(label1);
 			FormBorderStyle = FormBorderStyle.FixedToolWindow;
-			Margin = new Padding(3, 2, 3, 2);
+			Margin = new Padding(6, 4, 6, 4);
 			Name = "LoginForm";
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Form1";

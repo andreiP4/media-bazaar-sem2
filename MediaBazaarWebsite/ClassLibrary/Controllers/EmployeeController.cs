@@ -51,6 +51,18 @@ namespace ClassLibrary.Controllers
             }
             return null;
         }
+        public Employee[] GetAllByDepartment(Department department)
+        {
+            List<Employee> employees = new();
+            foreach (Employee employee in GetAll())
+            {
+                if(employee.Department.Id == department.Id)
+                {
+                    employees.Add(employee);
+                }
+            }
+            return employees.ToArray();
+        }
 
         public bool Login(string username, string password)
         {

@@ -5,10 +5,10 @@ using DataAccessLayer;
 
 namespace DesktopAppMediaBazaar
 {
-    public partial class LoginForm : Form
+	public partial class LoginForm : Form
 	{
 		public UserController UserController { get; private set; } = new UserController();
-		public EmployeeController EmployeeController { get; private set; } = new (new DALEmployeeController());
+		public EmployeeController EmployeeController { get; private set; } = new(new DALEmployeeController());
 		public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
 
 		public CancelledShiftController CancelledShiftController { get; private set; } = new(new DALCancelledShiftController());
