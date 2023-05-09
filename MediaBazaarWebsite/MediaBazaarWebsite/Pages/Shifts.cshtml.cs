@@ -4,6 +4,7 @@ using ClassLibrary;
 using ClassLibrary.Classes;
 using ClassLibrary.Controllers;
 using ClassLibrary.DBHelpers;
+using System.Reflection;
 
 namespace MediaBazaarWebsite.Pages
 {
@@ -13,19 +14,58 @@ namespace MediaBazaarWebsite.Pages
         private EmployeeController _employeeController;
         private ShiftController _shiftController;
         public Shift[] _assignedShifts;
-        public Shifts()
-        {
+		private readonly EmployeeController employeeController = new EmployeeController(new DALEmployeeController());
+		private readonly ShiftController shiftController = new ShiftController(new DALShiftController());
+		public List<string> WeekDays { get; set; } = new List<string> { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+        public DateTime CurrentDate { get; set; } = DateTime.Today;
+        public DateTime NewDate { get; set; }
+
+        private static int counter = 0;
+		
+		public Shifts()
+		{
 			_employeeController = new(new DALEmployeeController());
 			_shiftController = new(new DALShiftController());
+            NewDate = CurrentDate;
+        }
+
+		public IActionResult OnGet()
+		{
+			if (HttpContext.Session.GetString("username") != null)
+			{
+				_loggedInEmployee = employeeController.Get(HttpContext.Session.GetString("username"));
+			}
+			_assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
+
+			return Page();
 		}
-        public void OnGet()
-        {
+
+		public void OnPostPreviousWeek()
+		{
+            counter--;
+            NewDate = CurrentDate.AddDays(counter * 7);
+            CurrentDate = NewDate;
+
             if (HttpContext.Session.GetString("username") != null)
             {
-                _loggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
+                _loggedInEmployee = employeeController.Get(HttpContext.Session.GetString("username"));
             }
             _assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
 
         }
-    }
+
+		public void OnPostNextWeek() 
+		{
+            counter++;
+            NewDate = CurrentDate.AddDays(counter * 7);
+            CurrentDate = NewDate;
+
+            if (HttpContext.Session.GetString("username") != null)
+            {
+                _loggedInEmployee = employeeController.Get(HttpContext.Session.GetString("username"));
+            }
+            _assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
+
+        }
+	}
 }

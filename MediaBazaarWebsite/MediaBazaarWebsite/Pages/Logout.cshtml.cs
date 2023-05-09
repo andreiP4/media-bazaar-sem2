@@ -3,12 +3,12 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace MediaBazaarWebsite.Pages
 {
-    public class Logout : PageModel
+    public class LogoutModel : PageModel
     {
-		public IActionResult OnGet()
-		{
-			HttpContext.Session.Clear();
-			return new RedirectToPageResult("Login");
-		}
-	}
+        public IActionResult OnGet()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToPage("Login");
+        }
+    }
 }
