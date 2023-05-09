@@ -14,6 +14,7 @@ namespace DesktopAppMediaBazaar
 	public partial class AdminCancelledShiftsForm : Form
 	{
 		LoginForm _login;
+		List<Panel> panels = new List<Panel>();
 		public AdminCancelledShiftsForm(LoginForm login)
 		{
 			InitializeComponent();
@@ -21,7 +22,26 @@ namespace DesktopAppMediaBazaar
 
 			foreach (CancelledShift cancelledShift in _login.CancelledShiftController.GetAll())
 			{
+				Panel panel = new Panel();
+				panel.Name = cancelledShift.ToString();
+				Label lblCancelledShift = new Label();
+				//lblEmployee.AutoSize = true;
+				lblCancelledShift.Text = cancelledShift.GetShortToString();
+				lblCancelledShift.Size = new Size(370, 200);
+				panel.Size = new Size(380, 270);
+				panel.MaximumSize = new Size(400, 270);
+				panel.Controls.Add(lblCancelledShift);
+				panel.BackColor = Color.LightGray;
+				panel.Visible = true;
+
+				panels.Add(panel);
+
 				lbxCancelledShifts.Items.Add(cancelledShift.GetShortToString());
+			}
+
+			foreach (Panel panel in panels)
+			{
+				flowLayoutPanelCancelledShifts.Controls.Add(panel);
 			}
 		}
 
@@ -57,7 +77,7 @@ namespace DesktopAppMediaBazaar
 		private void btnCancelledShiftDetails_Click(object sender, EventArgs e)
 		{
 			int index = lbxCancelledShifts.SelectedIndex;
-			if(index == -1)
+			if (index == -1)
 			{
 				MessageBox.Show("No shift was selected.");
 				return;

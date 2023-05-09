@@ -40,6 +40,7 @@
 			btnCancelledShiftDetails = new Button();
 			btnSearch = new Button();
 			tbxSearch = new TextBox();
+			flowLayoutPanelCancelledShifts = new FlowLayoutPanel();
 			panel1.SuspendLayout();
 			SuspendLayout();
 			// 
@@ -161,10 +162,10 @@
 			lbxCancelledShifts.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
 			lbxCancelledShifts.FormattingEnabled = true;
 			lbxCancelledShifts.ItemHeight = 39;
-			lbxCancelledShifts.Location = new Point(569, 302);
+			lbxCancelledShifts.Location = new Point(569, 1003);
 			lbxCancelledShifts.Margin = new Padding(4, 2, 4, 2);
 			lbxCancelledShifts.Name = "lbxCancelledShifts";
-			lbxCancelledShifts.Size = new Size(795, 862);
+			lbxCancelledShifts.Size = new Size(795, 238);
 			lbxCancelledShifts.TabIndex = 14;
 			// 
 			// btnCancelledShiftDetails
@@ -173,7 +174,7 @@
 			btnCancelledShiftDetails.FlatStyle = FlatStyle.Flat;
 			btnCancelledShiftDetails.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
 			btnCancelledShiftDetails.ForeColor = Color.White;
-			btnCancelledShiftDetails.Location = new Point(1575, 360);
+			btnCancelledShiftDetails.Location = new Point(1499, 1018);
 			btnCancelledShiftDetails.Margin = new Padding(4, 2, 4, 2);
 			btnCancelledShiftDetails.Name = "btnCancelledShiftDetails";
 			btnCancelledShiftDetails.Size = new Size(570, 177);
@@ -205,11 +206,22 @@
 			tbxSearch.Size = new Size(795, 50);
 			tbxSearch.TabIndex = 11;
 			// 
+			// flowLayoutPanelCancelledShifts
+			// 
+			flowLayoutPanelCancelledShifts.AutoScroll = true;
+			flowLayoutPanelCancelledShifts.FlowDirection = FlowDirection.TopDown;
+			flowLayoutPanelCancelledShifts.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			flowLayoutPanelCancelledShifts.Location = new Point(547, 354);
+			flowLayoutPanelCancelledShifts.Name = "flowLayoutPanelCancelledShifts";
+			flowLayoutPanelCancelledShifts.Size = new Size(1324, 317);
+			flowLayoutPanelCancelledShifts.TabIndex = 16;
+			// 
 			// AdminCancelledShiftsForm
 			// 
 			AutoScaleDimensions = new SizeF(13F, 32F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(2498, 1374);
+			Controls.Add(flowLayoutPanelCancelledShifts);
 			Controls.Add(btnReset);
 			Controls.Add(lbxCancelledShifts);
 			Controls.Add(btnCancelledShiftDetails);
@@ -238,5 +250,6 @@
 		private Button btnSearch;
 		private TextBox tbxSearch;
 		private Button btnCancelledShifts;
+		private FlowLayoutPanel flowLayoutPanelCancelledShifts;
 	}
 }
