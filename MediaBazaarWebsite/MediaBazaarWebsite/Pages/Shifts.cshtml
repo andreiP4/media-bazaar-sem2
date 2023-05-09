@@ -1,71 +1,77 @@
 ﻿@page
+@using ClassLibrary.Classes;
 @model Shifts
 @{
-    ViewData["Title"] = "Shifts";
+	ViewData["Title"] = "Shifts";
 }
-
 <h1>@ViewData["Title"]</h1>
 
+<div class="schedule">
+    <form method="post" asp-page-handler="PreviousWeek">
+        <button class="btn btn-dark mt-3 mb-3">Previous Week</button>
+    </form>
 
-@{
-	foreach(var shift in Model._assignedShifts)
-	{
-		<h3>Date: @shift.Date</h3>
-		<h3>Shiftype: @shift.GetType()</h3>
+    <h3>Shifts for the week of @Model.NewDate.AddDays(0 - (int)Model.NewDate.DayOfWeek + 1).ToShortDateString() - @Model.NewDate.AddDays(6 - (int)Model.NewDate.DayOfWeek + 1).ToShortDateString()</h3>
 
-	}
-}
+    <form method="post" asp-page-handler="NextWeek">
+            <button class="btn btn-dark mt-3 mb-3">Next Week </button>
+    </form>
+</div>
 
+<table class="table">
+    <thead>
+        <tr>
+            <th>Shift Type</th>
+            @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
+            {
+                var day = Model.WeekDays[dayIndex];
+                var date = Model.NewDate.AddDays(dayIndex - (int)Model.NewDate.DayOfWeek + 1);
+                <th class="@(date.Date == DateTime.Today ? "bg-info" : "")">@day<br />@date.ToString("dd-MM-yyyy")</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Morning</td>
+            @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
+            {
+                bool working = false;
+                foreach (Shift shift in Model._assignedShifts)
+                {
+                    if (shift.Date == Model.NewDate.AddDays(dayIndex) && shift.Type == (int)ShiftType.Morning)
+                        working = true;
+                }
+                
+                <td class="@(working ? "bg-danger" : "bg-success")">@((working ? "Working" : "Not Working"))</td>
+            }
+        </tr>
+        <tr>
+            <td>Afternoon</td>
+            @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
+            {
+                bool working = false;
+                foreach (Shift shift in Model._assignedShifts)
+                {
+                    if (shift.Date == Model.NewDate.AddDays(dayIndex) && shift.Type == (int)ShiftType.Afternoon)
+                        working = true;
+                }
 
-<body>
-	<button class="btn btn-dark mt-3 mb-3">Previous Week</button>
-	<button class="btn btn-dark mt-3 mb-3">Next Week</button>
+               <td class="@(working ? "bg-danger" : "bg-success")">@((working ? "Working" : "Not Working"))</td>
+            }
+        </tr>
+        <tr>
+            <td>Evening</td>
+            @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
+            {
+                bool working = false;
+                foreach (Shift shift in Model._assignedShifts)
+                {
+                    if (shift.Date == Model.NewDate.AddDays(dayIndex) && shift.Type == (int)ShiftType.Evening)
+                        working = true;
+                }
 
-	<table class="table">
-		<thead class="thead-dark">
-			<tr>
-				<th>Day</th>
-				<th>Monday (20 march)</th>
-				<th>Tuesday (21 march)</th>
-				<th>Wednesday (22 march)</th>
-				<th>Thursday (23 march)</th>
-				<th>Friday (24 march)</th>
-				<th>Saturday (25 march)</th>
-				<th>Sunday (26 march)</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td>Morning Shift</td>
-				<td>8am - 12pm</td>
-				<td> - </td>
-				<td>8am - 12pm</td>
-				<td> - </td>
-				<td> - </td>
-				<td>8am - 12pm</td>
-				<td>8am - 12pm</td>
-			</tr>
-			<tr>
-				<td>Afternoon Shift</td>
-				<td> - </td>
-				<td>12pm - 4pm</td>
-				<td>12pm - 4pm</td>
-				<td> - </td>
-				<td> - </td>
-				<td>12pm - 4pm</td>
-				<td>12pm - 4pm</td>
-			</tr>
-			<tr>
-				<td>Evening Shift</td>
-				<td> - </td>
-				<td>4pm - 8pm</td>
-				<td> - </td>
-				<td> - </td>
-				<td>4pm - 8pm </td>
-				<td> - </td>
-				<td> - </td>
-			</tr>			
-		</tbody>
-	</table>
-
-</body>
+                <td class="@(working ? "bg-danger" : "bg-success")">@((working ? "Working" : "Not Working"))</td>
+            }
+        </tr>
+    </tbody>
+</table>
