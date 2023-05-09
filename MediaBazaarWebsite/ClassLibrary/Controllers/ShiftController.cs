@@ -41,12 +41,16 @@ namespace ClassLibrary.Controllers
         {
             return _shiftDal.GetById(id);
         }
-        public Shift[] GetAllByDateAndDepartment(DateTime date, Department department)
+		public Shift[] GetAllByDate(DateTime date)
+		{
+			return _shiftDal.GetAllByDate(date);
+		}
+		public Shift[] GetAllByDateAndDepartment(DateTime date, Department department)
         {
             List<Shift> shifts = new();
-            foreach(Shift s in GetAll())
+            foreach(Shift s in GetAllByDate(date))
             {
-                if(s.Date == date && s.Employee.Department.Id == department.Id)
+                if(s.Employee.Department.Id == department.Id)
                 {
                     shifts.Add(s);
                 }

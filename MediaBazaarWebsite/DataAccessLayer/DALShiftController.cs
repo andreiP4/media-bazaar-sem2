@@ -177,7 +177,42 @@ namespace ClassLibrary.DBHelpers
 			}
 			return null;
 		}
+		public Shift[] GetAllByDate(DateTime date)
+		{
+			try
+			{
+				List<Shift> shifts = new();
+				EmployeeController employeeController = new EmployeeController(new DALEmployeeController());
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM Shift WHERE Date = @date";
 
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@date", date);
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							Employee employee = employeeController.GetById(Convert.ToInt32(dr[1]));
+							Shift newShift = new Shift(Convert.ToInt32(dr[0]), employee, date, Convert.ToInt32(dr[3]), Convert.ToBoolean(dr[4]));
+
+							if (!newShift.IsCancelled)
+							{
+								shifts.Add(newShift);
+							}
+						}
+					}
+
+				}
+				return shifts.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+		}
 		public bool Update(Shift shift)
 		{
 			try
