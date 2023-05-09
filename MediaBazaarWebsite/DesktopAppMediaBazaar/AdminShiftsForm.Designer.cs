@@ -42,6 +42,9 @@
             comboBox1 = new ComboBox();
             label2 = new Label();
             label3 = new Label();
+            btnCancelledShifts = new Button();
+            btnLogout = new Button();
+            btnDepartments = new Button();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -78,6 +81,9 @@
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(64, 64, 64);
+            panel1.Controls.Add(btnCancelledShifts);
+            panel1.Controls.Add(btnLogout);
+            panel1.Controls.Add(btnDepartments);
             panel1.Controls.Add(btnEmployees);
             panel1.Controls.Add(btnShifts);
             panel1.Location = new Point(0, 0);
@@ -195,6 +201,48 @@
             label3.TabIndex = 18;
             label3.Text = "Select department";
             // 
+            // btnCancelledShifts
+            // 
+            btnCancelledShifts.BackColor = Color.DarkOrange;
+            btnCancelledShifts.FlatStyle = FlatStyle.Flat;
+            btnCancelledShifts.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
+            btnCancelledShifts.ForeColor = Color.White;
+            btnCancelledShifts.Location = new Point(-4, 584);
+            btnCancelledShifts.Margin = new Padding(4);
+            btnCancelledShifts.Name = "btnCancelledShifts";
+            btnCancelledShifts.Size = new Size(256, 100);
+            btnCancelledShifts.TabIndex = 18;
+            btnCancelledShifts.Text = "Cancelled shifts";
+            btnCancelledShifts.UseVisualStyleBackColor = false;
+            // 
+            // btnLogout
+            // 
+            btnLogout.BackColor = Color.IndianRed;
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Location = new Point(-5, 713);
+            btnLogout.Margin = new Padding(4);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Size = new Size(258, 100);
+            btnLogout.TabIndex = 17;
+            btnLogout.Text = "Log out";
+            btnLogout.UseVisualStyleBackColor = false;
+            // 
+            // btnDepartments
+            // 
+            btnDepartments.BackColor = Color.MediumTurquoise;
+            btnDepartments.FlatStyle = FlatStyle.Flat;
+            btnDepartments.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
+            btnDepartments.ForeColor = Color.White;
+            btnDepartments.Location = new Point(-5, 455);
+            btnDepartments.Margin = new Padding(4);
+            btnDepartments.Name = "btnDepartments";
+            btnDepartments.Size = new Size(258, 100);
+            btnDepartments.TabIndex = 16;
+            btnDepartments.Text = "Departments";
+            btnDepartments.UseVisualStyleBackColor = false;
+            // 
             // AdminShiftsForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -239,5 +287,8 @@
         private ComboBox comboBox1;
         private Label label2;
         private Label label3;
+        private Button btnCancelledShifts;
+        private Button btnLogout;
+        private Button btnDepartments;
     }
 }

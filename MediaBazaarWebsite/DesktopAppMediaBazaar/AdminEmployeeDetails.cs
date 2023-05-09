@@ -7,47 +7,60 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ClassLibrary;
+using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
+using DataAccessLayer;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace DesktopAppMediaBazaar
 {
 	public partial class AdminEmployeeDetails : Form
 	{
+		DepartmentController _departmentController = new(new DALDepartments());
 		EmployeeController _employeeController;
+		ShiftController _shiftController;
 		Employee _employee;
-		DBHelper _dbHelper;
 		LoginForm _login;
 
-		public AdminEmployeeDetails(LoginForm login, Employee employee, DBHelper dbhelper)
+		public AdminEmployeeDetails(LoginForm login, Employee employee)
 		{
 			InitializeComponent();
 			_login = login;
 			_employee = employee;
-			_dbHelper = dbhelper;
 			_employeeController = _login.EmployeeController;
+			_shiftController = _login.ShiftController;
 
 			tbxName.Text = _employee.Name;
 			tbxPhone.Text = _employee.Phone;
 			tbxUsername.Text = _employee.Username;
 			lblResistrationDate.Text = DateOnly.FromDateTime(_employee.HireDate).ToString();
 			numUpDownSalary.Value = _employee.Salary;
+			
 			lbxShiftsWorked.Items.Clear();
 			lbxFutureShifts.Items.Clear();
 
-			if (_employee.AvailableShift1 == ShiftType.Morning || _employee.AvailableShift2 == ShiftType.Morning)
+			foreach (Department department in _departmentController.GetAll())
+			{
+				comboBoxDepartment.Items.Add(department.Name);
+			}
+
+			comboBoxDepartment.SelectedIndex = _employee.Department.Id - 1;
+
+			if (_employee.Shifts.HasShift(ShiftType.Morning))
 			{
 				cklMorning.Checked = true;
 			}
-			if (_employee.AvailableShift1 == ShiftType.Afternoon || _employee.AvailableShift2 == ShiftType.Afternoon)
+			if (_employee.Shifts.HasShift(ShiftType.Afternoon))
 			{
 				cklAfternoon.Checked = true;
 			}
-			if (_employee.AvailableShift1 == ShiftType.Evening || _employee.AvailableShift2 == ShiftType.Evening)
+			if (_employee.Shifts.HasShift(ShiftType.Evening))
 			{
 				cklEvening.Checked = true;
 			}
 
-			foreach (Shift shift in _dbHelper.ReadShifts(_employeeController))
+			foreach (Shift shift in _shiftController.GetAll())
 			{
 				if (shift.Date <= DateTime.Now)
 				{
@@ -59,13 +72,11 @@ namespace DesktopAppMediaBazaar
 				}
 			}
 
-
-
 		}
 
 		private void btnBack_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login, _dbHelper);
+			AdminEmployeesForm form = new AdminEmployeesForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}
@@ -76,8 +87,14 @@ namespace DesktopAppMediaBazaar
 			string username = tbxUsername.Text;
 			string phone = tbxPhone.Text;
 			decimal salary = numUpDownSalary.Value;
+			int shifts = 0;
 
-			_employee.ChangeDetails(name, username, phone, salary);
+			string departmentName = null;
+			if (comboBoxDepartment.SelectedIndex != -1)
+			{
+				departmentName = comboBoxDepartment.SelectedItem.ToString();
+			}
+			Department? department = _departmentController.Get(departmentName);
 
 			if (cklMorning.Checked == true && cklAfternoon.Checked == true && cklEvening.Checked == true)
 			{
@@ -86,19 +103,42 @@ namespace DesktopAppMediaBazaar
 			}
 			else
 			{
-				if (cklMorning.Checked == true && cklAfternoon.Checked == true)
-					_employee.SetAvailableShifts(ShiftType.Morning, ShiftType.Afternoon);
+				if (cklMorning.Checked == false && cklAfternoon.Checked == false && cklEvening.Checked == false)
+				{
+					MessageBox.Show("Please select at least one preferred shift!");
+					return;
+				}
+				else
+				{
+					if (cklMorning.Checked == true && cklAfternoon.Checked == true)
+					{
+						shifts.AddShift(ShiftType.Morning);
+						shifts.AddShift(ShiftType.Afternoon);
 
-				if (cklMorning.Checked == true && cklEvening.Checked == true)
-					_employee.SetAvailableShifts(ShiftType.Morning, ShiftType.Evening);
-
-				if (cklEvening.Checked == true && cklAfternoon.Checked == true)
-					_employee.SetAvailableShifts(ShiftType.Afternoon, ShiftType.Evening);
+					}
+					else if (cklMorning.Checked == true && cklEvening.Checked == true)
+					{
+						shifts.AddShift(ShiftType.Morning);
+						shifts.AddShift(ShiftType.Evening);
+					}
+					else if (cklAfternoon.Checked == true && cklEvening.Checked == true)
+					{
+						shifts.AddShift(ShiftType.Afternoon);
+						shifts.AddShift(ShiftType.Evening);
+					}
+					else if (cklMorning.Checked == true) shifts.AddShift(ShiftType.Morning);
+					else if (cklAfternoon.Checked == true) shifts.AddShift(ShiftType.Afternoon);
+					else if (cklEvening.Checked == true) shifts.AddShift(ShiftType.Evening);
+				}
 			}
 
-			_dbHelper.UpdateEmployee(_employee);
+			Employee employee = new Employee(_employee.Id, username, _employee.Password, department, name, _employee.Email, phone, salary, _employee.HireDate, _employee.ProfilePicture, shifts);
 
-			AdminEmployeesForm form = new AdminEmployeesForm(_login, _dbHelper);
+			_employee = employee;
+
+			_employeeController.UpdateEmployee(_employee);
+
+			AdminEmployeesForm form = new AdminEmployeesForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}

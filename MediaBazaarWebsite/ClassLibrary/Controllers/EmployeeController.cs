@@ -1,0 +1,69 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using ClassLibrary.Classes;
+using ClassLibrary.Interfaces;
+
+namespace ClassLibrary.Controllers
+{
+    public class EmployeeController
+    {
+        private IEmployeeController _employeeDal;
+
+        public Employee? LoggedInEmployee { get; set; }
+        public EmployeeController(IEmployeeController employeeController)
+        {
+            _employeeDal = employeeController;
+        }
+        public bool AddEmployee(Employee employee)
+        {
+            return _employeeDal.Create(employee);
+        }
+        public bool RemoveEmployee(Employee employee)
+        {
+            return _employeeDal.Delete(employee);
+        }
+        public bool UpdateEmployee(Employee employee)
+        {
+            return _employeeDal.Update(employee);
+        }
+        public Employee[] GetAll()
+        {
+            return _employeeDal.GetAll();
+        }
+
+        public Employee GetById(int id)
+        {
+			foreach (Employee employee in GetAll())
+			{
+				if (employee.Id == id) return employee;
+			}
+			return null;
+        }
+
+        public Employee Get(string username)
+        {
+            foreach (Employee employee in GetAll())
+            {
+                if (employee.Username == username) return employee;
+            }
+            return null;
+        }
+
+        public bool Login(string username, string password)
+        {
+            foreach (var emp in GetAll())
+            {
+                if (emp.Username == username && emp.Password == password)
+                {
+                    LoggedInEmployee = emp;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+    }
+}

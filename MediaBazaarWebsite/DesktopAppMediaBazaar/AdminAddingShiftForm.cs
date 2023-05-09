@@ -7,23 +7,23 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ClassLibrary;
+using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 
 namespace DesktopAppMediaBazaar
 {
-	public partial class AdminAddingShiftForm : Form
+    public partial class AdminAddingShiftForm : Form
 	{
 		EmployeeController _employeeController;
 		ShiftController _shiftController;
-		DBHelper _dbHelper;
 		LoginForm _login;
-		public AdminAddingShiftForm(LoginForm login, DBHelper dbHelper)
+		public AdminAddingShiftForm(LoginForm login)
 		{
 			InitializeComponent();
 			_login = login;
 			_employeeController = _login.EmployeeController;
 			_shiftController = _login.ShiftController;
-			_dbHelper = dbHelper;
 
 			foreach (var emp in _employeeController.GetAll())
 			{
@@ -37,7 +37,7 @@ namespace DesktopAppMediaBazaar
 		{
 			int _indexEmployee = cmbEmployees.SelectedIndex;
 			Employee _selectedEmployee;
-			ShiftType _shiftType;
+			int _shiftType = 0;
 			DateTime _date;
 
 			if (_indexEmployee != -1)
@@ -62,65 +62,44 @@ namespace DesktopAppMediaBazaar
 
 			if (clbShiftTypes.GetItemCheckState(0) == CheckState.Checked)
 			{
-				_shiftType = ShiftType.Morning;
-
-				Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-				_shiftController.AddShift(_newShift);
-				if (_dbHelper.CreateShift(_newShift))
-					MessageBox.Show("The shift has been created successfully!");
-				else
-					MessageBox.Show("Error creating shift");
-
-				AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
-				this.Hide();
-				form.ShowDialog();
+				_shiftType.AddShift(ShiftType.Morning);
 			}
-			if (clbShiftTypes.GetItemCheckState(1) == CheckState.Checked)
+			else if (clbShiftTypes.GetItemCheckState(1) == CheckState.Checked)
 			{
-				_shiftType = ShiftType.Afternoon;
-
-				Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-				_shiftController.AddShift(_newShift);
-				if (_dbHelper.CreateShift(_newShift))
-					MessageBox.Show("The shift has been created successfully!");
-				else
-					MessageBox.Show("Error creating shift");
-
-				AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
-				this.Hide();
-				form.ShowDialog();
+				_shiftType.AddShift(ShiftType.Afternoon);
 			}
-			if (clbShiftTypes.GetItemCheckState(2) == CheckState.Checked)
+			else if (clbShiftTypes.GetItemCheckState(2) == CheckState.Checked)
 			{
-				_shiftType = ShiftType.Evening;
-
-				Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-				_shiftController.AddShift(_newShift);
-				if (_dbHelper.CreateShift(_newShift))
-					MessageBox.Show("The shift has been created successfully!");
-				else
-					MessageBox.Show("Error creating shift");
-
-				AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
-				this.Hide();
-				form.ShowDialog();
+				_shiftType.AddShift(ShiftType.Evening);
 			}
-			if (clbShiftTypes.CheckedItems.Count == 2 || clbShiftTypes.CheckedItems.Count == 3)
+
+			if (clbShiftTypes.CheckedItems.Count > 1)
 			{
 				MessageBox.Show("It is not possible to select more than one type for the shift!");
 				return;
 			}
+
 			if (clbShiftTypes.CheckedItems.Count == 0)
 			{
 				MessageBox.Show("Invalid shift type. You have to select one of the shift types to create a shift.");
 				return;
 			}
 
+			Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
+			if (_shiftController.AddShift(_newShift))
+				MessageBox.Show("The shift has been created successfully!");
+			else
+				MessageBox.Show("Error creating shift");
+
+			AdminShiftsForm form = new AdminShiftsForm(_login);
+			this.Hide();
+			form.ShowDialog();
+
 		}
 
 		private void btnBack_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login, _dbHelper);
+			AdminShiftsForm form = new AdminShiftsForm(_login);
 			this.Hide();
 			form.ShowDialog();
 		}
