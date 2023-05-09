@@ -10,6 +10,8 @@ using System.Windows.Forms;
 using ClassLibrary.Classes;
 using ClassLibrary.Controllers;
 using ClassLibrary.DBHelpers;
+using ClassLibrary.Interfaces;
+using DataAccessLayer;
 
 namespace DesktopAppMediaBazaar
 {
@@ -18,6 +20,13 @@ namespace DesktopAppMediaBazaar
 		EmployeeController _employeeController;
 		ShiftController _shiftController;
 		LoginForm _login;
+		DepartmentController _departmentController = new(new DALDepartments());
+		Department _selectedDepartment;
+		DateTime _selectedDate;
+		List<Panel> _morningPanels;
+		List<Panel> _afternoonPanels;
+		List<Panel> _eveningPanels;
+
 
 		public AdminShiftsForm(LoginForm login)
 		{
@@ -31,6 +40,15 @@ namespace DesktopAppMediaBazaar
 			{
 				lbxShifts.Items.Add(shift);
 			}
+
+			foreach (Department department in _departmentController.GetAll())
+			{
+				comboBoxDepartment.Items.Add(department.Name);
+			}
+			comboBoxDepartment.SelectedIndex = -1;
+			_morningPanels = new();
+			_afternoonPanels = new();
+			_eveningPanels = new();
 		}
 		private void btnAdd_Click(object sender, EventArgs e)
 		{
@@ -98,6 +116,72 @@ namespace DesktopAppMediaBazaar
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
+		}
+
+		private void monthCalendar1_DateSelected(object sender, DateRangeEventArgs e)
+		{
+			_selectedDate = monthCalendar1.SelectionStart.Date;
+		}
+
+		private void comboBoxDepartment_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			string departmentName = comboBoxDepartment.SelectedItem.ToString();
+			_selectedDepartment = _departmentController.Get(departmentName);
+		}
+
+		private void buttonSearch_Click(object sender, EventArgs e)
+		{
+			flowLayoutPanelMorning.Controls.Clear();
+			flowLayoutPanelAfternoon.Controls.Clear();
+			flowLayoutPanelEvening.Controls.Clear();
+
+			_morningPanels.Clear();
+			_afternoonPanels.Clear();
+			_eveningPanels.Clear();
+
+			Shift[] shifts = _shiftController.GetAllByDateAndDepartment(_selectedDate, _selectedDepartment);
+
+			lblSelectedDate.Text = $"Shifts for {_selectedDate.ToShortDateString()}";
+
+			foreach (Shift shift in shifts)
+			{
+				Panel panel = new Panel();
+				panel.Name = shift.ToString();
+				Label lblEmployee = new Label();
+				//lblEmployee.AutoSize = true;
+				lblEmployee.Text = $"{shift.Employee.Id}: {shift.Employee.Name}";
+				lblEmployee.Size = new Size(170, 200);
+				panel.Size = new Size(180, 200);
+				panel.MaximumSize = new Size(200, 280);
+				panel.Controls.Add(lblEmployee);
+				panel.BackColor = Color.LightGray;
+				panel.Visible = true;
+
+				if (shift.Type == 1)
+				{
+					_morningPanels.Add(panel);
+				}
+				if (shift.Type == 2)
+				{
+					_afternoonPanels.Add(panel);
+				}
+				if (shift.Type == 4)
+				{
+					_eveningPanels.Add(panel);
+				}
+			}
+				foreach (Panel panel in _morningPanels)
+			{
+				flowLayoutPanelMorning.Controls.Add(panel);
+			}
+			foreach (Panel panel in _afternoonPanels)
+			{
+				flowLayoutPanelAfternoon.Controls.Add(panel);
+			}
+			foreach (Panel panel in _eveningPanels)
+			{
+				flowLayoutPanelEvening.Controls.Add(panel);
+			}
 		}
 	}
 }
