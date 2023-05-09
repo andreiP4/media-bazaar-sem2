@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ClassLibrary.Classes;
 using ClassLibrary.Controllers;
 using ClassLibrary.DBHelpers;
 
@@ -14,20 +15,27 @@ namespace DesktopAppMediaBazaar
 {
     public partial class ManagerLandingForm : Form
 	{
-		UserController _userController;
-		LoginForm _login;
+		private Employee _loggedInEmployee;
 
-		public ManagerLandingForm(LoginForm login)
+		public ManagerLandingForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
-			_login = login;
-			_userController = _login.UserController;
-			labelWelcome.Text = "Welcome, " + _userController.LoggedInUser.Username + "!";
+			_loggedInEmployee = loggedInEmployee;
+			labelWelcome.Text = "Welcome, " + _loggedInEmployee.Username + "!";
 		}
 
 		private void ManagerLandingForm_FormClosing(object sender, FormClosingEventArgs e)
 		{
-			_login.Close();
+			Application.Exit();
 		}
-	}
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            _loggedInEmployee = null;
+            LoginForm form = new LoginForm();
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
+    }
 }

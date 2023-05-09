@@ -52,16 +52,29 @@ namespace ClassLibrary.Controllers
             return null;
         }
 
-        public bool Login(string username, string password)
+        public Employee Login(string username, string password)
         {
-            foreach (var emp in GetAll())
+            foreach (Employee employee in GetAll())
             {
-                if (emp.Username == username && emp.Password == password)
+                if (employee.Username == username && employee.Password == password)
                 {
-                    LoggedInEmployee = emp;
-                    return true;
+                    return employee;
                 }
             }
+            return null;
+        }
+
+        public bool IsAdmin(Employee employee)
+        {
+            if (employee.Department.Name == "Administration")
+                return true;
+            return false;
+        }
+
+        public bool IsManager(Employee employee)
+        {
+            if (employee.Department.Name == "Management")
+                return true;
             return false;
         }
 

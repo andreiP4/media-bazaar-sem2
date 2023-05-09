@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ClassLibrary.Classes;
 using ClassLibrary.Controllers;
 using ClassLibrary.DBHelpers;
 
@@ -14,25 +15,23 @@ namespace DesktopAppMediaBazaar
 {
 	public partial class AdminLandingForm : Form
 	{
-		UserController _userController;
-		LoginForm _login;
+		private Employee _loggedInEmployee;
 
-		public AdminLandingForm(LoginForm login)
+		public AdminLandingForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
-			_login = login;
-			_userController = _login.UserController;
-			labelWelcome.Text = "Welcome, " + _userController.LoggedInUser.Username + "!";
+			_loggedInEmployee = loggedInEmployee;
+			labelWelcome.Text = "Welcome, " + _loggedInEmployee.Username + "!";
 		}
 
 		private void AdminLandingForm_FormClosing(object sender, FormClosingEventArgs e)
 		{
-			_login.Close();
+			Application.Exit();
 		}
 
 		private void btnEmployees_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login);
+			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -40,7 +39,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnShifts_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login);
+			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -48,7 +47,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnDepartments_Click(object sender, EventArgs e)
 		{
-			AdminDepartmentsForm form = new AdminDepartmentsForm(_login);
+			AdminDepartmentsForm form = new AdminDepartmentsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -56,10 +55,19 @@ namespace DesktopAppMediaBazaar
 
 		private void btnCancelledShifts_Click(object sender, EventArgs e)
 		{
-			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_login);
+			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
 		}
-	}
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            _loggedInEmployee = null;
+            LoginForm form = new LoginForm();
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
+    }
 }

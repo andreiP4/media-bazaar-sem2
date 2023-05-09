@@ -16,26 +16,24 @@ namespace DesktopAppMediaBazaar
 
 	public partial class AdminEmployeesForm : Form
 	{
-		EmployeeController _employeeController;
-		ShiftController _shiftController;
-		LoginForm _login;
-		public AdminEmployeesForm(LoginForm login)
+        public EmployeeController EmployeeController { get; private set; } = new(new DALEmployeeController());
+        public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
+        Employee _loggedInEmployee;
+		public AdminEmployeesForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
-			_login = login;
-			_employeeController = _login.EmployeeController;
-			_shiftController = _login.ShiftController;
+			_loggedInEmployee = loggedInEmployee;
 
-			//_employeeController.ClearEmployees();
-			foreach (Employee employee in _employeeController.GetAll())
+			lbxEmployees.Items.Clear();
+			foreach (Employee employee in EmployeeController.GetAll())
 			{
-				lbxEmployees.Items.Add(employee.ToString());
+				if (employee.Department.Id > 2) lbxEmployees.Items.Add(employee.ToString());
 			}
 		}
 
 		private void btnAdd_Click(object sender, EventArgs e)
 		{
-			AdminAddingEmployeeForm form = new AdminAddingEmployeeForm(_login);
+			AdminAddingEmployeeForm form = new AdminAddingEmployeeForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 		}
@@ -48,9 +46,9 @@ namespace DesktopAppMediaBazaar
 
 				int _index = Convert.ToInt32(split[0]);
 
-				Employee _employee = _employeeController.GetById(_index);
+				Employee _employee = EmployeeController.GetById(_index);
 
-				AdminEmployeeDetails form = new AdminEmployeeDetails(_login, _employee);
+				AdminEmployeeDetails form = new AdminEmployeeDetails(_loggedInEmployee, _employee);
 				this.Hide();
 				form.ShowDialog();
 			}
@@ -66,11 +64,11 @@ namespace DesktopAppMediaBazaar
 
 				int _index = Convert.ToInt32(split[0]);
 
-				Employee _employee = _employeeController.GetById(_index);
-				_employeeController.RemoveEmployee(_employee);
+				Employee _employee = EmployeeController.GetById(_index);
+				EmployeeController.RemoveEmployee(_employee);
 				lbxEmployees.Items.Clear();
-				foreach (Employee employee in _employeeController.GetAll())
-					lbxEmployees.Items.Add(employee.ToString());
+				foreach (Employee employee in EmployeeController.GetAll())
+                    if (employee.Department.Id > 2) lbxEmployees.Items.Add(employee.ToString());
 			}
 			else MessageBox.Show("Please select an employee!");
 
@@ -80,9 +78,9 @@ namespace DesktopAppMediaBazaar
 		private void btnSearch_Click(object sender, EventArgs e)
 		{
 			lbxEmployees.Items.Clear();
-			foreach (Employee employee in _employeeController.GetAll())
+			foreach (Employee employee in EmployeeController.GetAll())
 			{
-				if (employee.ToString().ToLower().Contains(tbxSearch.Text.ToLower()))
+                if (employee.Department.Id > 2 && employee.ToString().ToLower().Contains(tbxSearch.Text.ToLower()))
 					lbxEmployees.Items.Add(employee.ToString());
 			}
 		}
@@ -91,21 +89,22 @@ namespace DesktopAppMediaBazaar
 		{
 			tbxSearch.Text = string.Empty;
 			lbxEmployees.Items.Clear();
-			foreach (Employee employee in _employeeController.GetAll())
+			foreach (Employee employee in EmployeeController.GetAll())
 			{
-				lbxEmployees.Items.Add(employee.ToString());
+				if (employee.Department.Id > 2)
+                    lbxEmployees.Items.Add(employee.ToString());
 			}
 		}
 
 
 		private void AdminEmployeesForm_FormClosing(object sender, FormClosingEventArgs e)
 		{
-			_login.Close();
+			Application.Exit();
 		}
 
 		private void btnEmployees_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login);
+			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -113,7 +112,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnShifts_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login);
+			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -121,7 +120,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnDepartments_Click(object sender, EventArgs e)
 		{
-			AdminDepartmentsForm form = new AdminDepartmentsForm(_login);
+			AdminDepartmentsForm form = new AdminDepartmentsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -129,11 +128,20 @@ namespace DesktopAppMediaBazaar
 
 		private void btnCancelledShifts_Click(object sender, EventArgs e)
 		{
-			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_login);
+			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
 		}
-	}
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            _loggedInEmployee = null;
+            LoginForm form = new LoginForm();
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
+    }
 }
 

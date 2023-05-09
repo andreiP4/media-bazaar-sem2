@@ -28,200 +28,200 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			panel1 = new Panel();
-			btnCancelledShifts = new Button();
-			btnLogout = new Button();
-			btnDepartments = new Button();
-			btnEmployees = new Button();
-			btnShifts = new Button();
-			label1 = new Label();
-			btnReset = new Button();
-			lbxCancelledShifts = new ListBox();
-			btnCancelledShiftDetails = new Button();
-			btnSearch = new Button();
-			tbxSearch = new TextBox();
-			panel1.SuspendLayout();
-			SuspendLayout();
-			// 
-			// panel1
-			// 
-			panel1.BackColor = Color.FromArgb(64, 64, 64);
-			panel1.Controls.Add(btnCancelledShifts);
-			panel1.Controls.Add(btnLogout);
-			panel1.Controls.Add(btnDepartments);
-			panel1.Controls.Add(btnEmployees);
-			panel1.Controls.Add(btnShifts);
-			panel1.Location = new Point(3, 2);
-			panel1.Margin = new Padding(4, 2, 4, 2);
-			panel1.Name = "panel1";
-			panel1.Size = new Size(410, 1370);
-			panel1.TabIndex = 9;
-			// 
-			// btnCancelledShifts
-			// 
-			btnCancelledShifts.BackColor = Color.DarkOrange;
-			btnCancelledShifts.FlatStyle = FlatStyle.Flat;
-			btnCancelledShifts.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
-			btnCancelledShifts.ForeColor = Color.White;
-			btnCancelledShifts.Location = new Point(-6, 902);
-			btnCancelledShifts.Margin = new Padding(6);
-			btnCancelledShifts.Name = "btnCancelledShifts";
-			btnCancelledShifts.Size = new Size(416, 160);
-			btnCancelledShifts.TabIndex = 14;
-			btnCancelledShifts.Text = "Cancelled shifts";
-			btnCancelledShifts.UseVisualStyleBackColor = false;
-			btnCancelledShifts.Click += btnCancelledShifts_Click;
-			// 
-			// btnLogout
-			// 
-			btnLogout.BackColor = Color.IndianRed;
-			btnLogout.FlatStyle = FlatStyle.Flat;
-			btnLogout.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
-			btnLogout.ForeColor = Color.White;
-			btnLogout.Location = new Point(-6, 1116);
-			btnLogout.Margin = new Padding(6);
-			btnLogout.Name = "btnLogout";
-			btnLogout.Size = new Size(420, 160);
-			btnLogout.TabIndex = 13;
-			btnLogout.Text = "Log out";
-			btnLogout.UseVisualStyleBackColor = false;
-			// 
-			// btnDepartments
-			// 
-			btnDepartments.BackColor = Color.MediumTurquoise;
-			btnDepartments.FlatStyle = FlatStyle.Flat;
-			btnDepartments.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
-			btnDepartments.ForeColor = Color.White;
-			btnDepartments.Location = new Point(-6, 704);
-			btnDepartments.Margin = new Padding(6);
-			btnDepartments.Name = "btnDepartments";
-			btnDepartments.Size = new Size(420, 160);
-			btnDepartments.TabIndex = 3;
-			btnDepartments.Text = "Departments";
-			btnDepartments.UseVisualStyleBackColor = false;
-			btnDepartments.Click += btnDepartments_Click;
-			// 
-			// btnEmployees
-			// 
-			btnEmployees.BackColor = Color.Teal;
-			btnEmployees.FlatStyle = FlatStyle.Flat;
-			btnEmployees.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			btnEmployees.ForeColor = Color.White;
-			btnEmployees.Location = new Point(-6, 292);
-			btnEmployees.Margin = new Padding(4, 2, 4, 2);
-			btnEmployees.Name = "btnEmployees";
-			btnEmployees.Size = new Size(416, 154);
-			btnEmployees.TabIndex = 1;
-			btnEmployees.Text = "Employees";
-			btnEmployees.UseVisualStyleBackColor = false;
-			btnEmployees.Click += btnEmployees_Click;
-			// 
-			// btnShifts
-			// 
-			btnShifts.BackColor = Color.MediumSeaGreen;
-			btnShifts.FlatStyle = FlatStyle.Flat;
-			btnShifts.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
-			btnShifts.ForeColor = Color.White;
-			btnShifts.Location = new Point(-9, 493);
-			btnShifts.Margin = new Padding(4, 2, 4, 2);
-			btnShifts.Name = "btnShifts";
-			btnShifts.Size = new Size(420, 160);
-			btnShifts.TabIndex = 2;
-			btnShifts.Text = "Shifts";
-			btnShifts.UseVisualStyleBackColor = false;
-			btnShifts.Click += btnShifts_Click;
-			// 
-			// label1
-			// 
-			label1.AutoSize = true;
-			label1.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label1.Location = new Point(1088, 44);
-			label1.Margin = new Padding(4, 0, 4, 0);
-			label1.Name = "label1";
-			label1.Size = new Size(572, 62);
-			label1.TabIndex = 10;
-			label1.Text = "Cancelled Shifts Page";
-			// 
-			// btnReset
-			// 
-			btnReset.BackColor = Color.IndianRed;
-			btnReset.FlatStyle = FlatStyle.Flat;
-			btnReset.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			btnReset.ForeColor = Color.White;
-			btnReset.Location = new Point(1880, 208);
-			btnReset.Margin = new Padding(4, 2, 4, 2);
-			btnReset.Name = "btnReset";
-			btnReset.Size = new Size(243, 81);
-			btnReset.TabIndex = 15;
-			btnReset.Text = "Clear";
-			btnReset.UseVisualStyleBackColor = false;
-			// 
-			// lbxCancelledShifts
-			// 
-			lbxCancelledShifts.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			lbxCancelledShifts.FormattingEnabled = true;
-			lbxCancelledShifts.ItemHeight = 39;
-			lbxCancelledShifts.Location = new Point(569, 302);
-			lbxCancelledShifts.Margin = new Padding(4, 2, 4, 2);
-			lbxCancelledShifts.Name = "lbxCancelledShifts";
-			lbxCancelledShifts.Size = new Size(795, 862);
-			lbxCancelledShifts.TabIndex = 14;
-			// 
-			// btnCancelledShiftDetails
-			// 
-			btnCancelledShiftDetails.BackColor = Color.FromArgb(64, 64, 64);
-			btnCancelledShiftDetails.FlatStyle = FlatStyle.Flat;
-			btnCancelledShiftDetails.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			btnCancelledShiftDetails.ForeColor = Color.White;
-			btnCancelledShiftDetails.Location = new Point(1575, 360);
-			btnCancelledShiftDetails.Margin = new Padding(4, 2, 4, 2);
-			btnCancelledShiftDetails.Name = "btnCancelledShiftDetails";
-			btnCancelledShiftDetails.Size = new Size(570, 177);
-			btnCancelledShiftDetails.TabIndex = 13;
-			btnCancelledShiftDetails.Text = "View details of the selected cancelled shift";
-			btnCancelledShiftDetails.UseVisualStyleBackColor = false;
-			btnCancelledShiftDetails.Click += btnCancelledShiftDetails_Click;
-			// 
-			// btnSearch
-			// 
-			btnSearch.BackColor = Color.SeaGreen;
-			btnSearch.FlatStyle = FlatStyle.Flat;
-			btnSearch.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			btnSearch.ForeColor = Color.White;
-			btnSearch.Location = new Point(1552, 208);
-			btnSearch.Margin = new Padding(4, 2, 4, 2);
-			btnSearch.Name = "btnSearch";
-			btnSearch.Size = new Size(243, 81);
-			btnSearch.TabIndex = 12;
-			btnSearch.Text = "Search";
-			btnSearch.UseVisualStyleBackColor = false;
-			// 
-			// tbxSearch
-			// 
-			tbxSearch.Font = new Font("Century Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
-			tbxSearch.Location = new Point(569, 208);
-			tbxSearch.Margin = new Padding(4, 2, 4, 2);
-			tbxSearch.Name = "tbxSearch";
-			tbxSearch.Size = new Size(795, 50);
-			tbxSearch.TabIndex = 11;
-			// 
-			// AdminCancelledShiftsForm
-			// 
-			AutoScaleDimensions = new SizeF(13F, 32F);
-			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(2498, 1374);
-			Controls.Add(btnReset);
-			Controls.Add(lbxCancelledShifts);
-			Controls.Add(btnCancelledShiftDetails);
-			Controls.Add(btnSearch);
-			Controls.Add(tbxSearch);
-			Controls.Add(label1);
-			Controls.Add(panel1);
-			Name = "AdminCancelledShiftsForm";
-			Text = "AdminCancelledShiftsForm";
-			panel1.ResumeLayout(false);
-			ResumeLayout(false);
-			PerformLayout();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.btnCancelledShifts = new System.Windows.Forms.Button();
+            this.btnLogout = new System.Windows.Forms.Button();
+            this.btnDepartments = new System.Windows.Forms.Button();
+            this.btnEmployees = new System.Windows.Forms.Button();
+            this.btnShifts = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
+            this.btnReset = new System.Windows.Forms.Button();
+            this.lbxCancelledShifts = new System.Windows.Forms.ListBox();
+            this.btnCancelledShiftDetails = new System.Windows.Forms.Button();
+            this.btnSearch = new System.Windows.Forms.Button();
+            this.tbxSearch = new System.Windows.Forms.TextBox();
+            this.panel1.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.panel1.Controls.Add(this.btnCancelledShifts);
+            this.panel1.Controls.Add(this.btnLogout);
+            this.panel1.Controls.Add(this.btnDepartments);
+            this.panel1.Controls.Add(this.btnEmployees);
+            this.panel1.Controls.Add(this.btnShifts);
+            this.panel1.Location = new System.Drawing.Point(2, 1);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(221, 642);
+            this.panel1.TabIndex = 9;
+            // 
+            // btnCancelledShifts
+            // 
+            this.btnCancelledShifts.BackColor = System.Drawing.Color.DarkOrange;
+            this.btnCancelledShifts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelledShifts.Font = new System.Drawing.Font("Century Gothic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnCancelledShifts.ForeColor = System.Drawing.Color.White;
+            this.btnCancelledShifts.Location = new System.Drawing.Point(-3, 423);
+            this.btnCancelledShifts.Name = "btnCancelledShifts";
+            this.btnCancelledShifts.Size = new System.Drawing.Size(224, 75);
+            this.btnCancelledShifts.TabIndex = 14;
+            this.btnCancelledShifts.Text = "Cancelled shifts";
+            this.btnCancelledShifts.UseVisualStyleBackColor = false;
+            this.btnCancelledShifts.Click += new System.EventHandler(this.btnCancelledShifts_Click);
+            // 
+            // btnLogout
+            // 
+            this.btnLogout.BackColor = System.Drawing.Color.IndianRed;
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Font = new System.Drawing.Font("Century Gothic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnLogout.ForeColor = System.Drawing.Color.White;
+            this.btnLogout.Location = new System.Drawing.Point(-3, 523);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(226, 75);
+            this.btnLogout.TabIndex = 13;
+            this.btnLogout.Text = "Log out";
+            this.btnLogout.UseVisualStyleBackColor = false;
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
+            // btnDepartments
+            // 
+            this.btnDepartments.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.btnDepartments.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDepartments.Font = new System.Drawing.Font("Century Gothic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnDepartments.ForeColor = System.Drawing.Color.White;
+            this.btnDepartments.Location = new System.Drawing.Point(-3, 330);
+            this.btnDepartments.Name = "btnDepartments";
+            this.btnDepartments.Size = new System.Drawing.Size(226, 75);
+            this.btnDepartments.TabIndex = 3;
+            this.btnDepartments.Text = "Departments";
+            this.btnDepartments.UseVisualStyleBackColor = false;
+            this.btnDepartments.Click += new System.EventHandler(this.btnDepartments_Click);
+            // 
+            // btnEmployees
+            // 
+            this.btnEmployees.BackColor = System.Drawing.Color.Teal;
+            this.btnEmployees.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEmployees.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnEmployees.ForeColor = System.Drawing.Color.White;
+            this.btnEmployees.Location = new System.Drawing.Point(-3, 137);
+            this.btnEmployees.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.btnEmployees.Name = "btnEmployees";
+            this.btnEmployees.Size = new System.Drawing.Size(224, 72);
+            this.btnEmployees.TabIndex = 1;
+            this.btnEmployees.Text = "Employees";
+            this.btnEmployees.UseVisualStyleBackColor = false;
+            this.btnEmployees.Click += new System.EventHandler(this.btnEmployees_Click);
+            // 
+            // btnShifts
+            // 
+            this.btnShifts.BackColor = System.Drawing.Color.MediumSeaGreen;
+            this.btnShifts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnShifts.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnShifts.ForeColor = System.Drawing.Color.White;
+            this.btnShifts.Location = new System.Drawing.Point(-5, 231);
+            this.btnShifts.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.btnShifts.Name = "btnShifts";
+            this.btnShifts.Size = new System.Drawing.Size(226, 75);
+            this.btnShifts.TabIndex = 2;
+            this.btnShifts.Text = "Shifts";
+            this.btnShifts.UseVisualStyleBackColor = false;
+            this.btnShifts.Click += new System.EventHandler(this.btnShifts_Click);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label1.Location = new System.Drawing.Point(586, 21);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(292, 32);
+            this.label1.TabIndex = 10;
+            this.label1.Text = "Cancelled Shifts Page";
+            // 
+            // btnReset
+            // 
+            this.btnReset.BackColor = System.Drawing.Color.IndianRed;
+            this.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReset.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnReset.ForeColor = System.Drawing.Color.White;
+            this.btnReset.Location = new System.Drawing.Point(1012, 98);
+            this.btnReset.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.btnReset.Name = "btnReset";
+            this.btnReset.Size = new System.Drawing.Size(131, 38);
+            this.btnReset.TabIndex = 15;
+            this.btnReset.Text = "Clear";
+            this.btnReset.UseVisualStyleBackColor = false;
+            // 
+            // lbxCancelledShifts
+            // 
+            this.lbxCancelledShifts.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lbxCancelledShifts.FormattingEnabled = true;
+            this.lbxCancelledShifts.ItemHeight = 21;
+            this.lbxCancelledShifts.Location = new System.Drawing.Point(306, 142);
+            this.lbxCancelledShifts.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.lbxCancelledShifts.Name = "lbxCancelledShifts";
+            this.lbxCancelledShifts.Size = new System.Drawing.Size(430, 403);
+            this.lbxCancelledShifts.TabIndex = 14;
+            // 
+            // btnCancelledShiftDetails
+            // 
+            this.btnCancelledShiftDetails.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.btnCancelledShiftDetails.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelledShiftDetails.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnCancelledShiftDetails.ForeColor = System.Drawing.Color.White;
+            this.btnCancelledShiftDetails.Location = new System.Drawing.Point(848, 169);
+            this.btnCancelledShiftDetails.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.btnCancelledShiftDetails.Name = "btnCancelledShiftDetails";
+            this.btnCancelledShiftDetails.Size = new System.Drawing.Size(307, 83);
+            this.btnCancelledShiftDetails.TabIndex = 13;
+            this.btnCancelledShiftDetails.Text = "View details of the selected cancelled shift";
+            this.btnCancelledShiftDetails.UseVisualStyleBackColor = false;
+            this.btnCancelledShiftDetails.Click += new System.EventHandler(this.btnCancelledShiftDetails_Click);
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.BackColor = System.Drawing.Color.SeaGreen;
+            this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSearch.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnSearch.ForeColor = System.Drawing.Color.White;
+            this.btnSearch.Location = new System.Drawing.Point(836, 98);
+            this.btnSearch.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Size = new System.Drawing.Size(131, 38);
+            this.btnSearch.TabIndex = 12;
+            this.btnSearch.Text = "Search";
+            this.btnSearch.UseVisualStyleBackColor = false;
+            // 
+            // tbxSearch
+            // 
+            this.tbxSearch.Font = new System.Drawing.Font("Century Gothic", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.tbxSearch.Location = new System.Drawing.Point(306, 98);
+            this.tbxSearch.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.tbxSearch.Name = "tbxSearch";
+            this.tbxSearch.Size = new System.Drawing.Size(430, 29);
+            this.tbxSearch.TabIndex = 11;
+            // 
+            // AdminCancelledShiftsForm
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1314, 651);
+            this.Controls.Add(this.btnReset);
+            this.Controls.Add(this.lbxCancelledShifts);
+            this.Controls.Add(this.btnCancelledShiftDetails);
+            this.Controls.Add(this.btnSearch);
+            this.Controls.Add(this.tbxSearch);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.panel1);
+            this.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.Name = "AdminCancelledShiftsForm";
+            this.Text = "AdminCancelledShiftsForm";
+            this.panel1.ResumeLayout(false);
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
 		}
 
 		#endregion

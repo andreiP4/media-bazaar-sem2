@@ -17,19 +17,17 @@ namespace DesktopAppMediaBazaar
 {
 	public partial class AdminEmployeeDetails : Form
 	{
-		DepartmentController _departmentController = new(new DALDepartments());
-		EmployeeController _employeeController;
-		ShiftController _shiftController;
-		Employee _employee;
-		LoginForm _login;
+        public DepartmentController DepartmentController { get; private set; } = new(new DALDepartmentController());
+        public EmployeeController EmployeeController { get; private set; } = new(new DALEmployeeController());
+        public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
+        Employee _employee;
+		Employee _loggedInEmployee;
 
-		public AdminEmployeeDetails(LoginForm login, Employee employee)
+		public AdminEmployeeDetails(Employee loggedInEmployee, Employee employee)
 		{
 			InitializeComponent();
-			_login = login;
+			_loggedInEmployee = loggedInEmployee;
 			_employee = employee;
-			_employeeController = _login.EmployeeController;
-			_shiftController = _login.ShiftController;
 
 			tbxName.Text = _employee.Name;
 			tbxPhone.Text = _employee.Phone;
@@ -40,7 +38,7 @@ namespace DesktopAppMediaBazaar
 			lbxShiftsWorked.Items.Clear();
 			lbxFutureShifts.Items.Clear();
 
-			foreach (Department department in _departmentController.GetAll())
+			foreach (Department department in DepartmentController.GetAll())
 			{
 				comboBoxDepartment.Items.Add(department.Name);
 			}
@@ -60,15 +58,15 @@ namespace DesktopAppMediaBazaar
 				cklEvening.Checked = true;
 			}
 
-			foreach (Shift shift in _shiftController.GetAll())
+			foreach (Shift shift in ShiftController.GetAll())
 			{
 				if (shift.Date <= DateTime.Now)
 				{
-					lbxShiftsWorked.Items.Add(shift);
+					if (shift.Employee.Id == employee.Id) lbxShiftsWorked.Items.Add(shift);
 				}
 				else
 				{
-					lbxFutureShifts.Items.Add(shift);
+                    if (shift.Employee.Id == employee.Id) lbxFutureShifts.Items.Add(shift);
 				}
 			}
 
@@ -76,7 +74,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnBack_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login);
+			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 		}
@@ -94,7 +92,7 @@ namespace DesktopAppMediaBazaar
 			{
 				departmentName = comboBoxDepartment.SelectedItem.ToString();
 			}
-			Department? department = _departmentController.Get(departmentName);
+			Department? department = DepartmentController.Get(departmentName);
 
 			if (cklMorning.Checked == true && cklAfternoon.Checked == true && cklEvening.Checked == true)
 			{
@@ -136,16 +134,16 @@ namespace DesktopAppMediaBazaar
 
 			_employee = employee;
 
-			_employeeController.UpdateEmployee(_employee);
+			EmployeeController.UpdateEmployee(_employee);
 
-			AdminEmployeesForm form = new AdminEmployeesForm(_login);
+			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 		}
 
 		private void AdminEmployeeDetails_FormClosing(object sender, FormClosingEventArgs e)
 		{
-			_login.Close();
+			Application.Exit();
 		}
 	}
 }

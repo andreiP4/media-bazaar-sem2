@@ -281,7 +281,6 @@
             comboBoxDepartment.Name = "comboBoxDepartment";
             comboBoxDepartment.Size = new Size(215, 29);
             comboBoxDepartment.TabIndex = 22;
-            comboBoxDepartment.SelectedIndexChanged += comboBoxDepartment_SelectedIndexChanged;
             // 
             // AdminAddingEmployeeForm
             // 

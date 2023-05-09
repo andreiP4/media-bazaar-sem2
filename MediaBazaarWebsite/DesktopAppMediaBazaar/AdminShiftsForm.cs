@@ -17,31 +17,29 @@ namespace DesktopAppMediaBazaar
 {
 	public partial class AdminShiftsForm : Form
 	{
-		EmployeeController _employeeController;
-		ShiftController _shiftController;
-		LoginForm _login;
-		DepartmentController _departmentController = new(new DALDepartments());
-		Department _selectedDepartment;
+        public EmployeeController EmployeeController { get; private set; } = new(new DALEmployeeController());
+        public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
+        public DepartmentController DepartmentController { get; private set; } = new(new DALDepartmentController());
+        Department _selectedDepartment;
 		DateTime _selectedDate;
 		List<Panel> _morningPanels;
 		List<Panel> _afternoonPanels;
 		List<Panel> _eveningPanels;
+		Employee _loggedInEmployee;
 
 
-		public AdminShiftsForm(LoginForm login)
+		public AdminShiftsForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
-			_login = login;
-			_employeeController = _login.EmployeeController;
-			_shiftController = _login.ShiftController;
+			_loggedInEmployee = loggedInEmployee;
 
 			lbxShifts.Items.Clear();
-			foreach (var shift in _shiftController.GetAll())
+			foreach (var shift in ShiftController.GetAll())
 			{
 				lbxShifts.Items.Add(shift);
 			}
 
-			foreach (Department department in _departmentController.GetAll())
+			foreach (Department department in DepartmentController.GetAll())
 			{
 				comboBoxDepartment.Items.Add(department.Name);
 			}
@@ -52,21 +50,15 @@ namespace DesktopAppMediaBazaar
 		}
 		private void btnAdd_Click(object sender, EventArgs e)
 		{
-			AdminAddingShiftForm form = new AdminAddingShiftForm(_login);
+			AdminAddingShiftForm form = new AdminAddingShiftForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
-		}
-
-		private void btnEmployees_Click_1(object sender, EventArgs e)
-		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login);
-			this.Hide();
-			form.ShowDialog();
+			this.Close();
 		}
 
 		private void AdminShiftsForm_FormClosing(object sender, FormClosingEventArgs e)
 		{
-			_login.Close();
+			Application.Exit();
 		}
 
 		private void btnDelete_Click(object sender, EventArgs e)
@@ -77,10 +69,10 @@ namespace DesktopAppMediaBazaar
 
 				int _index = Convert.ToInt32(split[0]);
 
-				Shift _shift = _shiftController.GetById(_index);
-				_shiftController.DeleteShift(_shift);
+				Shift _shift = ShiftController.GetById(_index);
+				ShiftController.DeleteShift(_shift);
 				lbxShifts.Items.Clear();
-				foreach (Shift shift in _shiftController.GetAll())
+				foreach (Shift shift in ShiftController.GetAll())
 					lbxShifts.Items.Add(shift.ToString());
 			}
 			else MessageBox.Show("Please select an employee!");
@@ -88,7 +80,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnEmployees_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login);
+			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -96,7 +88,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnShifts_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login);
+			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -104,7 +96,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnDepartments_Click(object sender, EventArgs e)
 		{
-			AdminDepartmentsForm form = new AdminDepartmentsForm(_login);
+			AdminDepartmentsForm form = new AdminDepartmentsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -112,7 +104,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnCancelledShifts_Click(object sender, EventArgs e)
 		{
-			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_login);
+			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -126,7 +118,7 @@ namespace DesktopAppMediaBazaar
 		private void comboBoxDepartment_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			string departmentName = comboBoxDepartment.SelectedItem.ToString();
-			_selectedDepartment = _departmentController.Get(departmentName);
+			_selectedDepartment = DepartmentController.Get(departmentName);
 		}
 
 		private void buttonSearch_Click(object sender, EventArgs e)
@@ -139,7 +131,7 @@ namespace DesktopAppMediaBazaar
 			_afternoonPanels.Clear();
 			_eveningPanels.Clear();
 
-			Shift[] shifts = _shiftController.GetAllByDateAndDepartment(_selectedDate, _selectedDepartment);
+			Shift[] shifts = ShiftController.GetAllByDateAndDepartment(_selectedDate, _selectedDepartment);
 
 			lblSelectedDate.Text = $"Shifts for {_selectedDate.ToShortDateString()}";
 
@@ -150,9 +142,9 @@ namespace DesktopAppMediaBazaar
 				Label lblEmployee = new Label();
 				//lblEmployee.AutoSize = true;
 				lblEmployee.Text = $"{shift.Employee.Id}: {shift.Employee.Name}";
-				lblEmployee.Size = new Size(170, 200);
-				panel.Size = new Size(180, 200);
-				panel.MaximumSize = new Size(200, 280);
+				lblEmployee.Size = new Size(170, 50);
+				panel.Size = new Size(175, 50);
+				panel.MaximumSize = new Size(175, 50);
 				panel.Controls.Add(lblEmployee);
 				panel.BackColor = Color.LightGray;
 				panel.Visible = true;
@@ -183,5 +175,14 @@ namespace DesktopAppMediaBazaar
 				flowLayoutPanelEvening.Controls.Add(panel);
 			}
 		}
-	}
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+			_loggedInEmployee = null;
+			LoginForm form = new LoginForm();
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+        }
+    }
 }

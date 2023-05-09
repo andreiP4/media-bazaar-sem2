@@ -9,7 +9,7 @@ using System.Data.SqlClient;
 
 namespace DataAccessLayer
 {
-    public class DALDepartments : IDepartmentController
+    public class DALDepartmentController : IDepartmentController
     {
         private const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_mbazaar2; User Id = dbi501708_mbazaar2; Password = mediabazaardb2;";
         public bool Create(Department department)

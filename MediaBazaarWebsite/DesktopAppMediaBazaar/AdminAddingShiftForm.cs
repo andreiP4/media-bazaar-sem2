@@ -15,17 +15,15 @@ namespace DesktopAppMediaBazaar
 {
     public partial class AdminAddingShiftForm : Form
 	{
-		EmployeeController _employeeController;
-		ShiftController _shiftController;
-		LoginForm _login;
-		public AdminAddingShiftForm(LoginForm login)
+        public EmployeeController EmployeeController { get; private set; } = new(new DALEmployeeController());
+        public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
+		Employee _loggedInEmployee;
+        public AdminAddingShiftForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
-			_login = login;
-			_employeeController = _login.EmployeeController;
-			_shiftController = _login.ShiftController;
+			_loggedInEmployee = loggedInEmployee;
 
-			foreach (var emp in _employeeController.GetAll())
+			foreach (var emp in EmployeeController.GetAll())
 			{
 				cmbEmployees.Items.Add(emp);
 			}
@@ -42,7 +40,7 @@ namespace DesktopAppMediaBazaar
 
 			if (_indexEmployee != -1)
 			{
-				_selectedEmployee = _employeeController.GetAll()[_indexEmployee];
+				_selectedEmployee = EmployeeController.GetAll()[_indexEmployee];
 			}
 			else
 			{
@@ -86,12 +84,12 @@ namespace DesktopAppMediaBazaar
 			}
 
 			Shift _newShift = new Shift(_selectedEmployee, _date, _shiftType);
-			if (_shiftController.AddShift(_newShift))
+			if (ShiftController.AddShift(_newShift))
 				MessageBox.Show("The shift has been created successfully!");
 			else
 				MessageBox.Show("Error creating shift");
 
-			AdminShiftsForm form = new AdminShiftsForm(_login);
+			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 
@@ -99,14 +97,14 @@ namespace DesktopAppMediaBazaar
 
 		private void btnBack_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login);
+			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 		}
 
 		private void AdminAddingShiftForm_FormClosing(object sender, FormClosingEventArgs e)
 		{
-			_login.Close();
+			Application.Exit();
 		}
 	}
 }

@@ -16,14 +16,13 @@ namespace DesktopAppMediaBazaar
 {
 	public partial class AdminDepartmentsForm : Form
 	{
-		DepartmentController _departmentController;
-		LoginForm _login;
-		public AdminDepartmentsForm(LoginForm login)
+        public DepartmentController DepartmentController { get; private set; } = new(new DALDepartmentController());
+		Employee _loggedInEmployee;
+        public AdminDepartmentsForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
-			_login = login;
-			_departmentController = new DepartmentController(new DALDepartments());
-			foreach (Department department in _departmentController.GetAll())
+			_loggedInEmployee = loggedInEmployee;
+			foreach (Department department in DepartmentController.GetAll())
 			{
 				lbDepartments.Items.Add(department.Name);
 			}
@@ -31,7 +30,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnEmployees_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login);
+			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -39,7 +38,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnShifts_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login);
+			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -47,7 +46,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnDepartments_Click(object sender, EventArgs e)
 		{
-			AdminDepartmentsForm form = new AdminDepartmentsForm(_login);
+			AdminDepartmentsForm form = new AdminDepartmentsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -58,17 +57,26 @@ namespace DesktopAppMediaBazaar
             if (tbDepartmentName.Text != string.Empty)
             {
                 Department department = new Department(tbDepartmentName.Text);
-                _departmentController.Create(department);
+                DepartmentController.Create(department);
                 lbDepartments.Items.Add(department.Name);
             }
         }
 
 		private void btnCancelledShifts_Click(object sender, EventArgs e)
 		{
-			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_login);
+			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
 		}
-	}
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            _loggedInEmployee = null;
+            LoginForm form = new LoginForm();
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
+    }
 }

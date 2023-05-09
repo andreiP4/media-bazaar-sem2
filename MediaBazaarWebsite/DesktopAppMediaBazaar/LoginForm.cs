@@ -7,53 +7,58 @@ namespace DesktopAppMediaBazaar
 {
     public partial class LoginForm : Form
 	{
-		public UserController UserController { get; private set; } = new UserController();
 		public EmployeeController EmployeeController { get; private set; } = new (new DALEmployeeController());
-		public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
+		public ShiftController ShiftController { get; private set; } = new (new DALShiftController());
+		public DepartmentController DepartmentController { get; private set; } = new (new DALDepartmentController());
+		public CancelledShiftController CancelledShiftController { get; private set; } = new (new DALCancelledShiftController());
+		public Employee? LoggedInEmployee { get; private set; } = null;
 
-		public CancelledShiftController CancelledShiftController { get; private set; } = new(new DALCancelledShiftController());
 
-		public LoginForm()
+        public LoginForm()
 		{
 			InitializeComponent();
-
-			UserController.AddUser(new User("admin1", "123", true));
-			UserController.AddUser(new User("admin2", "123", true));
-			UserController.AddUser(new User("mgr1", "123", false));
-			UserController.AddUser(new User("mgr2", "123", false));
-		}
+        }
 
 		private void btnLogin_Click(object sender, EventArgs e)
 		{
 			string _username = txbUsername.Text;
 			string _password = txbPassword.Text;
 
-			User _loggedInuser = UserController.Login(_username, _password);
-
-
-			if (_loggedInuser == null)
-			{
+			if (EmployeeController.Login(_username, _password) == null)
+            {
 				MessageBox.Show("Incorrect login details, try again.");
 				return;
 			}
-
-			if (_loggedInuser.IsAdmin)
+			else
 			{
-				AdminLandingForm form = new AdminLandingForm(this);
-				this.Hide();
-				form.ShowDialog();
-			}
+				LoggedInEmployee = EmployeeController.Login(_username, _password);
 
-			else if (_loggedInuser.IsAdmin == false)
-			{
-				ManagerLandingForm form = new ManagerLandingForm(this);
-				this.Hide();
-				form.ShowDialog();
-			}
+                if (EmployeeController.IsAdmin(LoggedInEmployee))
+                {
+                    AdminLandingForm form = new AdminLandingForm(LoggedInEmployee);
+                    this.Hide();
+                    form.ShowDialog();
+					this.Close();
+                }
 
-			else { MessageBox.Show("The user exists, but they are neither an admin or a manager."); }
+                else if (EmployeeController.IsManager(LoggedInEmployee))
+                {
+                    ManagerLandingForm form = new ManagerLandingForm(LoggedInEmployee);
+                    this.Hide();
+                    form.ShowDialog();
+					this.Close();
+                }
 
+                else 
+				{ 
+					MessageBox.Show("You do not have permission to access the application."); 
+				}
+            }
 		}
 
-	}
+        private void LoginForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+			Application.Exit();
+        }
+    }
 }

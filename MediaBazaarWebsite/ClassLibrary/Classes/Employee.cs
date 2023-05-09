@@ -29,6 +29,14 @@ namespace ClassLibrary.Classes
 
         }
 
+        public Employee(int id, string username, string password, Department department)
+        {
+            Id = id;
+            Username = username;
+            Password = password;
+            Department = department;
+        }
+
         public Employee(string username, string password, Department department, string name, string email, string phone, decimal salary, int shifts)
         {
             Username = username;

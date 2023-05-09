@@ -7,17 +7,15 @@ namespace DesktopAppMediaBazaar
 {
     public partial class AdminAddingEmployeeForm : Form
     {
-        DepartmentController _departmentController = new(new DALDepartments());
-        EmployeeController _employeeController;
-        ShiftController _shiftController;
-        LoginForm _login;
-        public AdminAddingEmployeeForm(LoginForm login)
+        public EmployeeController EmployeeController { get; private set; } = new(new DALEmployeeController());
+        public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
+        public DepartmentController DepartmentController { get; private set; } = new(new DALDepartmentController());
+        Employee _loggedInEmployee;
+        public AdminAddingEmployeeForm(Employee loggedInEmployee)
         {
             InitializeComponent();
-            _login = login;
-            _employeeController = _login.EmployeeController;
-            _shiftController = _login.ShiftController;
-            foreach (Department department in _departmentController.GetAll())
+            _loggedInEmployee = loggedInEmployee;
+            foreach (Department department in DepartmentController.GetAll())
             {
                 comboBoxDepartment.Items.Add(department.Name);
             }
@@ -36,7 +34,7 @@ namespace DesktopAppMediaBazaar
             {
                 departmentName = comboBoxDepartment.SelectedItem.ToString();
             }
-            Department? _department = _departmentController.Get(departmentName);
+            Department? _department = DepartmentController.Get(departmentName);
             int _shifts = 0;
 
             if (_name.Length == 0 || _password.Length == 0 || _username.Length == 0)
@@ -91,7 +89,7 @@ namespace DesktopAppMediaBazaar
 
 
 
-			if (_employeeController.AddEmployee(employee))
+			if (EmployeeController.AddEmployee(employee))
             {
                 MessageBox.Show("Employee has been added successfully");
             }
@@ -100,26 +98,22 @@ namespace DesktopAppMediaBazaar
                 MessageBox.Show("Error creating employee");
             }
 
-            AdminEmployeesForm form = new AdminEmployeesForm(_login);
+            AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
             this.Hide();
             form.ShowDialog();
         }
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            AdminEmployeesForm form = new AdminEmployeesForm(_login);
+            AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
             this.Hide();
             form.ShowDialog();
         }
 
         private void AdminAddingEmployeeForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            _login.Close();
+            Application.Exit();
         }
 
-        private void comboBoxDepartment_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
     }
 }

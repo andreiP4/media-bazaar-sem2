@@ -83,7 +83,7 @@ namespace ClassLibrary.DBHelpers
 			try
 			{
 				List<Employee> employees = new();
-				DepartmentController _departmentController = new(new DALDepartments());
+				DepartmentController _departmentController = new(new DALDepartmentController());
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
 					string sql = "SELECT * FROM Employee";
@@ -96,8 +96,10 @@ namespace ClassLibrary.DBHelpers
 						while (dr.Read())
 						{
 							Department department = _departmentController.Get(Convert.ToInt32(dr[3]));
-
-							employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), department, dr[4].ToString(), dr[5].ToString(), dr[6].ToString(), Convert.ToDecimal(dr[7]), Convert.ToDateTime(dr[8]), dr[9].ToString(), Convert.ToInt32(dr[10])));
+							if (department.Id > 2)
+								employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), department, dr[4].ToString(), dr[5].ToString(), dr[6].ToString(), Convert.ToDecimal(dr[7]), Convert.ToDateTime(dr[8]), dr[9].ToString(), Convert.ToInt32(dr[10])));
+							else
+								employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), department));
 						}
 					}
 
@@ -115,7 +117,7 @@ namespace ClassLibrary.DBHelpers
 			try
 			{
 				Employee employee = null;
-				DepartmentController _departmentController = new(new DALDepartments());
+				DepartmentController _departmentController = new(new DALDepartmentController());
 
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{

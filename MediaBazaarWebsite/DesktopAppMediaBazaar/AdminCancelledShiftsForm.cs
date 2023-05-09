@@ -1,4 +1,6 @@
 ﻿using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using DataAccessLayer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,13 +15,15 @@ namespace DesktopAppMediaBazaar
 {
 	public partial class AdminCancelledShiftsForm : Form
 	{
-		LoginForm _login;
-		public AdminCancelledShiftsForm(LoginForm login)
+        public CancelledShiftController CancelledShiftController { get; private set; } = new(new DALCancelledShiftController());
+        Employee _loggedInEmployee;
+
+		public AdminCancelledShiftsForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
-			_login = login;
+			_loggedInEmployee = loggedInEmployee;
 
-			foreach (CancelledShift cancelledShift in _login.CancelledShiftController.GetAll())
+			foreach (CancelledShift cancelledShift in CancelledShiftController.GetAll())
 			{
 				lbxCancelledShifts.Items.Add(cancelledShift.GetShortToString());
 			}
@@ -27,12 +31,15 @@ namespace DesktopAppMediaBazaar
 
 		private void btnCancelledShifts_Click(object sender, EventArgs e)
 		{
-
+			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
 		}
 
 		private void btnEmployees_Click(object sender, EventArgs e)
 		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_login);
+			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -40,7 +47,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnShifts_Click(object sender, EventArgs e)
 		{
-			AdminShiftsForm form = new AdminShiftsForm(_login);
+			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -48,7 +55,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnDepartments_Click(object sender, EventArgs e)
 		{
-			AdminDepartmentsForm form = new AdminDepartmentsForm(_login);
+			AdminDepartmentsForm form = new AdminDepartmentsForm(_loggedInEmployee);
 			this.Hide();
 			form.ShowDialog();
 			this.Close();
@@ -62,9 +69,18 @@ namespace DesktopAppMediaBazaar
 				MessageBox.Show("No shift was selected.");
 				return;
 			}
-			MessageBox.Show(_login.CancelledShiftController.GetAll()[index].ToString());
+			MessageBox.Show(CancelledShiftController.GetAll()[index].ToString());
 			lbxCancelledShifts.SelectedIndex = -1;
 
 		}
-	}
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            _loggedInEmployee = null;
+            LoginForm form = new LoginForm();
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
+    }
 }
