@@ -16,6 +16,7 @@ namespace ClassLibrary.Interfaces
 		public bool Delete(Shift shift);
 		public Shift[] GetAll();
 		public Shift[] GetAllAssigned(Employee employee);
+		public Shift[] GetAllByDate(DateTime date);
 		public Shift GetById(int id);
 	}
 }

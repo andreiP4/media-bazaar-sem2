@@ -5,7 +5,7 @@ using DataAccessLayer;
 
 namespace DesktopAppMediaBazaar
 {
-    public partial class LoginForm : Form
+	public partial class LoginForm : Form
 	{
 		public EmployeeController EmployeeController { get; private set; } = new (new DALEmployeeController());
 		public Employee? LoggedInEmployee { get; private set; } = null;

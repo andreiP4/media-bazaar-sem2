@@ -36,7 +36,7 @@ namespace DesktopAppMediaBazaar
 			lbxShifts.Items.Clear();
 			foreach (var shift in ShiftController.GetAll())
 			{
-				lbxShifts.Items.Add(shift);
+				monthCalendar1.AddBoldedDate(shift.Date);
 			}
 
 			foreach (Department department in DepartmentController.GetAll())
@@ -50,10 +50,9 @@ namespace DesktopAppMediaBazaar
 		}
 		private void btnAdd_Click(object sender, EventArgs e)
 		{
-			AdminAddingShiftForm form = new AdminAddingShiftForm(_loggedInEmployee);
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
+			//AdminAddingShiftForm form = new AdminAddingShiftForm(_login);
+			//this.Hide();
+			//form.ShowDialog();
 		}
 
 		private void AdminShiftsForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -63,19 +62,19 @@ namespace DesktopAppMediaBazaar
 
 		private void btnDelete_Click(object sender, EventArgs e)
 		{
-			if (lbxShifts.SelectedIndex != -1)
-			{
-				string[] split = lbxShifts.SelectedItem.ToString().Split(new char[] { ':' });
+			//if (lbxShifts.SelectedIndex != -1)
+			//{
+			//	string[] split = lbxShifts.SelectedItem.ToString().Split(new char[] { ':' });
 
-				int _index = Convert.ToInt32(split[0]);
+			//	int _index = Convert.ToInt32(split[0]);
 
-				Shift _shift = ShiftController.GetById(_index);
-				ShiftController.DeleteShift(_shift);
-				lbxShifts.Items.Clear();
-				foreach (Shift shift in ShiftController.GetAll())
-					lbxShifts.Items.Add(shift.ToString());
-			}
-			else MessageBox.Show("Please select an employee!");
+			//	Shift _shift = _shiftController.GetById(_index);
+			//	_shiftController.DeleteShift(_shift);
+			//	lbxShifts.Items.Clear();
+			//	foreach (Shift shift in _shiftController.GetAll())
+			//		lbxShifts.Items.Add(shift.ToString());
+			//}
+			//else MessageBox.Show("Please select an employee!");
 		}
 
 		private void btnEmployees_Click(object sender, EventArgs e)
@@ -131,9 +130,21 @@ namespace DesktopAppMediaBazaar
 			_afternoonPanels.Clear();
 			_eveningPanels.Clear();
 
-			Shift[] shifts = ShiftController.GetAllByDateAndDepartment(_selectedDate, _selectedDepartment);
 
-			lblSelectedDate.Text = $"Shifts for {_selectedDate.ToShortDateString()}";
+			if (_selectedDate == default(DateTime))
+			{
+				MessageBox.Show("The date was not selected!");
+				return;
+			}
+			if (comboBoxDepartment.SelectedIndex == -1)
+			{
+				MessageBox.Show("The department was not selected!");
+				return;
+			}
+
+			Shift[] shifts = _shiftController.GetAllByDateAndDepartment(_selectedDate, _selectedDepartment);
+
+			lblSelectedDate.Text = _selectedDate.ToShortDateString();
 
 			foreach (Shift shift in shifts)
 			{
@@ -142,9 +153,9 @@ namespace DesktopAppMediaBazaar
 				Label lblEmployee = new Label();
 				//lblEmployee.AutoSize = true;
 				lblEmployee.Text = $"{shift.Employee.Id}: {shift.Employee.Name}";
-				lblEmployee.Size = new Size(170, 50);
-				panel.Size = new Size(175, 50);
-				panel.MaximumSize = new Size(175, 50);
+				lblEmployee.Size = new Size(270, 150);
+				panel.Size = new Size(280, 150);
+				panel.MaximumSize = new Size(280, 280);
 				panel.Controls.Add(lblEmployee);
 				panel.BackColor = Color.LightGray;
 				panel.Visible = true;
@@ -162,7 +173,7 @@ namespace DesktopAppMediaBazaar
 					_eveningPanels.Add(panel);
 				}
 			}
-				foreach (Panel panel in _morningPanels)
+			foreach (Panel panel in _morningPanels)
 			{
 				flowLayoutPanelMorning.Controls.Add(panel);
 			}
@@ -174,6 +185,56 @@ namespace DesktopAppMediaBazaar
 			{
 				flowLayoutPanelEvening.Controls.Add(panel);
 			}
+		}
+
+		private void btnAddMorning_Click(object sender, EventArgs e)
+		{
+			if (_selectedDate == default)
+			{
+				MessageBox.Show("The date was not selected!");
+				return;
+			}
+			if (comboBoxDepartment.SelectedIndex == -1)
+			{
+				MessageBox.Show("The department was not selected!");
+				return;
+			}
+			ChooseEmployeeByDepartmentForm form = new ChooseEmployeeByDepartmentForm(_login, _selectedDepartment, _selectedDate, ShiftType.Morning);
+			form.ShowDialog();
+		}
+
+		private void btnAddAfternoon_Click(object sender, EventArgs e)
+		{
+			if (_selectedDate == default)
+			{
+				MessageBox.Show("The date was not selected!");
+				return;
+			}
+			if (comboBoxDepartment.SelectedIndex == -1)
+			{
+				MessageBox.Show("The department was not selected!");
+				return;
+			}
+			ChooseEmployeeByDepartmentForm form = new ChooseEmployeeByDepartmentForm(_login, _selectedDepartment, _selectedDate, ShiftType.Afternoon);
+			form.ShowDialog();
+		}
+
+		private void btnAddEvening_Click(object sender, EventArgs e)
+		{
+			if (_selectedDate == default)
+			{
+				MessageBox.Show("The date was not selected!");
+				return;
+			}
+			if (comboBoxDepartment.SelectedIndex == -1)
+			{
+				MessageBox.Show("The department was not selected!");
+				return;
+			}
+			ChooseEmployeeByDepartmentForm form = new ChooseEmployeeByDepartmentForm(_login, _selectedDepartment, _selectedDate, ShiftType.Evening);
+			form.ShowDialog();
+		}
+	}
 		}
 
         private void btnLogout_Click(object sender, EventArgs e)
