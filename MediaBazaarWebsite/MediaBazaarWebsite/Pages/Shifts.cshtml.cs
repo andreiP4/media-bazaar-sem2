@@ -54,6 +54,18 @@ namespace MediaBazaarWebsite.Pages
 
         }
 
+        public void OnPostCurrentWeek()
+        {
+            counter = 0;
+            NewDate = CurrentDate;
+
+            if (HttpContext.Session.GetString("username") != null)
+            {
+                _loggedInEmployee = employeeController.Get(HttpContext.Session.GetString("username"));
+            }
+            _assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
+        }
+
 		public void OnPostNextWeek() 
 		{
             counter++;

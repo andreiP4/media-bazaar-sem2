@@ -6,33 +6,33 @@
 }
 <h1>@ViewData["Title"]</h1>
 
+<h3>Shifts for the week of @Model.NewDate.AddDays(0 - (int)Model.NewDate.DayOfWeek + 1).ToShortDateString() - @Model.NewDate.AddDays(6 - (int)Model.NewDate.DayOfWeek + 1).ToShortDateString()</h3>
+
 <div class="schedule">
-    <form method="post" asp-page-handler="PreviousWeek">
-        <button class="btn btn-dark mt-3 mb-3">Previous Week</button>
+
+    <form method="post" >
+        <button class="btn btn-dark mt-3 mb-3" asp-page-handler="PreviousWeek">Previous Week</button>
+        <button class="btn btn-dark mt-3 mb-3" asp-page-handler="CurrentWeek">Current Week</button>
+        <button class="btn btn-dark mt-3 mb-3" asp-page-handler="NextWeek">Next Week </button>
     </form>
 
-    <h3>Shifts for the week of @Model.NewDate.AddDays(0 - (int)Model.NewDate.DayOfWeek + 1).ToShortDateString() - @Model.NewDate.AddDays(6 - (int)Model.NewDate.DayOfWeek + 1).ToShortDateString()</h3>
-
-    <form method="post" asp-page-handler="NextWeek">
-            <button class="btn btn-dark mt-3 mb-3">Next Week </button>
-    </form>
 </div>
 
-<table class="table">
+<table class="table text-center">
     <thead>
         <tr>
-            <th>Shift Type</th>
+            <th class="p-4">Shift Type</th>
             @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
             {
                 var day = Model.WeekDays[dayIndex];
                 var date = Model.NewDate.AddDays(dayIndex - (int)Model.NewDate.DayOfWeek + 1);
-                <th class="@(date.Date == DateTime.Today ? "bg-info" : "")">@day<br />@date.ToString("dd-MM-yyyy")</th>
+                <th class="@(date.Date == DateTime.Today ? "table-info" : "") p-4">@day<br />@date.ToString("dd-MM-yyyy")</th>
             }
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td>Morning</td>
+            <td class="p-4">Morning</td>
             @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
             {
                 bool working = false;
@@ -41,12 +41,12 @@
                     if (shift.Date == Model.NewDate.AddDays(dayIndex - (int)Model.NewDate.DayOfWeek + 1) && shift.Type == (int)ShiftType.Morning)
                         working = true;
                 }
-                
-                <td class="@(working ? "bg-danger" : "bg-success")">@((working ? "Working" : "Not Working"))</td>
+
+                <td class="@(working ? "table-danger" : "table-success") p-4">@((working ? "Working" : "Not Working"))</td>
             }
         </tr>
         <tr>
-            <td>Afternoon</td>
+            <td class="p-4">Afternoon</td>
             @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
             {
                 bool working = false;
@@ -56,11 +56,11 @@
                         working = true;
                 }
 
-               <td class="@(working ? "bg-danger" : "bg-success")">@((working ? "Working" : "Not Working"))</td>
+                <td class="@(working ? "table-danger" : "table-success") p-4">@((working ? "Working" : "Not Working"))</td>
             }
         </tr>
         <tr>
-            <td>Evening</td>
+            <td class="p-4">Evening</td>
             @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
             {
                 bool working = false;
@@ -70,7 +70,7 @@
                         working = true;
                 }
 
-                <td class="@(working ? "bg-danger" : "bg-success")">@((working ? "Working" : "Not Working"))</td>
+                <td class="@(working ? "table-danger" : "table-success") p-4">@((working ? "Working" : "Not Working"))</td>
             }
         </tr>
     </tbody>
