@@ -38,7 +38,7 @@
                 bool working = false;
                 foreach (Shift shift in Model._assignedShifts)
                 {
-                    if (shift.Date == Model.NewDate.AddDays(dayIndex) && shift.Type == (int)ShiftType.Morning)
+                    if (shift.Date == Model.NewDate.AddDays(dayIndex - (int)Model.NewDate.DayOfWeek + 1) && shift.Type == (int)ShiftType.Morning)
                         working = true;
                 }
                 
@@ -52,7 +52,7 @@
                 bool working = false;
                 foreach (Shift shift in Model._assignedShifts)
                 {
-                    if (shift.Date == Model.NewDate.AddDays(dayIndex) && shift.Type == (int)ShiftType.Afternoon)
+                    if (shift.Date == Model.NewDate.AddDays(dayIndex - (int)Model.NewDate.DayOfWeek + 1) && shift.Type == (int)ShiftType.Afternoon)
                         working = true;
                 }
 
@@ -66,7 +66,7 @@
                 bool working = false;
                 foreach (Shift shift in Model._assignedShifts)
                 {
-                    if (shift.Date == Model.NewDate.AddDays(dayIndex) && shift.Type == (int)ShiftType.Evening)
+                    if (shift.Date == Model.NewDate.AddDays(dayIndex - (int)Model.NewDate.DayOfWeek + 1) && shift.Type == (int)ShiftType.Evening)
                         working = true;
                 }
 
