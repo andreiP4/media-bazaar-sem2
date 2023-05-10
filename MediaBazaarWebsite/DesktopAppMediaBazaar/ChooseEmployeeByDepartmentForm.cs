@@ -1,4 +1,6 @@
 ﻿using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,19 +15,21 @@ namespace DesktopAppMediaBazaar
 {
 	public partial class ChooseEmployeeByDepartmentForm : Form
 	{
-		LoginForm _login;
-		Employee[] _employees;
+		public EmployeeController EmployeeController { get; private set; } = new (new DALEmployeeController());
+        public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
+        Employee[] _employees;
+		Employee _loggedInEmployee;
 		List<Employee> _temporaryEmployess = new();
 		DateTime _date;
 		ShiftType _shiftType;
 
-		public ChooseEmployeeByDepartmentForm(LoginForm login, Department department, DateTime date, ShiftType shiftType)
+		public ChooseEmployeeByDepartmentForm(Employee loggedInEmployee, Department department, DateTime date, ShiftType shiftType)
 		{
 			InitializeComponent();
-			_login = login;
+			_loggedInEmployee = loggedInEmployee;
 			_date = date;
 			_shiftType = shiftType;
-			_employees = login.EmployeeController.GetAllByDepartment(department);
+			_employees = EmployeeController.GetAllByDepartment(department);
 
 			foreach (Employee employee in _employees)
 			{
@@ -58,13 +62,13 @@ namespace DesktopAppMediaBazaar
 			}
 			Employee employee = _temporaryEmployess[lbxEmployees.SelectedIndex];
 			Shift shift = new Shift(employee, _date, (int)_shiftType);
-			if (_login.ShiftController.AddShift(shift))
+			if (ShiftController.AddShift(shift))
 				MessageBox.Show("The shift has been created successfully!");
 			else
 				MessageBox.Show("Error creating shift");
 
 			//AdminShiftsForm form = new AdminShiftsForm(_login);
-			this.Hide();
+			this.Close();
 			//form.ShowDialog();
 		}
 	}
