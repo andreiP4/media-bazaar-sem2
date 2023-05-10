@@ -8,9 +8,6 @@ namespace DesktopAppMediaBazaar
     public partial class LoginForm : Form
 	{
 		public EmployeeController EmployeeController { get; private set; } = new (new DALEmployeeController());
-		public ShiftController ShiftController { get; private set; } = new (new DALShiftController());
-		public DepartmentController DepartmentController { get; private set; } = new (new DALDepartmentController());
-		public CancelledShiftController CancelledShiftController { get; private set; } = new (new DALCancelledShiftController());
 		public Employee? LoggedInEmployee { get; private set; } = null;
 
 

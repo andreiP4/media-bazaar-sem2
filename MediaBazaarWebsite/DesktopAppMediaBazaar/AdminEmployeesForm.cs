@@ -17,7 +17,6 @@ namespace DesktopAppMediaBazaar
 	public partial class AdminEmployeesForm : Form
 	{
         public EmployeeController EmployeeController { get; private set; } = new(new DALEmployeeController());
-        public ShiftController ShiftController { get; private set; } = new(new DALShiftController());
         Employee _loggedInEmployee;
 		public AdminEmployeesForm(Employee loggedInEmployee)
 		{
