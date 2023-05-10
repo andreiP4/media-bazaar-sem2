@@ -63,7 +63,7 @@ namespace DesktopAppMediaBazaar
 			Employee employee = _temporaryEmployess[lbxEmployees.SelectedIndex];
 			Shift shift = new Shift(employee, _date, (int)_shiftType);
 			if (ShiftController.AddShift(shift))
-				MessageBox.Show("The shift has been created successfully!");
+				MessageBox.Show("The shift has been created successfully! Please refresh the Shifts Form to see it.");
 			else
 				MessageBox.Show("Error creating shift");
 

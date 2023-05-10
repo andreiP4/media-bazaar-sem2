@@ -21,8 +21,7 @@ namespace MediaBazaarWebsite.Pages
 
         public IActionResult OnPost()
         {
-            bool isLoggedIn = _employeeController.Login(employee.Username, employee.Password);
-            if (isLoggedIn)
+            if (_employeeController.Login(employee.Username, employee.Password) != null)
             {
                 HttpContext.Session.SetString("username", employee.Username);
 
