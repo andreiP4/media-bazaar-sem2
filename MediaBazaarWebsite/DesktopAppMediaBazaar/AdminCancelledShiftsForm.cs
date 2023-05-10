@@ -34,9 +34,21 @@ namespace DesktopAppMediaBazaar
 				panel.BackColor = Color.LightGray;
 				panel.Visible = true;
 
+				Button btnView = new Button();
+				btnView.Name = "btn" + cancelledShift.Id;
+				btnView.Text = "View";
+				btnView.Size = new Size(350, 50);
+				btnView.BackColor = Color.FromArgb(64, 64, 64);
+				btnView.FlatStyle = FlatStyle.Flat;
+				btnView.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+				btnView.ForeColor = Color.White;
+				btnView.Margin = new Padding(2, 1, 2, 1);
+
+				panel.Controls.Add(btnView);
+
 				panels.Add(panel);
 
-				lbxCancelledShifts.Items.Add(cancelledShift.GetShortToString());
+				//lbxCancelledShifts.Items.Add(cancelledShift.GetShortToString());
 			}
 
 			foreach (Panel panel in panels)
@@ -76,14 +88,14 @@ namespace DesktopAppMediaBazaar
 
 		private void btnCancelledShiftDetails_Click(object sender, EventArgs e)
 		{
-			int index = lbxCancelledShifts.SelectedIndex;
-			if (index == -1)
-			{
-				MessageBox.Show("No shift was selected.");
-				return;
-			}
-			MessageBox.Show(_login.CancelledShiftController.GetAll()[index].ToString());
-			lbxCancelledShifts.SelectedIndex = -1;
+			//int index = lbxCancelledShifts.SelectedIndex;
+			//if (index == -1)
+			//{
+			//	MessageBox.Show("No shift was selected.");
+			//	return;
+			//}
+			//MessageBox.Show(_login.CancelledShiftController.GetAll()[index].ToString());
+			//lbxCancelledShifts.SelectedIndex = -1;
 
 		}
 	}

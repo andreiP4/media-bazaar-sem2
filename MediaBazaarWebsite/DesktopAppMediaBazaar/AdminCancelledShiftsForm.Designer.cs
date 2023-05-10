@@ -36,8 +36,6 @@
 			btnShifts = new Button();
 			label1 = new Label();
 			btnReset = new Button();
-			lbxCancelledShifts = new ListBox();
-			btnCancelledShiftDetails = new Button();
 			btnSearch = new Button();
 			tbxSearch = new TextBox();
 			flowLayoutPanelCancelledShifts = new FlowLayoutPanel();
@@ -157,32 +155,6 @@
 			btnReset.Text = "Clear";
 			btnReset.UseVisualStyleBackColor = false;
 			// 
-			// lbxCancelledShifts
-			// 
-			lbxCancelledShifts.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			lbxCancelledShifts.FormattingEnabled = true;
-			lbxCancelledShifts.ItemHeight = 39;
-			lbxCancelledShifts.Location = new Point(569, 1003);
-			lbxCancelledShifts.Margin = new Padding(4, 2, 4, 2);
-			lbxCancelledShifts.Name = "lbxCancelledShifts";
-			lbxCancelledShifts.Size = new Size(795, 238);
-			lbxCancelledShifts.TabIndex = 14;
-			// 
-			// btnCancelledShiftDetails
-			// 
-			btnCancelledShiftDetails.BackColor = Color.FromArgb(64, 64, 64);
-			btnCancelledShiftDetails.FlatStyle = FlatStyle.Flat;
-			btnCancelledShiftDetails.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			btnCancelledShiftDetails.ForeColor = Color.White;
-			btnCancelledShiftDetails.Location = new Point(1499, 1018);
-			btnCancelledShiftDetails.Margin = new Padding(4, 2, 4, 2);
-			btnCancelledShiftDetails.Name = "btnCancelledShiftDetails";
-			btnCancelledShiftDetails.Size = new Size(570, 177);
-			btnCancelledShiftDetails.TabIndex = 13;
-			btnCancelledShiftDetails.Text = "View details of the selected cancelled shift";
-			btnCancelledShiftDetails.UseVisualStyleBackColor = false;
-			btnCancelledShiftDetails.Click += btnCancelledShiftDetails_Click;
-			// 
 			// btnSearch
 			// 
 			btnSearch.BackColor = Color.SeaGreen;
@@ -223,8 +195,6 @@
 			ClientSize = new Size(2498, 1374);
 			Controls.Add(flowLayoutPanelCancelledShifts);
 			Controls.Add(btnReset);
-			Controls.Add(lbxCancelledShifts);
-			Controls.Add(btnCancelledShiftDetails);
 			Controls.Add(btnSearch);
 			Controls.Add(tbxSearch);
 			Controls.Add(label1);
@@ -245,8 +215,6 @@
 		private Button btnShifts;
 		private Label label1;
 		private Button btnReset;
-		private ListBox lbxCancelledShifts;
-		private Button btnCancelledShiftDetails;
 		private Button btnSearch;
 		private TextBox tbxSearch;
 		private Button btnCancelledShifts;
