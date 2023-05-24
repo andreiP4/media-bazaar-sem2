@@ -58,7 +58,7 @@ namespace DataAccessLayer
 			{
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "INSERT FROM CancelledShift WHERE Id = @id";
+					string sql = "DELETE FROM CancelledShift WHERE Id = @id";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
