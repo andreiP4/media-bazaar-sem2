@@ -1,0 +1,30 @@
+﻿@page
+@model MediaBazaarWebsite.Pages.RequestVacationModel
+@{
+    ViewData["Title"] = "Request vacation";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h4>Complete this form in order to request a vacation. Note: All fields are required.</h4>
+
+<div class="container">
+    <form method="post" class="col-6">
+        <div class="form-group row">
+            <label asp-for="@Model.StartDate">Start date:</label> 
+            <input type="date" asp-for="@Model.StartDate" value="@DateOnly.FromDateTime(DateTime.Today)" class="form-control"/>   
+        </div>
+
+        <div class="form-group row">
+            <label asp-for="@Model.EndDate">End date:</label>
+            <input type="date" asp-for="@Model.EndDate" value="@DateOnly.FromDateTime(DateTime.Today)" class="form-control" />
+        </div>
+
+        <div class="form-group row">
+            <label asp-for="@Model.Reason">Reason:</label> 
+            <input type="text" asp-for="@Model.Reason" class="form-control"/>    
+        </div>
+    </form>
+</div>
+
+

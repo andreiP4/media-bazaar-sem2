@@ -14,10 +14,11 @@ namespace ClassLibrary.Classes
 		public DateOnly EndDate { get; set;}
 		public string Reason { get; set; }
 		public bool Approved { get; set; }
+		public bool Pending { get; set; }
 
 		public Vacation() { }
 
-		public Vacation(int id, Employee employee, DateOnly startDate, DateOnly endDate, string reason, bool approved)
+		public Vacation(int id, Employee employee, DateOnly startDate, DateOnly endDate, string reason, bool approved, bool pending)
 		{
 			Id = id;
 			Employee = employee;
@@ -25,6 +26,7 @@ namespace ClassLibrary.Classes
 			EndDate = endDate;
 			Reason = reason;
 			Approved = approved;
+			Pending = pending;
 		}
 
 		public Vacation(Employee employee, DateOnly startDate, DateOnly endDate, string reason)
@@ -34,6 +36,12 @@ namespace ClassLibrary.Classes
 			EndDate = endDate;
 			Reason = reason;
 			Approved = false;
+			Pending = true;
+		}
+
+		public override string ToString()
+		{
+			return $"{Id}: {Employee.Name} ({StartDate.ToShortDateString()} - {EndDate.ToShortDateString()})";
 		}
 	}
 }
