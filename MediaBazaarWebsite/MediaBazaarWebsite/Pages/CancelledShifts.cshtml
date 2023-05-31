@@ -1,0 +1,33 @@
+﻿@page
+@model MediaBazaarWebsite.Pages.CancelledShiftsModel
+@{
+	ViewData["Title"] = "Cancelled shifts";
+}
+
+<dic class="container mb-4">
+	<h3>List of shifts you cancelled:</h3>
+	<table class="table table-striped table-bordered mt-4">
+		<thead>
+			<tr>
+				<th scope="col">Id</th>
+				<th scope="col">Date</th>
+				<th scope="col">Shift time</th>
+				<th scope="col">Reason for cancelling</th>
+				<th scope="col">Status</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var shift in Model._cancelledShifts)
+			{
+				<tr>
+					<th scope="row">@shift.Id</th>
+					<td>@shift.Shift.Date.ToShortDateString()</td>
+					<td>@shift.Shift.GetType()</td>
+					<td>@shift.Reason</td>
+					<td>@shift.GetStatus()</td>
+				</tr>
+				
+			}
+		</tbody>
+	</table>
+</dic>

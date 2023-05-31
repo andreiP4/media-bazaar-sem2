@@ -29,8 +29,7 @@ namespace ClassLibrary.Controllers
         {
             return _cancelledShiftDal.GetById(id);
         }
-        public CancelledShift[] GetAllAssigned(Employee employee) // currently working for the New Employee and NOT
-                                                                  // for Assigned Employee
+        public CancelledShift[] GetAllAssigned(Employee employee) // currently working for the Assigned Employee
         {
             return _cancelledShiftDal.GetAllAssigned(employee);
         }

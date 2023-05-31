@@ -20,8 +20,8 @@ namespace DataAccessLayer
 			{
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "INSERT INTO CancelledShift (ShiftID, AssignedEmployeeID, NewEmployeeID, Reason) VALUES " +
-						"(@shiftId, @assignedEmployeeId, @newEmployeeId, @reason)";
+					string sql = "INSERT INTO CancelledShift (ShiftID, AssignedEmployeeID, NewEmployeeID, Reason, IsViewed) VALUES " +
+						"(@shiftId, @assignedEmployeeId, @newEmployeeId, @reason, @isViewed)";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
@@ -36,6 +36,7 @@ namespace DataAccessLayer
 							cmd.Parameters.AddWithValue("@newEmployeeId",  (object)DBNull.Value);
 						}
 						cmd.Parameters.AddWithValue("@reason", cancelledShift.Reason);
+						cmd.Parameters.AddWithValue("@isViewed", cancelledShift.IsViewed);
 
 						conn.Open();
 						int result = cmd.ExecuteNonQuery();
@@ -110,7 +111,7 @@ namespace DataAccessLayer
 							}
 
 							CancelledShift newCancelledShift = new CancelledShift(Convert.ToInt32(dr[0]), shift, 
-								assignedEmployee, newEmployee, dr[4].ToString());
+								assignedEmployee, newEmployee, dr[4].ToString(), Convert.ToBoolean(dr[5]));
 
 							cancelledShifts.Add(newCancelledShift);
 						}
@@ -136,7 +137,8 @@ namespace DataAccessLayer
 
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "SELECT * FROM CancelledShift WHERE NewEmployeeID = @id"; // I put new Employee here, idk
+					string sql = "SELECT * FROM CancelledShift WHERE AssignedEmployeeID = @id"; // I get cancelled shifts
+																								// for the old Employee
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
@@ -148,10 +150,14 @@ namespace DataAccessLayer
 						{
 							Shift shift = _shiftController.GetById(Convert.ToInt32(dr[1]));
 							Employee assignedEmployee = _employeeController.GetById(Convert.ToInt32(dr[2]));
-							Employee? newEmployee = _employeeController.GetById(Convert.ToInt32(dr[3]));
+							Employee? newEmployee;
+							if (dr[3] is DBNull)
+								newEmployee = null;
+							else
+								newEmployee = _employeeController.GetById(Convert.ToInt32(dr[3]));
 
 							CancelledShift newCancelledShift = new CancelledShift(Convert.ToInt32(dr[0]), shift,
-								assignedEmployee, newEmployee, dr[4].ToString());
+								assignedEmployee, newEmployee, dr[4].ToString(), Convert.ToBoolean(dr[5]));
 
 							cancelledShifts.Add(newCancelledShift);
 						}
@@ -191,7 +197,7 @@ namespace DataAccessLayer
 							Employee? newEmployee = _employeeController.GetById(Convert.ToInt32(dr[3]));
 
 							cancelledShift = new CancelledShift(Convert.ToInt32(dr[0]), shift, 
-								assignedEmployee, newEmployee, dr[4].ToString());
+								assignedEmployee, newEmployee, dr[4].ToString(), Convert.ToBoolean(dr[5]));
 							return cancelledShift;
 						}
 					}
