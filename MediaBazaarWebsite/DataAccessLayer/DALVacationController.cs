@@ -26,8 +26,8 @@ namespace DataAccessLayer
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
 						cmd.Parameters.AddWithValue("@employeeId", vacation.Employee.Id);
-						cmd.Parameters.AddWithValue("@startDate", vacation.StartDate);
-						cmd.Parameters.AddWithValue("@endDate", vacation.EndDate);
+						cmd.Parameters.AddWithValue("@startDate", vacation.StartDate.ToDateTime(TimeOnly.MinValue));
+						cmd.Parameters.AddWithValue("@endDate", vacation.EndDate.ToDateTime(TimeOnly.MinValue));
 						cmd.Parameters.AddWithValue("@reason", vacation.Reason);
 						cmd.Parameters.AddWithValue("@approved", vacation.Approved);
 						cmd.Parameters.AddWithValue("@pending", vacation.Pending);

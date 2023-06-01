@@ -1,4 +1,7 @@
 using ClassLibrary.Classes;
+using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
+using DataAccessLayer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -15,8 +18,33 @@ namespace MediaBazaarWebsite.Pages
         [BindProperty]
         public string Reason { get; set; }
 
+        private VacationController vacationController = new(new DALVacationController());
+        private EmployeeController employeeController = new(new DALEmployeeController());
+        private Employee loggedInEmployee = null;
+
         public void OnGet()
         {
+            string username = HttpContext.Session.GetString("username");
+
+            loggedInEmployee = employeeController.Get(username);
+
+            StartDate = DateOnly.FromDateTime(DateTime.Today);
+            EndDate = DateOnly.FromDateTime(DateTime.Today);
+        }
+
+        public IActionResult OnPost()
+        {
+            string username = HttpContext.Session.GetString("username");
+
+            loggedInEmployee = employeeController.Get(username);
+
+            Vacation vacation = new Vacation(loggedInEmployee, StartDate, EndDate, Reason);
+            
+            if (vacationController.Create(vacation))
+                return RedirectToPage("Index");
+            else
+                return Page();
+            
         }
     }
 }
