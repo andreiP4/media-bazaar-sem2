@@ -39,7 +39,22 @@
 			btnSearch = new Button();
 			tbxSearch = new TextBox();
 			flowLayoutPanelCancelledShifts = new FlowLayoutPanel();
+			lbxCancelledShifts = new ListBox();
+			groupBox1 = new GroupBox();
+			label2 = new Label();
+			label3 = new Label();
+			btnViewShift = new Button();
+			label4 = new Label();
+			label5 = new Label();
+			label6 = new Label();
+			btnAssign = new Button();
+			btnViewAssignedEmployee = new Button();
+			checkBoxViewed = new CheckBox();
+			label7 = new Label();
+			labelNewEmp = new Label();
+			label9 = new Label();
 			panel1.SuspendLayout();
+			groupBox1.SuspendLayout();
 			SuspendLayout();
 			// 
 			// panel1
@@ -189,11 +204,163 @@
 			flowLayoutPanelCancelledShifts.Size = new Size(1324, 317);
 			flowLayoutPanelCancelledShifts.TabIndex = 16;
 			// 
+			// lbxCancelledShifts
+			// 
+			lbxCancelledShifts.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			lbxCancelledShifts.FormattingEnabled = true;
+			lbxCancelledShifts.ItemHeight = 39;
+			lbxCancelledShifts.Location = new Point(547, 726);
+			lbxCancelledShifts.Name = "lbxCancelledShifts";
+			lbxCancelledShifts.Size = new Size(747, 550);
+			lbxCancelledShifts.TabIndex = 17;
+			lbxCancelledShifts.SelectedIndexChanged += lbxCancelledShifts_SelectedIndexChanged;
+			// 
+			// groupBox1
+			// 
+			groupBox1.Controls.Add(label9);
+			groupBox1.Controls.Add(labelNewEmp);
+			groupBox1.Controls.Add(label7);
+			groupBox1.Controls.Add(checkBoxViewed);
+			groupBox1.Controls.Add(btnViewAssignedEmployee);
+			groupBox1.Controls.Add(btnAssign);
+			groupBox1.Controls.Add(label6);
+			groupBox1.Controls.Add(label5);
+			groupBox1.Controls.Add(label4);
+			groupBox1.Controls.Add(btnViewShift);
+			groupBox1.Controls.Add(label3);
+			groupBox1.Controls.Add(label2);
+			groupBox1.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+			groupBox1.Location = new Point(1385, 726);
+			groupBox1.Name = "groupBox1";
+			groupBox1.Size = new Size(667, 573);
+			groupBox1.TabIndex = 18;
+			groupBox1.TabStop = false;
+			groupBox1.Text = "Actions with the selected cancelled shift";
+			// 
+			// label2
+			// 
+			label2.AutoSize = true;
+			label2.Location = new Point(31, 58);
+			label2.Name = "label2";
+			label2.Size = new Size(56, 39);
+			label2.TabIndex = 0;
+			label2.Text = "Id:";
+			// 
+			// label3
+			// 
+			label3.AutoSize = true;
+			label3.Location = new Point(31, 126);
+			label3.Name = "label3";
+			label3.Size = new Size(89, 39);
+			label3.TabIndex = 1;
+			label3.Text = "Shift:";
+			// 
+			// btnViewShift
+			// 
+			btnViewShift.BackColor = Color.DodgerBlue;
+			btnViewShift.FlatStyle = FlatStyle.Flat;
+			btnViewShift.ForeColor = Color.White;
+			btnViewShift.Location = new Point(144, 114);
+			btnViewShift.Name = "btnViewShift";
+			btnViewShift.Size = new Size(221, 63);
+			btnViewShift.TabIndex = 2;
+			btnViewShift.Text = "View details";
+			btnViewShift.UseVisualStyleBackColor = false;
+			// 
+			// label4
+			// 
+			label4.AutoSize = true;
+			label4.Location = new Point(32, 214);
+			label4.Name = "label4";
+			label4.Size = new Size(333, 39);
+			label4.TabIndex = 3;
+			label4.Text = "Assigned employee:";
+			// 
+			// label5
+			// 
+			label5.AutoSize = true;
+			label5.Location = new Point(32, 299);
+			label5.Name = "label5";
+			label5.Size = new Size(267, 39);
+			label5.TabIndex = 5;
+			label5.Text = "New employee:";
+			// 
+			// label6
+			// 
+			label6.AutoSize = true;
+			label6.Location = new Point(32, 379);
+			label6.Name = "label6";
+			label6.Size = new Size(141, 39);
+			label6.TabIndex = 6;
+			label6.Text = "Reason:";
+			// 
+			// btnAssign
+			// 
+			btnAssign.BackColor = Color.Yellow;
+			btnAssign.FlatStyle = FlatStyle.Flat;
+			btnAssign.Location = new Point(346, 442);
+			btnAssign.Name = "btnAssign";
+			btnAssign.Size = new Size(303, 92);
+			btnAssign.TabIndex = 8;
+			btnAssign.Text = "Assign a new employee";
+			btnAssign.UseVisualStyleBackColor = false;
+			// 
+			// btnViewAssignedEmployee
+			// 
+			btnViewAssignedEmployee.BackColor = Color.DodgerBlue;
+			btnViewAssignedEmployee.FlatStyle = FlatStyle.Flat;
+			btnViewAssignedEmployee.ForeColor = Color.White;
+			btnViewAssignedEmployee.Location = new Point(388, 202);
+			btnViewAssignedEmployee.Name = "btnViewAssignedEmployee";
+			btnViewAssignedEmployee.Size = new Size(221, 63);
+			btnViewAssignedEmployee.TabIndex = 9;
+			btnViewAssignedEmployee.Text = "View details";
+			btnViewAssignedEmployee.UseVisualStyleBackColor = false;
+			// 
+			// checkBoxViewed
+			// 
+			checkBoxViewed.AutoSize = true;
+			checkBoxViewed.Location = new Point(32, 468);
+			checkBoxViewed.Name = "checkBoxViewed";
+			checkBoxViewed.Size = new Size(167, 43);
+			checkBoxViewed.TabIndex = 10;
+			checkBoxViewed.Text = "viewed";
+			checkBoxViewed.UseVisualStyleBackColor = true;
+			// 
+			// label7
+			// 
+			label7.AutoSize = true;
+			label7.Location = new Point(93, 58);
+			label7.Name = "label7";
+			label7.Size = new Size(124, 39);
+			label7.TabIndex = 11;
+			label7.Text = "labelId";
+			// 
+			// labelNewEmp
+			// 
+			labelNewEmp.AutoSize = true;
+			labelNewEmp.Location = new Point(305, 299);
+			labelNewEmp.Name = "labelNewEmp";
+			labelNewEmp.Size = new Size(236, 39);
+			labelNewEmp.TabIndex = 12;
+			labelNewEmp.Text = "labelNewEmp";
+			// 
+			// label9
+			// 
+			label9.AutoSize = true;
+			label9.Location = new Point(179, 379);
+			label9.Name = "label9";
+			label9.Size = new Size(209, 39);
+			label9.TabIndex = 13;
+			label9.Text = "labelReason";
+			// 
 			// AdminCancelledShiftsForm
 			// 
 			AutoScaleDimensions = new SizeF(13F, 32F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(2498, 1374);
+			Controls.Add(groupBox1);
+			Controls.Add(lbxCancelledShifts);
 			Controls.Add(flowLayoutPanelCancelledShifts);
 			Controls.Add(btnReset);
 			Controls.Add(btnSearch);
@@ -203,6 +370,8 @@
 			Name = "AdminCancelledShiftsForm";
 			Text = "AdminCancelledShiftsForm";
 			panel1.ResumeLayout(false);
+			groupBox1.ResumeLayout(false);
+			groupBox1.PerformLayout();
 			ResumeLayout(false);
 			PerformLayout();
 		}
@@ -220,5 +389,19 @@
 		private TextBox tbxSearch;
 		private Button btnCancelledShifts;
 		private FlowLayoutPanel flowLayoutPanelCancelledShifts;
+		private ListBox lbxCancelledShifts;
+		private GroupBox groupBox1;
+		private Label label9;
+		private Label labelNewEmp;
+		private Label label7;
+		private CheckBox checkBoxViewed;
+		private Button btnViewAssignedEmployee;
+		private Button btnAssign;
+		private Label label6;
+		private Label label5;
+		private Label label4;
+		private Button btnViewShift;
+		private Label label3;
+		private Label label2;
 	}
 }

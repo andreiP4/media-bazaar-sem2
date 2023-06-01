@@ -110,5 +110,13 @@ namespace DesktopAppMediaBazaar
 			form.ShowDialog();
 			this.Close();
 		}
+
+		private void lbxCancelledShifts_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			int index = lbxCancelledShifts.SelectedIndex;
+			CancelledShift cancelledShift = CancelledShiftController.GetAll()[index];
+
+			labelId
+		}
 	}
 }
