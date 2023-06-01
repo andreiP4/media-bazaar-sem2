@@ -17,7 +17,7 @@ namespace DesktopAppMediaBazaar
 	{
 		CancelledShiftController _cancelledShiftController = new(new DALCancelledShiftController());
 		Employee _loggedInEmployee;
-		Employee _selectedEmployee;
+		CancelledShift _cancelledShift;
 		public AdminCancelledShiftsForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
@@ -30,7 +30,7 @@ namespace DesktopAppMediaBazaar
 
 		private void btnCancelledShifts_Click(object sender, EventArgs e)
 		{
-			
+
 		}
 
 		private void btnEmployees_Click(object sender, EventArgs e)
@@ -88,39 +88,47 @@ namespace DesktopAppMediaBazaar
 
 				int id = Convert.ToInt32(split[0]);
 
-				CancelledShift cancelledShift = _cancelledShiftController.GetById(id);
+				_cancelledShift = _cancelledShiftController.GetById(id);
 
-				_selectedEmployee = cancelledShift.AssignedEmployee;
-				labelId.Text = cancelledShift.Id.ToString();
-				labelShift.Text = cancelledShift.Shift.Date.ToShortDateString();
-
-				if (cancelledShift.NewEmployee == null)
+				labelShift.Text = $"{_cancelledShift.Shift.Date.ToShortDateString()} " +
+					$"in the {_cancelledShift.Shift.GetType()}";
+				labelAssignedEmpName.Text = _cancelledShift.AssignedEmployee.Name;
+				if (_cancelledShift.NewEmployee == null)
+				{
 					labelNewEmp.Text = "Not assigned";
+					btnAssign.Visible = true;
+				}
 				else
-					labelNewEmp.Text = cancelledShift.NewEmployee.ToString();
+				{
+					labelNewEmp.Text = _cancelledShift.NewEmployee.Name;
+					btnAssign.Visible = false;
+				}
 
-				if (cancelledShift.IsViewed)
-					checkBoxViewed.Checked = true;
+				if (_cancelledShift.IsViewed)
+				{
+					labelStatus.Text = "Viewed";
+					btnMarkViewed.Visible = false;
+				}
 				else
-					checkBoxViewed.Checked = false;
+				{
+					labelStatus.Text = "Sent";
+					btnMarkViewed.Visible = true;
+				}
 
-				labelReason.Text = cancelledShift.Reason;
+
+				labelReason.Text = _cancelledShift.Reason;
 
 			}
 		}
 
-		private void btnViewAssignedEmployee_Click(object sender, EventArgs e)
+		private void btnMarkViewed_Click(object sender, EventArgs e)
 		{
-			if (_selectedEmployee == null)
-			{
-				MessageBox.Show("The cancelled shift was not selected!");
-				return;
-			}
+			_cancelledShift.IsViewed = true;
+
+			if (_cancelledShiftController.Update(_cancelledShift))
+				btnMarkViewed.Visible = false;
 			else
-			{
-				AdminEmployeeDetails form = new AdminEmployeeDetails(_loggedInEmployee, _selectedEmployee);
-				form.ShowDialog();
-			}
+				MessageBox.Show("Could not change the status of the cancelled shift");
 
 		}
 	}

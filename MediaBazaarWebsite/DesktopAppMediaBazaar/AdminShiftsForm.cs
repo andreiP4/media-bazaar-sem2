@@ -221,7 +221,7 @@ namespace DesktopAppMediaBazaar
                 MessageBox.Show("The department was not selected!");
                 return;
             }
-            ChooseEmployeeByDepartmentForm form = new ChooseEmployeeByDepartmentForm(_loggedInEmployee, _selectedDepartment, _selectedDate, ShiftType.Afternoon);
+			ChooseEmployeeByDepartmentForm form = new ChooseEmployeeByDepartmentForm(_loggedInEmployee, _selectedDepartment, _selectedDate, ShiftType.Afternoon);
             form.ShowDialog();
         }
 
