@@ -89,7 +89,7 @@ namespace DataAccessLayer
 
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "SELECT * FROM CancelledShift";
+					string sql = "SELECT c.Id, c.ShiftID, c.AssignedEmployeeID, c.NewEmployeeID, c.Reason, c.IsViewed FROM CancelledShift AS c INNER JOIN Shift AS s ON c.ShiftID = s.Id ORDER BY s.Date";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
@@ -137,7 +137,7 @@ namespace DataAccessLayer
 
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "SELECT * FROM CancelledShift WHERE AssignedEmployeeID = @id"; // I get cancelled shifts
+					string sql = "SELECT c.Id, c.ShiftID, c.AssignedEmployeeID, c.NewEmployeeID, c.Reason, c.IsViewed FROM CancelledShift AS c INNER JOIN Shift AS s ON c.ShiftID = s.Id WHERE c.AssignedEmployeeID = @id ORDER BY s.Date"; // I get cancelled shifts
 																								// for the old Employee
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -182,7 +182,7 @@ namespace DataAccessLayer
 
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "SELECT * FROM CancelledShift WHERE Id = @id"; 
+					string sql = "SELECT c.Id, c.ShiftID, c.AssignedEmployeeID, c.NewEmployeeID, c.Reason, c.IsViewed FROM CancelledShift AS c INNER JOIN Shift AS s ON c.ShiftID = s.Id WHERE c.Id = @id ORDER BY s.Date"; 
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{

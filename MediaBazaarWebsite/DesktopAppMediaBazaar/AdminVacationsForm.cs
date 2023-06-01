@@ -1,6 +1,7 @@
 ﻿using ClassLibrary.Classes;
 using ClassLibrary.Controllers;
 using DataAccessLayer;
+using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -101,6 +102,8 @@ namespace DesktopAppMediaBazaar
 			btnReject.Visible = false;
 			labelStatus.Text = "Status: Approved";
 			labelStatus.Visible = true;
+
+			CreateAnnouncement(vacation);
 		}
 
 		private void listBoxVacations_SelectedIndexChanged(object sender, EventArgs e)
@@ -165,6 +168,22 @@ namespace DesktopAppMediaBazaar
 			{
 				MessageBox.Show("Please select an item from the list!");
 			}
+		}
+
+		public void CreateAnnouncement(Vacation vacation)
+		{
+			AnnouncemetsController announcementsController = new(new DALAnnouncementsController());
+
+			string title = $"Empty shifts between {vacation.StartDate.ToShortDateString()} and {vacation.EndDate.ToShortDateString()}";
+
+			string details = $"Between {vacation.StartDate.ToShortDateString()} and {vacation.EndDate.ToShortDateString()} there will be empty shifts in the {vacation.Employee.Department.Name} department. If you want to take an extra shift, please contact an admin via telephone.";
+
+			DateOnly startDate = DateOnly.FromDateTime(vacation.StartDate.ToDateTime(TimeOnly.MinValue).AddDays(-7));
+			DateOnly endDate = vacation.EndDate;
+
+			Announcements announcement = new(title, details, startDate, endDate);
+
+			announcementsController.CreateAnnouncement(announcement);
 		}
 	}
 }
