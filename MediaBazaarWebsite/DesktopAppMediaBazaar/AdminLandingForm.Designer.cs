@@ -43,6 +43,7 @@
             lblStart = new Label();
             lblEndDate = new Label();
             btnDelete = new Button();
+            btnCreate = new Button();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -175,7 +176,6 @@
             btnEdit.TabIndex = 20;
             btnEdit.Text = "Edit";
             btnEdit.UseVisualStyleBackColor = false;
-            btnEdit.Click += btnCreateAnnouncements_Click;
             // 
             // lbAnnouncements
             // 
@@ -251,11 +251,27 @@
             btnDelete.UseVisualStyleBackColor = false;
             btnDelete.Click += btnDelete_Click;
             // 
+            // btnCreate
+            // 
+            btnCreate.BackColor = Color.DarkSlateGray;
+            btnCreate.FlatStyle = FlatStyle.Flat;
+            btnCreate.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+            btnCreate.ForeColor = Color.White;
+            btnCreate.Location = new Point(418, 726);
+            btnCreate.Margin = new Padding(2, 1, 2, 1);
+            btnCreate.Name = "btnCreate";
+            btnCreate.Size = new Size(366, 42);
+            btnCreate.TabIndex = 27;
+            btnCreate.Text = "Create Announcement";
+            btnCreate.UseVisualStyleBackColor = false;
+            btnCreate.Click += btnCreate_Click;
+            // 
             // AdminLandingForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1386, 835);
+            Controls.Add(btnCreate);
             Controls.Add(btnDelete);
             Controls.Add(lblEndDate);
             Controls.Add(lblStart);
@@ -292,5 +308,6 @@
         private Label lblStart;
         private Label lblEndDate;
         private Button btnDelete;
+        private Button btnCreate;
     }
 }

@@ -85,13 +85,7 @@ namespace DesktopAppMediaBazaar
             this.Close();
         }
 
-        private void btnCreateAnnouncements_Click(object sender, EventArgs e)
-        {
-            CreateAnnouncementForm form = new CreateAnnouncementForm(_loggedInEmployee);
-            this.Hide();
-            form.ShowDialog();
-            this.Close();
-        }
+
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -129,6 +123,14 @@ namespace DesktopAppMediaBazaar
         private void btnDelete_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnCreate_Click(object sender, EventArgs e)
+        {
+            CreateAnnouncementForm form = new CreateAnnouncementForm(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
         }
     }
 }
