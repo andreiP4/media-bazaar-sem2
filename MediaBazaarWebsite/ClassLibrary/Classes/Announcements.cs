@@ -8,6 +8,27 @@ namespace ClassLibrary.Classes
 {
     public class Announcements
     {
+        public Announcements(string title, string details, DateOnly startDate, DateOnly endDate)
+        {
+            Title = title;
+            Details = details;
+            StartDate = startDate;
+            EndDate = endDate;
+        }
+        public Announcements(int id, string title, string details, DateOnly startDate, DateOnly endDate)
+        {
+            Id = id;
+            Title = title;
+            Details = details;
+            StartDate = startDate;
+            EndDate = endDate;
+
+        }
+
+        public Announcements()
+        {
+            
+        }
         public int Id { get; set; }
         public string Details { get; set; }
         public string Title { get; set; }

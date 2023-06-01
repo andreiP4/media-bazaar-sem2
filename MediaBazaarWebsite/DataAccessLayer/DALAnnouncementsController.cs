@@ -1,5 +1,5 @@
 ﻿using ClassLibrary.Classes;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 using ClassLibrary.Classes;
 using ClassLibrary.Interfaces;
 using ClassLibrary.Controllers;
@@ -22,8 +22,8 @@ namespace DataAccessLayer
                     {
                         cmd.Parameters.AddWithValue("@details", announcements.Details);
                         cmd.Parameters.AddWithValue("@title", announcements.Title);
-                        cmd.Parameters.AddWithValue("@startdate", announcements.StartDate);
-                        cmd.Parameters.AddWithValue("@enddate", announcements.EndDate);
+                        cmd.Parameters.AddWithValue("@startdate", announcements.StartDate.ToDateTime(TimeOnly.MinValue));
+                        cmd.Parameters.AddWithValue("@enddate", announcements.EndDate.ToDateTime(TimeOnly.MinValue));
                         conn.Open();
                         int result = cmd.ExecuteNonQuery();
                         if (result < 0)
