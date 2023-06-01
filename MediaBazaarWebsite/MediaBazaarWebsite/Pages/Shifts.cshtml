@@ -36,13 +36,25 @@
             @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
             {
                 bool working = false;
+                int id = 0;
                 foreach (Shift shift in Model._assignedShifts)
                 {
                     if (shift.Date == Model.NewDate.AddDays(dayIndex - (int)Model.NewDate.DayOfWeek + 1) && shift.Type == (int)ShiftType.Morning)
+                    {
                         working = true;
+                        id = shift.Id;
+                    }
+
                 }
 
-                <td class="@(working ? "table-danger" : "table-success") p-4">@((working ? "Working" : "Not Working"))</td>
+                <td class="@(working ? "table-danger" : "table-success") p-4">
+                    @((working ? "Working" : "Not Working"));
+                    @if (working)
+                    {
+                        <a asp-page="/CallInSick" asp-route-id="@id" class="btn btn-primary btn-sm w-100">Cancel</a>
+                    }
+
+                </td>
             }
         </tr>
         <tr>
@@ -50,13 +62,23 @@
             @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
             {
                 bool working = false;
+                int id = 0;
                 foreach (Shift shift in Model._assignedShifts)
                 {
                     if (shift.Date == Model.NewDate.AddDays(dayIndex - (int)Model.NewDate.DayOfWeek + 1) && shift.Type == (int)ShiftType.Afternoon)
+                    {
                         working = true;
+                        id = shift.Id;
+                    }
                 }
 
-                <td class="@(working ? "table-danger" : "table-success") p-4">@((working ? "Working" : "Not Working"))</td>
+                <td class="@(working ? "table-danger" : "table-success") p-4">
+                    @((working ? "Working" : "Not Working"));
+                    @if (working)
+                    {
+                        <a asp-page="/CallInSick" asp-route-id="@id" class="btn btn-primary btn-sm w-100">Cancel</a>
+                    }
+                </td>
             }
         </tr>
         <tr>
@@ -64,13 +86,24 @@
             @for (int dayIndex = 0; dayIndex < Model.WeekDays.Count; dayIndex++)
             {
                 bool working = false;
+                int id = 0;
                 foreach (Shift shift in Model._assignedShifts)
                 {
                     if (shift.Date == Model.NewDate.AddDays(dayIndex - (int)Model.NewDate.DayOfWeek + 1) && shift.Type == (int)ShiftType.Evening)
+                    {
                         working = true;
+                        id = shift.Id;
+                    }
+
                 }
 
-                <td class="@(working ? "table-danger" : "table-success") p-4">@((working ? "Working" : "Not Working"))</td>
+                <td class="@(working ? "table-danger" : "table-success") p-4">
+                    @((working ? "Working" : "Not Working"));
+                    @if (working)
+                    {
+                        <a asp-page="/CallInSick" asp-route-id="@id" class="btn btn-primary btn-sm w-100">Cancel</a>
+                    }
+                </td>
             }
         </tr>
     </tbody>
