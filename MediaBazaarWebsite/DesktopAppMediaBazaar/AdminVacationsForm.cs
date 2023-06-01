@@ -13,158 +13,158 @@ using System.Windows.Forms;
 
 namespace DesktopAppMediaBazaar
 {
-	public partial class AdminVacationsForm : Form
-	{
-		private VacationController vacationController = new(new DALVacationController());
-		Employee _loggedInEmployee;
-		private Vacation vacation = null;
-		public AdminVacationsForm(Employee loggedInEmployee)
-		{
-			InitializeComponent();
-			_loggedInEmployee = loggedInEmployee;
+    public partial class AdminVacationsForm : Form
+    {
+        private VacationController vacationController = new(new DALVacationController());
+        Employee _loggedInEmployee;
+        private Vacation vacation = null;
+        public AdminVacationsForm(Employee loggedInEmployee)
+        {
+            InitializeComponent();
+            _loggedInEmployee = loggedInEmployee;
 
-			foreach (Vacation vacation in vacationController.ReadAll())
-			{
-				listBoxVacations.Items.Add(vacation.ToString());
-			}
+            foreach (Vacation vacation in vacationController.ReadAll())
+            {
+                listBoxVacations.Items.Add(vacation.ToString());
+            }
 
-		}
+        }
 
-		private void btnEmployees_Click(object sender, EventArgs e)
-		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
-		}
+        private void btnEmployees_Click(object sender, EventArgs e)
+        {
+            AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
 
-		private void btnShifts_Click(object sender, EventArgs e)
-		{
-			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
-		}
+        private void btnShifts_Click(object sender, EventArgs e)
+        {
+            AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
 
-		private void btnDepartments_Click(object sender, EventArgs e)
-		{
-			AdminDepartmentsForm form = new AdminDepartmentsForm(_loggedInEmployee);
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
-		}
+        private void btnDepartments_Click(object sender, EventArgs e)
+        {
+            AdminDepartmentsForm form = new AdminDepartmentsForm(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
 
-		private void btnCancelledShifts_Click(object sender, EventArgs e)
-		{
-			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
-		}
+        private void btnCancelledShifts_Click(object sender, EventArgs e)
+        {
+            AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
 
-		private void btnLogout_Click(object sender, EventArgs e)
-		{
-			_loggedInEmployee = null;
-			LoginForm form = new LoginForm();
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
-		}
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            _loggedInEmployee = null;
+            LoginForm form = new LoginForm();
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
 
-		private void AdminVacationsForm_FormClosing(object sender, FormClosingEventArgs e)
-		{
-			Application.Exit();
-		}
+        private void AdminVacationsForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Application.Exit();
+        }
 
-		private void btnReject_Click(object sender, EventArgs e)
-		{
-			vacation.Pending = false;
-			vacation.Approved = false;
+        private void btnReject_Click(object sender, EventArgs e)
+        {
+            vacation.Pending = false;
+            vacation.Approved = false;
 
-			vacationController.Update(vacation);
+            vacationController.Update(vacation);
 
-			btnApprove.Visible = false;
-			btnReject.Visible = false;
-			labelStatus.Text = "Status: Rejected";
-			labelStatus.Visible = true;
+            btnApprove.Visible = false;
+            btnReject.Visible = false;
+            labelStatus.Text = "Status: Rejected";
+            labelStatus.Visible = true;
 
-		}
+        }
 
-		private void btnApprove_Click(object sender, EventArgs e)
-		{
-			vacation.Pending = false;
-			vacation.Approved = true;
+        private void btnApprove_Click(object sender, EventArgs e)
+        {
+            vacation.Pending = false;
+            vacation.Approved = true;
 
-			vacationController.Update(vacation);
+            vacationController.Update(vacation);
 
-			btnApprove.Visible = false;
-			btnReject.Visible = false;
-			labelStatus.Text = "Status: Approved";
-			labelStatus.Visible = true;
-		}
+            btnApprove.Visible = false;
+            btnReject.Visible = false;
+            labelStatus.Text = "Status: Approved";
+            labelStatus.Visible = true;
+        }
 
-		private void listBoxVacations_SelectedIndexChanged(object sender, EventArgs e)
-		{
-			labelEmployee.Visible = false;
-			labelStartDate.Visible = false;
-			labelEndDate.Visible = false;
-			labelReason.Visible = false;
+        private void listBoxVacations_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            labelEmployee.Visible = false;
+            labelStartDate.Visible = false;
+            labelEndDate.Visible = false;
+            labelReason.Visible = false;
 
-			btnApprove.Visible = false;
-			btnReject.Visible = false;
+            btnApprove.Visible = false;
+            btnReject.Visible = false;
 
-			labelStatus.Visible = false;
+            labelStatus.Visible = false;
 
 
 
-			int id = listBoxVacations.SelectedIndex;
-			if (id != -1)
-			{
-				string[] split = listBoxVacations.SelectedItem.ToString().Split(new char[] { ':' });
+            int id = listBoxVacations.SelectedIndex;
+            if (id != -1)
+            {
+                string[] split = listBoxVacations.SelectedItem.ToString().Split(new char[] { ':' });
 
-				int vacationId = Convert.ToInt32(split[0]);
+                int vacationId = Convert.ToInt32(split[0]);
 
-				vacation = vacationController.ReadById(vacationId);
+                vacation = vacationController.ReadById(vacationId);
 
-				labelEmployee.Text = $"Employee: {vacation.Employee.Name}";
-				labelStartDate.Text = $"Start date: {vacation.StartDate.ToShortDateString()}";
-				labelEndDate.Text = $"End date: {vacation.EndDate.ToShortDateString()}";
-				labelReason.Text = $"Reason: {vacation.Reason}";
+                labelEmployee.Text = $"Employee: {vacation.Employee.Name}";
+                labelStartDate.Text = $"Start date: {vacation.StartDate.ToShortDateString()}";
+                labelEndDate.Text = $"End date: {vacation.EndDate.ToShortDateString()}";
+                labelReason.Text = $"Reason: {vacation.Reason}";
 
-				labelEmployee.Visible = true;
-				labelStartDate.Visible = true;
-				labelEndDate.Visible = true;
-				labelReason.Visible = true;
+                labelEmployee.Visible = true;
+                labelStartDate.Visible = true;
+                labelEndDate.Visible = true;
+                labelReason.Visible = true;
 
-				if (vacation.Pending == true) 
-				{
-					btnApprove.Visible = true;
-					btnReject.Visible = true;
-				}
-				else
-				{
-					if (vacation.Approved)
-					{
-						btnApprove.Visible = false;
-						btnReject.Visible = false;
+                if (vacation.Pending == true)
+                {
+                    btnApprove.Visible = true;
+                    btnReject.Visible = true;
+                }
+                else
+                {
+                    if (vacation.Approved)
+                    {
+                        btnApprove.Visible = false;
+                        btnReject.Visible = false;
 
-						labelStatus.Text = "Status: Approved";
-						labelStatus.Visible = true;
-					}
-					else
-					{
-						btnApprove.Visible = false;
-						btnReject.Visible = false;
+                        labelStatus.Text = "Status: Approved";
+                        labelStatus.Visible = true;
+                    }
+                    else
+                    {
+                        btnApprove.Visible = false;
+                        btnReject.Visible = false;
 
-						labelStatus.Text = "Status: Rejected";
-						labelStatus.Visible = true;
-					}
-				}
-			}
-			else
-			{
-				MessageBox.Show("Please select an item from the list!");
-			}
-		}
-	}
+                        labelStatus.Text = "Status: Rejected";
+                        labelStatus.Visible = true;
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please select an item from the list!");
+            }
+        }
+    }
 }
