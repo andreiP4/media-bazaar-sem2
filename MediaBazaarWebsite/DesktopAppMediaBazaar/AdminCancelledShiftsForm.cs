@@ -15,49 +15,17 @@ namespace DesktopAppMediaBazaar
 {
 	public partial class AdminCancelledShiftsForm : Form
 	{
-		public CancelledShiftController CancelledShiftController { get; private set; } = new(new DALCancelledShiftController());
+		CancelledShiftController _cancelledShiftController = new(new DALCancelledShiftController());
 		Employee _loggedInEmployee;
-		List<Panel> panels = new List<Panel>();
+		Employee _selectedEmployee;
 		public AdminCancelledShiftsForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
 			_loggedInEmployee = loggedInEmployee;
 
-			foreach (CancelledShift cancelledShift in CancelledShiftController.GetAll())
-			{
-				Panel panel = new Panel();
-				panel.Name = cancelledShift.ToString();
-				Label lblCancelledShift = new Label();
-				//lblEmployee.AutoSize = true;
-				lblCancelledShift.Text = cancelledShift.GetShortToString();
-				lblCancelledShift.Size = new Size(370, 200);
-				panel.Size = new Size(380, 270);
-				panel.MaximumSize = new Size(400, 270);
-				panel.Controls.Add(lblCancelledShift);
-				panel.BackColor = Color.LightGray;
-				panel.Visible = true;
 
-				Button btnView = new Button();
-				btnView.Name = "btn" + cancelledShift.Id;
-				btnView.Text = "View";
-				btnView.Size = new Size(350, 50);
-				btnView.BackColor = Color.FromArgb(64, 64, 64);
-				btnView.FlatStyle = FlatStyle.Flat;
-				btnView.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-				btnView.ForeColor = Color.White;
-				btnView.Margin = new Padding(2, 1, 2, 1);
-
-				panel.Controls.Add(btnView);
-
-				panels.Add(panel);
-
-				//lbxCancelledShifts.Items.Add(cancelledShift.GetShortToString());
-			}
-
-			foreach (Panel panel in panels)
-			{
-				flowLayoutPanelCancelledShifts.Controls.Add(panel);
-			}
+			foreach (var shift in _cancelledShiftController.GetAll())
+				lbxCancelledShifts.Items.Add(shift.GetShortToString());
 		}
 
 		private void btnCancelledShifts_Click(object sender, EventArgs e)
@@ -114,9 +82,46 @@ namespace DesktopAppMediaBazaar
 		private void lbxCancelledShifts_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			int index = lbxCancelledShifts.SelectedIndex;
-			CancelledShift cancelledShift = CancelledShiftController.GetAll()[index];
+			if (index != -1)
+			{
+				string[] split = lbxCancelledShifts.SelectedItem.ToString().Split(new char[] { ':' });
 
-			labelId
+				int id = Convert.ToInt32(split[0]);
+
+				CancelledShift cancelledShift = _cancelledShiftController.GetById(id);
+
+				_selectedEmployee = cancelledShift.AssignedEmployee;
+				labelId.Text = cancelledShift.Id.ToString();
+				labelShift.Text = cancelledShift.Shift.Date.ToShortDateString();
+
+				if (cancelledShift.NewEmployee == null)
+					labelNewEmp.Text = "Not assigned";
+				else
+					labelNewEmp.Text = cancelledShift.NewEmployee.ToString();
+
+				if (cancelledShift.IsViewed)
+					checkBoxViewed.Checked = true;
+				else
+					checkBoxViewed.Checked = false;
+
+				labelReason.Text = cancelledShift.Reason;
+
+			}
+		}
+
+		private void btnViewAssignedEmployee_Click(object sender, EventArgs e)
+		{
+			if (_selectedEmployee == null)
+			{
+				MessageBox.Show("The cancelled shift was not selected!");
+				return;
+			}
+			else
+			{
+				AdminEmployeeDetails form = new AdminEmployeeDetails(_loggedInEmployee, _selectedEmployee);
+				form.ShowDialog();
+			}
+
 		}
 	}
 }

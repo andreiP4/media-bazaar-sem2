@@ -194,7 +194,11 @@ namespace DataAccessLayer
 						{
 							Shift shift = _shiftController.GetById(Convert.ToInt32(dr[1]));
 							Employee assignedEmployee = _employeeController.GetById(Convert.ToInt32(dr[2]));
-							Employee? newEmployee = _employeeController.GetById(Convert.ToInt32(dr[3]));
+							Employee? newEmployee;
+							if (dr[3] is DBNull)
+								newEmployee = null;
+							else
+								newEmployee = _employeeController.GetById(Convert.ToInt32(dr[3]));
 
 							cancelledShift = new CancelledShift(Convert.ToInt32(dr[0]), shift, 
 								assignedEmployee, newEmployee, dr[4].ToString(), Convert.ToBoolean(dr[5]));
