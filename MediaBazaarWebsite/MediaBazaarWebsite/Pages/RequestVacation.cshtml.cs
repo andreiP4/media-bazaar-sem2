@@ -38,13 +38,19 @@ namespace MediaBazaarWebsite.Pages
 
             loggedInEmployee = employeeController.Get(username);
 
-            Vacation vacation = new Vacation(loggedInEmployee, StartDate, EndDate, Reason);
-            
-            if (vacationController.Create(vacation))
-                return RedirectToPage("Index");
-            else
+            if (StartDate < DateOnly.FromDateTime(DateTime.Today) || EndDate < DateOnly.FromDateTime(DateTime.Today))
+            {
                 return Page();
-            
+            }
+            else
+            {
+                Vacation vacation = new Vacation(loggedInEmployee, StartDate, EndDate, Reason);
+
+                if (vacationController.Create(vacation))
+                    return RedirectToPage("Index");
+                else
+                    return Page();
+            }
         }
     }
 }
