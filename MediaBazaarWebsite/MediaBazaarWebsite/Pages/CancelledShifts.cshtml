@@ -4,10 +4,61 @@
 	ViewData["Title"] = "Cancelled shifts";
 }
 
+<div class="container">
+	<div class="row">
+		<div class="col-6">
+			<div style="display: inline-block">
+				<form method="post">
+					<label>Filter by:</label>
+					<button class="btn btn-outline-dark mt-3 mb-3" asp-page-handler="OnPost" asp-route-filter="@Model.DateQuery">@Model.DateQuery</button>
+
+					<div class="dropdown d-inline-block">
+						<button class="btn btn-outline-dark dropdown-toggle mt-3 mb-3" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+							Status
+						</button>
+						<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+							<button class="dropdown-item" asp-page-handler="OnPost" asp-route-filter="Sent">Sent</button>
+							<button class="dropdown-item" asp-page-handler="OnPost" asp-route-filter="Viewed">Viewed</button>
+							<div class="dropdown-divider"></div>
+							<button class="dropdown-item" asp-page-handler="OnPost" asp-route-filter="All Shifts">All</button>
+						</div>
+					</div>
+
+					<button class="btn btn-outline-dark mt-3 mb-3" asp-page-handler="OnPost" asp-route-filter="All Shifts">Clear filters</button>
+				</form>
+			</div>
+		</div>
+
+		<div class="col-6" style="white-space: nowrap; display: inline-block">
+			<form method="post">
+				<label>Filter by:</label>
+					<button class="btn btn-outline-dark mt-3 mb-3" asp-page-handler="OnPost" asp-route-filter="@Model.StartDateQuery">@Model.StartDateQuery</button>
+					<button class="btn btn-outline-dark mt-3 mb-3" asp-page-handler="OnPost" asp-route-filter="@Model.EndDateQuery">@Model.EndDateQuery</button>
+					
+					<div class="dropdown d-inline-block">
+						<button class="btn btn-outline-dark dropdown-toggle mt-3 mb-3" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+							Status
+						</button>
+						<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+							<button class="dropdown-item" asp-page-handler="OnPost" asp-route-filter="Approved">Approved</button>
+							<button class="dropdown-item" asp-page-handler="OnPost" asp-route-filter="Pending">Pending</button>
+							<button class="dropdown-item" asp-page-handler="OnPost" asp-route-filter="Rejected">Rejected</button>
+							<div class="dropdown-divider"></div>
+							<button class="dropdown-item" asp-page-handler="OnPost" asp-route-filter="All Vacations">All</button>
+						</div>
+					</div>
+
+					<button class="btn btn-outline-dark mt-3 mb-3" asp-page-handler="OnPost" asp-route-filter="All Vacations">Clear filters</button>
+			</form>
+		</div>
+	</div>
+</div>
+
 <div class="container mb-4">
 	<div class="row">
 		<div class="col-6">
 			<h3>Your cancelled shifts:</h3>
+			<h4>@Model.FiltersShifts</h4>
 			<table class="table table-striped table-bordered mt-4">
 				<thead>
 					<tr>
@@ -34,6 +85,7 @@
 
 		<div class="col-6">
 			<h3>Your vacations:</h3>
+			<h4>@Model.FiltersVacations</h4>
 			<table class="table table-striped table-bordered mt-4">
 				<thead>
 					<tr>

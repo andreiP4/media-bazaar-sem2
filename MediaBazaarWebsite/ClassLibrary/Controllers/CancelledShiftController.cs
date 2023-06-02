@@ -37,9 +37,55 @@ namespace ClassLibrary.Controllers
 		{
 			return _cancelledShiftDal.GetAll();
 		}
-		public void Search()
+
+        public CancelledShift[] Filter(CancelledShift[] shifts, string filter)
         {
-            // later change
+            List<CancelledShift> results = new();
+
+            switch (filter)
+            {
+                case "Date Ascending":
+                    {
+                        results = shifts.ToList();
+                        break;
+                    }
+                case "Date Descending":
+                    {
+                        for (int i = shifts.Length - 1; i >= 0; i--)
+                        {
+                            results.Add(shifts[i]);
+                        }
+                        break;
+                    }
+                case "Viewed":
+                    {
+                        foreach (CancelledShift shift in shifts)
+                        {
+                            if (shift.IsViewed) 
+                            {
+                                results.Add(shift);
+                            }
+                        }
+                        break;
+                    }
+                case "Sent":
+                    {
+						foreach (CancelledShift shift in shifts)
+						{
+							if (!shift.IsViewed)
+							{
+								results.Add(shift);
+							}
+						}
+						break;
+					}
+                case "All Shifts":
+                    {
+                        results = shifts.ToList();
+                        break;
+                    }
+            }
+            return results.ToArray();
         }
     }
 }

@@ -89,6 +89,49 @@ namespace DataAccessLayer
 			}
 		}
 
+		public Vacation[] ReadAllByMemberEndDate(int employeeId)
+		{
+			try
+			{
+				List<Vacation> vacations = new();
+				EmployeeController _employeeController = new(new DALEmployeeController());
+
+
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM Vacation WHERE EmployeeId = @employeeId ORDER BY EndDate";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@employeeId", employeeId);
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							int id = Convert.ToInt32(dr[0]);
+							Employee employee = _employeeController.GetById(Convert.ToInt32(dr[1]));
+							DateOnly startDate = DateOnly.FromDateTime(Convert.ToDateTime(dr[2]));
+							DateOnly endDate = DateOnly.FromDateTime(Convert.ToDateTime(dr[3]));
+							string reason = dr[4].ToString();
+							bool approved = Convert.ToBoolean(dr[5]);
+							bool pending = Convert.ToBoolean(dr[6]);
+
+							Vacation vacation = new(id, employee, startDate, endDate, reason, approved, pending);
+
+							vacations.Add(vacation);
+						}
+					}
+
+				}
+				return vacations.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+		}
+
 		public Vacation[] ReadAllByMember(int employeeId)
 		{
 			try

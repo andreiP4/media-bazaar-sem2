@@ -36,6 +36,11 @@ namespace ClassLibrary.Controllers
 			return vacationController.ReadAll();
 		}
 
+		public Vacation[] ReadAllEndDate(int id)
+		{
+			return vacationController.ReadAllByMemberEndDate(id);
+		}
+
 		public Vacation[] ReadAllByMember(int id)
 		{
 			return vacationController.ReadAllByMember(id);
@@ -44,6 +49,80 @@ namespace ClassLibrary.Controllers
 		public Vacation ReadById(int id)
 		{
 			return vacationController.ReadById(id);
+		}
+
+		public Vacation[] Filter(Vacation[] vacations, string filter)
+		{
+			List<Vacation> results = new();
+
+			switch (filter)
+			{
+				case "Start Date Ascending":
+					{
+						results = vacations.ToList();
+						break;
+					}
+				case "Start Date Descending":
+					{
+						for (int i = vacations.Length - 1; i >= 0; i--)
+						{
+							results.Add(vacations[i]);
+						}
+						break;
+					}
+				case "End Date Ascending":
+					{
+						results = ReadAllEndDate(vacations[0].Employee.Id).ToList();
+						break;
+					}
+				case "End Date Descending":
+					{
+						for (int i = ReadAllEndDate(vacations[0].Employee.Id).Length - 1; i >= 0; i--)
+						{
+							results.Add(ReadAllEndDate(vacations[0].Employee.Id)[i]);
+						}
+						break;
+					}
+				case "Pending":
+					{
+						foreach (Vacation vacation in vacations)
+						{
+							if (vacation.Pending)
+							{
+								results.Add(vacation);
+							}
+						}
+						break;
+					}
+				case "Approved":
+					{
+						foreach (Vacation vacation in vacations)
+						{
+							if (vacation.Approved)
+							{
+								results.Add(vacation);
+							}
+						}
+						break;
+					}
+				case "Rejected":
+					{
+						foreach (Vacation vacation in vacations)
+						{
+							if (!vacation.Approved && !vacation.Pending)
+							{
+								results.Add(vacation);
+							}
+						}
+						break;
+					}
+				case "All Vacations":
+					{
+						results = vacations.ToList();
+						break;
+					}
+			}
+			return results.ToArray();
 		}
 	}
 }
