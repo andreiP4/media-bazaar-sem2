@@ -24,21 +24,6 @@ namespace MediaBazaarWebsite.Pages
 		public string[] AllDisplays = new string[5] { "Date Descending", "All Shifts", "Start Date Descending", "End Date Descending", "All Vacations" };
 
 		[BindProperty]
-		public string DateFilter { get; set; }
-
-		[BindProperty]
-		public string ShiftFilter { get; set; }
-
-		[BindProperty]
-		public string StartDateFilter { get; set; }
-
-		[BindProperty]
-		public string EndDateFilter { get; set; }
-
-		[BindProperty]
-		public string VacationFilter { get; set; }
-
-		[BindProperty]
 		public string DateDisplay { get; set; }
 
 		[BindProperty]
@@ -80,17 +65,11 @@ namespace MediaBazaarWebsite.Pages
 			EndDateDisplay = AllDisplays[3];
 			VacationDisplay = AllDisplays[4];
 
-			DateFilter = AllFilters[0];
-			ShiftFilter = AllFilters[1];
-			StartDateFilter = AllFilters[2];
-			EndDateFilter = AllFilters[3];
-			VacationFilter = AllFilters[4];
-
-			date = DateFilter;
-			shift = ShiftFilter;
-			startdate = StartDateFilter;
-			enddate = EndDateFilter;
-			vacation = VacationFilter;
+			date = AllFilters[0];
+			shift = AllFilters[1];
+			startdate = AllFilters[2];
+			enddate = AllFilters[3];
+			vacation = AllFilters[4];
 
 			datedisplay = DateDisplay;
 			shiftdisplay = ShiftDisplay;
@@ -121,7 +100,6 @@ namespace MediaBazaarWebsite.Pages
 						date = filter;
 						DateDisplay = "Date Descending";
 						datedisplay = DateDisplay;
-						DateFilter = filter;
 						break;
 					}
 				case "Date Descending":
@@ -129,7 +107,6 @@ namespace MediaBazaarWebsite.Pages
 						date = filter;
 						DateDisplay = "Date Ascending";
 						datedisplay = DateDisplay;
-						DateFilter = filter;
 						break;
 					}
 				case "Start Date Ascending":
@@ -139,8 +116,7 @@ namespace MediaBazaarWebsite.Pages
 						startdatedisplay = StartDateDisplay;
 						EndDateDisplay = "End Date Descending";
 						enddatedisplay = EndDateDisplay;
-						StartDateFilter = filter;
-						EndDateFilter = "End Date Ascending";
+						enddate = "End Date Ascending";
 						break;
 					}
 				case "Start Date Descending":
@@ -150,8 +126,7 @@ namespace MediaBazaarWebsite.Pages
 						startdatedisplay = StartDateDisplay;
 						EndDateDisplay = "End Date Descending";
 						enddatedisplay = EndDateDisplay;
-						StartDateFilter = filter;
-						EndDateFilter = "End Date Ascending";
+						enddate = "End Date Ascending";
 						break;
 					}
 				case "End Date Ascending":
@@ -161,8 +136,7 @@ namespace MediaBazaarWebsite.Pages
 						startdatedisplay = StartDateDisplay;
 						EndDateDisplay = "End Date Descending";
 						enddatedisplay = EndDateDisplay;
-						StartDateFilter = "Start Date Ascending";
-						EndDateFilter = filter;
+						startdate = "Start Date Ascending";
 						break;
 					}
 				case "End Date Descending":
@@ -172,8 +146,7 @@ namespace MediaBazaarWebsite.Pages
 						startdatedisplay = StartDateDisplay;
 						EndDateDisplay = "End Date Ascending";
 						enddatedisplay = EndDateDisplay;
-						StartDateFilter = "Start Date Ascending";
-						EndDateFilter = filter;
+						startdate = "Start Date Ascending";
 						break;
 					}
 				case "Viewed":
@@ -181,7 +154,6 @@ namespace MediaBazaarWebsite.Pages
 						shift = filter;
 						ShiftDisplay = "Viewed";
 						shiftdisplay = ShiftDisplay;
-						ShiftFilter = filter;
 						break;
 					}
 				case "Sent":
@@ -189,7 +161,6 @@ namespace MediaBazaarWebsite.Pages
 						shift = filter;
 						ShiftDisplay = "Sent";
 						shiftdisplay = ShiftDisplay;
-						ShiftFilter = filter;
 						break;
 					}
 				case "All Shifts":
@@ -197,7 +168,6 @@ namespace MediaBazaarWebsite.Pages
 						shift = filter;
 						ShiftDisplay = "All Shifts";
 						shiftdisplay = ShiftDisplay;
-						ShiftFilter = filter;
 						break;
 					}
 				case "Pending":
@@ -205,7 +175,6 @@ namespace MediaBazaarWebsite.Pages
 						vacation = filter;
 						VacationDisplay = "Pending";
 						vacationdisplay = VacationDisplay;
-						VacationFilter = filter;
 						break;
 					}
 				case "Approved":
@@ -213,7 +182,6 @@ namespace MediaBazaarWebsite.Pages
 						vacation = filter;
 						VacationDisplay = "Approved";
 						vacationdisplay = VacationDisplay;
-						VacationFilter = filter;
 						break;
 					}
 				case "Rejected":
@@ -221,7 +189,6 @@ namespace MediaBazaarWebsite.Pages
 						vacation = filter;
 						VacationDisplay = "Rejected";
 						vacationdisplay = VacationDisplay;
-						VacationFilter = filter;
 						break;
 					}
 				case "All Vacations":
@@ -229,7 +196,6 @@ namespace MediaBazaarWebsite.Pages
 						vacation = filter;
 						VacationDisplay = "All Vacations";
 						vacationdisplay = VacationDisplay;
-						VacationFilter = filter;
 						break;
 					}
 			}
