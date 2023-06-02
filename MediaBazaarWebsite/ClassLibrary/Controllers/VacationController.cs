@@ -36,14 +36,14 @@ namespace ClassLibrary.Controllers
 			return vacationController.ReadAll();
 		}
 
-		public Vacation[] ReadAllEndDate(int id)
-		{
-			return vacationController.ReadAllByMemberEndDate(id);
-		}
-
 		public Vacation[] ReadAllByMember(int id)
 		{
 			return vacationController.ReadAllByMember(id);
+		}
+
+		public Vacation[] ReadAllByMemberFiltered(string filter, int id)
+		{
+			return vacationController.ReadAllByMemberFiltered(filter, id);
 		}
 
 		public Vacation ReadById(int id)
@@ -51,78 +51,94 @@ namespace ClassLibrary.Controllers
 			return vacationController.ReadById(id);
 		}
 
-		public Vacation[] Filter(Vacation[] vacations, string filter)
+		public string Filter(string[] filters, int id)
 		{
-			List<Vacation> results = new();
+			string filter = "SELECT * FROM Vacation WHERE EmployeeId = @employeeId";
 
-			switch (filter)
+			if (filters[2] == "Start Date Ascending")
 			{
-				case "Start Date Ascending":
+				if (filters[3] == "End Date Ascending")
+				{
+					if (filters[4] == "Pending")
 					{
-						results = vacations.ToList();
-						break;
+						filter = filter + " AND Pending = 1 ORDER BY StartDate";
 					}
-				case "Start Date Descending":
+					else if (filters[4] == "Approved")
 					{
-						for (int i = vacations.Length - 1; i >= 0; i--)
-						{
-							results.Add(vacations[i]);
-						}
-						break;
+						filter = filter + " AND Pending = 0 AND Approved = 1 ORDER BY StartDate";
 					}
-				case "End Date Ascending":
+					else if (filters[4] == "Rejected")
 					{
-						results = ReadAllEndDate(vacations[0].Employee.Id).ToList();
-						break;
+						filter = filter + "AND Pending = 0 AND Approved = 0 ORDER BY StartDate";
 					}
-				case "End Date Descending":
+					else if (filters[4] == "All Vacations")
 					{
-						for (int i = ReadAllEndDate(vacations[0].Employee.Id).Length - 1; i >= 0; i--)
-						{
-							results.Add(ReadAllEndDate(vacations[0].Employee.Id)[i]);
-						}
-						break;
+						filter = filter + " ORDER BY StartDate";
 					}
-				case "Pending":
+				}
+				else if (filters[3] == "End Date Descending")
+				{
+					if (filters[4] == "Pending")
 					{
-						foreach (Vacation vacation in vacations)
-						{
-							if (vacation.Pending)
-							{
-								results.Add(vacation);
-							}
-						}
-						break;
+						filter = filter + " AND Pending = 1 ORDER BY EndDate DESC";
 					}
-				case "Approved":
+					else if (filters[4] == "Approved")
 					{
-						foreach (Vacation vacation in vacations)
-						{
-							if (vacation.Approved)
-							{
-								results.Add(vacation);
-							}
-						}
-						break;
+						filter = filter + " AND Pending = 0 AND Approved = 1 ORDER BY EndDate DESC";
 					}
-				case "Rejected":
+					else if (filters[4] == "Rejected")
 					{
-						foreach (Vacation vacation in vacations)
-						{
-							if (!vacation.Approved && !vacation.Pending)
-							{
-								results.Add(vacation);
-							}
-						}
-						break;
+						filter = filter + "AND Pending = 0 AND Approved = 0 ORDER BY EndDate DESC";
 					}
-				case "All Vacations":
+					else if (filters[4] == "All Vacations")
 					{
-						results = vacations.ToList();
-						break;
+						filter = filter + " ORDER BY EndDate DESC";
 					}
+				}
 			}
-			return results.ToArray();
+			else if (filters[2] == "Start Date Descending")
+			{
+				if (filters[3] == "End Date Ascending")
+				{
+					if (filters[4] == "Pending")
+					{
+						filter = filter + " AND Pending = 1 ORDER BY StartDate DESC";
+					}
+					else if (filters[4] == "Approved")
+					{
+						filter = filter + " AND Pending = 0 AND Approved = 1 ORDER BY StartDate DESC";
+					}
+					else if (filters[4] == "Rejected")
+					{
+						filter = filter + "AND Pending = 0 AND Approved = 0 ORDER BY StartDate DESC";
+					}
+					else if (filters[4] == "All Vacations")
+					{
+						filter = filter + " ORDER BY StartDate DESC";
+					}
+				}
+				else if (filters[3] == "End Date Descending")
+				{
+					if (filters[4] == "Pending")
+					{
+						filter = filter + " AND Pending = 1 ORDER BY EndDate DESC";
+					}
+					else if (filters[4] == "Approved")
+					{
+						filter = filter + " AND Pending = 0 AND Approved = 1 ORDER BY EndDate DESC";
+					}
+					else if (filters[4] == "Rejected")
+					{
+						filter = filter + "AND Pending = 0 AND Approved = 0 ORDER BY EndDate DESC";
+					}
+					else if (filters[4] == "All Vacations")
+					{
+						filter = filter + " ORDER BY EndDate DESC";
+					}
+				}
+			}
+
+			return filter;
 		}
 	}
 }

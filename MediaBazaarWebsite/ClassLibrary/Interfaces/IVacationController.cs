@@ -13,8 +13,8 @@ namespace ClassLibrary.Interfaces
 		public bool Update(Vacation vacation);
 		public bool Delete(Vacation vacation);
 		public Vacation[] ReadAll();
-		public Vacation[] ReadAllByMemberEndDate(int id);
 		public Vacation[] ReadAllByMember(int id);
+		public Vacation[] ReadAllByMemberFiltered(string filter, int id);
 		public Vacation ReadById(int id);
 	}
 }

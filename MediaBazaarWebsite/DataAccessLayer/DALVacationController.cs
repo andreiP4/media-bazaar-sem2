@@ -89,7 +89,7 @@ namespace DataAccessLayer
 			}
 		}
 
-		public Vacation[] ReadAllByMemberEndDate(int employeeId)
+		public Vacation[] ReadAllByMember(int employeeId)
 		{
 			try
 			{
@@ -99,11 +99,12 @@ namespace DataAccessLayer
 
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "SELECT * FROM Vacation WHERE EmployeeId = @employeeId ORDER BY EndDate";
+					string sql = "SELECT * FROM Vacation WHERE EmployeeId = @employeeId ORDER BY StartDate";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
 						cmd.Parameters.AddWithValue("@employeeId", employeeId);
+
 						conn.Open();
 						SqlDataReader dr = cmd.ExecuteReader();
 
@@ -132,7 +133,7 @@ namespace DataAccessLayer
 			}
 		}
 
-		public Vacation[] ReadAllByMember(int employeeId)
+		public Vacation[] ReadAllByMemberFiltered(string filter, int employeeId)
 		{
 			try
 			{
@@ -142,7 +143,7 @@ namespace DataAccessLayer
 
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "SELECT * FROM Vacation WHERE EmployeeId = @employeeId ORDER BY StartDate";
+					string sql = filter;
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{

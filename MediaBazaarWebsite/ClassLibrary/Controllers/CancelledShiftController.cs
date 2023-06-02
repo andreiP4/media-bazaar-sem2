@@ -38,54 +38,47 @@ namespace ClassLibrary.Controllers
 			return _cancelledShiftDal.GetAll();
 		}
 
-        public CancelledShift[] Filter(CancelledShift[] shifts, string filter)
+        public CancelledShift[] GetAllAssignedFiltered(string filters, int id)
         {
-            List<CancelledShift> results = new();
+            return _cancelledShiftDal.GetAllAssignedFiltered(filters, id);
+        }
 
-            switch (filter)
+        public string Filter(string[] filters, int id)
+        {
+            string filter = "SELECT c.Id, c.ShiftID, c.AssignedEmployeeID, c.NewEmployeeID, c.Reason, c.IsViewed FROM CancelledShift AS c INNER JOIN Shift AS s ON c.ShiftID = s.Id WHERE c.AssignedEmployeeID = @id";
+
+
+			if (filters[0] == "Date Ascending")
             {
-                case "Date Ascending":
-                    {
-                        results = shifts.ToList();
-                        break;
-                    }
-                case "Date Descending":
-                    {
-                        for (int i = shifts.Length - 1; i >= 0; i--)
-                        {
-                            results.Add(shifts[i]);
-                        }
-                        break;
-                    }
-                case "Viewed":
-                    {
-                        foreach (CancelledShift shift in shifts)
-                        {
-                            if (shift.IsViewed) 
-                            {
-                                results.Add(shift);
-                            }
-                        }
-                        break;
-                    }
-                case "Sent":
-                    {
-						foreach (CancelledShift shift in shifts)
-						{
-							if (!shift.IsViewed)
-							{
-								results.Add(shift);
-							}
-						}
-						break;
-					}
-                case "All Shifts":
-                    {
-                        results = shifts.ToList();
-                        break;
-                    }
-            }
-            return results.ToArray();
+                if (filters[1] == "Viewed")
+                {
+                    filter = filter + " AND c.IsViewed = 1 ORDER BY s.Date";
+                }
+                else if (filters[1] == "Sent")
+                {
+					filter = filter + " AND c.IsViewed = 0 ORDER BY s.Date";
+				}
+                else if (filters[1] == "All Shifts")
+                {
+					filter = filter + " ORDER BY s.Date";
+				}
+			}
+            else if (filters[0] == "Date Descending")
+            {
+				if (filters[1] == "Viewed")
+				{
+					filter = filter + " AND c.IsViewed = 1 ORDER BY s.Date DESC";
+				}
+				else if (filters[1] == "Sent")
+				{
+					filter = filter + " AND c.IsViewed = 0 ORDER BY s.Date DESC";
+				}
+				else if (filters[1] == "All Shifts")
+				{
+					filter = filter + " ORDER BY s.Date DESC";
+				}
+			}
+			return filter;
         }
     }
 }
