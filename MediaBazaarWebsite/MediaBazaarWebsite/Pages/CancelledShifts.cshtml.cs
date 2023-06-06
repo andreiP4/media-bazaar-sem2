@@ -3,8 +3,11 @@ using ClassLibrary.Controllers;
 using ClassLibrary.DBHelpers;
 using ClassLibrary.Interfaces;
 using DataAccessLayer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.Net.Http.Headers;
 using System.Security.Cryptography.Xml;
 
 namespace MediaBazaarWebsite.Pages
@@ -19,252 +22,351 @@ namespace MediaBazaarWebsite.Pages
 		[BindProperty]
 		public Vacation[] _vacations { get; set; }
 
-		public string[] AllFilters { get; set; } = new string[5] { "Date Ascending", "All Shifts", "Start Date Ascending", "End Date Ascending", "All Vacations" };
-
-		public string[] AllDisplays = new string[5] { "Date Descending", "All Shifts", "Start Date Descending", "End Date Descending", "All Vacations" };
+		[BindProperty]
+		public List<CancelledShift> shifts { get; set; }
 
 		[BindProperty]
-		public string DateDisplay { get; set; }
+		public List<Vacation> vacations { get; set; }
 
-		[BindProperty]
-		public string ShiftDisplay { get; set; }
-
-		[BindProperty]
-		public string StartDateDisplay { get; set; }
-
-		[BindProperty]
-		public string EndDateDisplay { get; set; }
-
-		[BindProperty]
-		public string VacationDisplay { get; set; }
-
-		public static string date;
-		public static string shift;
-		public static string startdate;
-		public static string enddate;
-		public static string vacation;
-		public static string datedisplay;
-		public static string shiftdisplay;
-		public static string startdatedisplay;
-		public static string enddatedisplay;
-		public static string vacationdisplay;
+		public static string[] ShiftFilters = new string[2] { "Descending", "AllShifts" };
+		public static string[] VacationFilters = new string[2] { "StartDescending", "AllVacations" };
 
 		Employee _loggedInEmployee;
-        EmployeeController _employeeController;
-        public CancelledShiftsModel()
-        {
+		EmployeeController _employeeController;
+		public CancelledShiftsModel()
+		{
 			_cancelledShiftController = new(new DALCancelledShiftController());
-            _employeeController = new(new DALEmployeeController());
-            _vacationController = new(new DALVacationController());
+			_employeeController = new(new DALEmployeeController());
+			_vacationController = new(new DALVacationController());
 		}
-        public void OnGet()
-        {
-			DateDisplay = AllDisplays[0];
-			ShiftDisplay = AllDisplays[1];
-			StartDateDisplay = AllDisplays[2];
-			EndDateDisplay = AllDisplays[3];
-			VacationDisplay = AllDisplays[4];
-
-			date = AllFilters[0];
-			shift = AllFilters[1];
-			startdate = AllFilters[2];
-			enddate = AllFilters[3];
-			vacation = AllFilters[4];
-
-			datedisplay = DateDisplay;
-			shiftdisplay = ShiftDisplay;
-			startdatedisplay = StartDateDisplay;
-			enddatedisplay = EndDateDisplay;
-			vacationdisplay = VacationDisplay;
+		public void OnGet()
+		{
 
 			_loggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
 
-			string[] filters = new[] {date, shift, startdate, enddate, vacation};
-			string[] displays = new[] {datedisplay, shiftdisplay, startdatedisplay, enddatedisplay, vacationdisplay};
+			_cancelledShifts = _cancelledShiftController.GetAllAssigned(_loggedInEmployee);
 
-			string filterShifts = _cancelledShiftController.Filter(filters, _loggedInEmployee.Id);
-			string filterVacations = _vacationController.Filter(filters, _loggedInEmployee.Id);
+			_vacations = _vacationController.ReadAllByMember(_loggedInEmployee.Id);
 
-            _cancelledShifts = _cancelledShiftController.GetAllAssignedFiltered(filterShifts, _loggedInEmployee.Id);
+			shifts = _cancelledShifts.OrderByDescending(CancelledShift => CancelledShift.Shift.Date).ToList();
 
-            _vacations = _vacationController.ReadAllByMemberFiltered(filterVacations, _loggedInEmployee.Id);
-
+			vacations = _vacations.OrderByDescending(Vacation => Vacation.StartDate).ToList();
 		}
 
-		public IActionResult OnPostApplyFilters(string filter)
-		{ 
+		public IActionResult OnPost()
+		{
+			_loggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
+
+			_cancelledShifts = _cancelledShiftController.GetAllAssigned(_loggedInEmployee);
+
+			_vacations = _vacationController.ReadAllByMember(_loggedInEmployee.Id);
+
+
+
+			if (ShiftFilters[0] == "Ascending")
+			{
+				_cancelledShifts = _cancelledShifts.OrderBy(CancelledShift => CancelledShift.Shift.Date).ToArray();
+
+				if (ShiftFilters[1] == "Sent")
+				{
+					foreach (var shift in _cancelledShifts)
+					{
+						if (shift.GetStatus() == "Sent")
+						{
+							shifts.Add(shift);
+						}
+					}
+				}
+				else if (ShiftFilters[1] == "Viewed")
+				{
+					foreach (var shift in _cancelledShifts)
+					{
+						if (shift.GetStatus() == "Viewed")
+						{
+							shifts.Add(shift);
+						}
+					}
+				}
+				else
+				{
+					shifts = _cancelledShifts.ToList();
+				}
+			}
+			else if (ShiftFilters[0] == "Descending")
+			{
+				_cancelledShifts = _cancelledShifts.OrderByDescending(CancelledShift => CancelledShift.Shift.Date).ToArray();
+
+				if (ShiftFilters[1] == "Sent")
+				{
+					foreach (var shift in _cancelledShifts)
+					{
+						if (shift.GetStatus() == "Sent")
+						{
+							shifts.Add(shift);
+						}
+					}
+				}
+				else if (ShiftFilters[1] == "Viewed")
+				{
+					foreach (var shift in _cancelledShifts)
+					{
+						if (shift.GetStatus() == "Viewed")
+						{
+							shifts.Add(shift);
+						}
+					}
+				}
+				else
+				{
+					shifts = _cancelledShifts.ToList();
+				}
+			}
+
+			if (VacationFilters[0] == "StartAscending")
+			{
+				_vacations = _vacations.OrderBy(Vacation => Vacation.StartDate).ToArray();
+
+				if (VacationFilters[1] == "Approved")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Approved == true)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else if (VacationFilters[1] == "Pending")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Pending == true)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else if (VacationFilters[1] == "Rejected")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Approved == false && vacation.Pending == false)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else
+				{
+					vacations = _vacations.ToList();
+				}
+
+
+			}
+			else if (VacationFilters[0] == "StartDescending")
+			{
+				_vacations = _vacations.OrderByDescending(Vacation => Vacation.StartDate).ToArray();
+
+				if (VacationFilters[1] == "Approved")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Approved == true)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else if (VacationFilters[1] == "Pending")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Pending == true)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else if (VacationFilters[1] == "Rejected")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Approved == false && vacation.Pending == false)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else
+				{
+					vacations = _vacations.ToList();
+				}
+			}
+			else if (VacationFilters[0] == "EndAscending")
+			{
+				_vacations = _vacations.OrderBy(Vacation => Vacation.EndDate).ToArray();
+
+				if (VacationFilters[1] == "Approved")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Approved == true)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else if (VacationFilters[1] == "Pending")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Pending == true)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else if (VacationFilters[1] == "Rejected")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Approved == false && vacation.Pending == false)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else
+				{
+					vacations = _vacations.ToList();
+				}
+			}
+			else if (VacationFilters[0] == "EndDescending")
+			{
+				_vacations = _vacations.OrderByDescending(Vacation => Vacation.EndDate).ToArray();
+
+				if (VacationFilters[1] == "Approved")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Approved == true)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else if (VacationFilters[1] == "Pending")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Pending == true)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else if (VacationFilters[1] == "Rejected")
+				{
+					foreach (var vacation in _vacations)
+					{
+						if (vacation.Approved == false && vacation.Pending == false)
+						{
+							vacations.Add(vacation);
+						}
+					}
+				}
+				else
+				{
+					vacations = _vacations.ToList();
+				}
+			}
+			return Page();
+		}
+
+
+		public IActionResult OnPostFilter(string filter)
+		{
 			switch (filter)
 			{
-				case "Date Ascending":
+				case "Ascending":
 					{
-						date = filter;
-						DateDisplay = "Date Descending";
-						datedisplay = DateDisplay;
+						ShiftFilters[0] = filter;
 						break;
 					}
-				case "Date Descending":
+				case "Descending":
 					{
-						date = filter;
-						DateDisplay = "Date Ascending";
-						datedisplay = DateDisplay;
-						break;
-					}
-				case "Start Date Ascending":
-					{
-						startdate = filter;
-						StartDateDisplay = "Start Date Descending";
-						startdatedisplay = StartDateDisplay;
-						EndDateDisplay = "End Date Descending";
-						enddatedisplay = EndDateDisplay;
-						enddate = "End Date Ascending";
-						break;
-					}
-				case "Start Date Descending":
-					{	
-						startdate = filter;
-						StartDateDisplay = "Start Date Ascending";
-						startdatedisplay = StartDateDisplay;
-						EndDateDisplay = "End Date Descending";
-						enddatedisplay = EndDateDisplay;
-						enddate = "End Date Ascending";
-						break;
-					}
-				case "End Date Ascending":
-					{
-						enddate = filter;
-						StartDateDisplay = "Start Date Descending";
-						startdatedisplay = StartDateDisplay;
-						EndDateDisplay = "End Date Descending";
-						enddatedisplay = EndDateDisplay;
-						startdate = "Start Date Ascending";
-						break;
-					}
-				case "End Date Descending":
-					{
-						enddate = filter;
-						StartDateDisplay = "Start Date Descending";
-						startdatedisplay = StartDateDisplay;
-						EndDateDisplay = "End Date Ascending";
-						enddatedisplay = EndDateDisplay;
-						startdate = "Start Date Ascending";
-						break;
-					}
-				case "Viewed":
-					{
-						shift = filter;
-						ShiftDisplay = "Viewed";
-						shiftdisplay = ShiftDisplay;
+						ShiftFilters[0] = filter;
 						break;
 					}
 				case "Sent":
 					{
-						shift = filter;
-						ShiftDisplay = "Sent";
-						shiftdisplay = ShiftDisplay;
+						ShiftFilters[1] = filter;
 						break;
 					}
-				case "All Shifts":
+				case "Viewed":
 					{
-						shift = filter;
-						ShiftDisplay = "All Shifts";
-						shiftdisplay = ShiftDisplay;
+						ShiftFilters[1] = filter;
 						break;
 					}
-				case "Pending":
+				case "AllShifts":
 					{
-						vacation = filter;
-						VacationDisplay = "Pending";
-						vacationdisplay = VacationDisplay;
+						ShiftFilters[1] = filter;
+						break;
+					}
+				case "ClearShifts":
+					{
+						ShiftFilters[0] = "Descending";
+						ShiftFilters[1] = "AllShifts";
+						break;
+					}
+				case "StartAscending":
+					{
+						VacationFilters[0] = filter;
+						break;
+					}
+				case "StartDescending":
+					{
+						VacationFilters[0] = filter;
+						break;
+					}
+				case "EndAscending":
+					{
+						VacationFilters[0] = filter;
+						break;
+					}
+				case "EndDescending":
+					{
+						VacationFilters[0] = filter;
 						break;
 					}
 				case "Approved":
 					{
-						vacation = filter;
-						VacationDisplay = "Approved";
-						vacationdisplay = VacationDisplay;
+						VacationFilters[1] = filter;
+						break;
+					}
+				case "Pending":
+					{
+						VacationFilters[1] = filter;
 						break;
 					}
 				case "Rejected":
 					{
-						vacation = filter;
-						VacationDisplay = "Rejected";
-						vacationdisplay = VacationDisplay;
+						VacationFilters[1] = filter;
 						break;
 					}
-				case "All Vacations":
+				case "AllVacations":
 					{
-						vacation = filter;
-						VacationDisplay = "All Vacations";
-						vacationdisplay = VacationDisplay;
+						VacationFilters[1] = filter;
+						break;
+					}
+				case "ClearVacations":
+					{
+						VacationFilters[0] = "StartDescending";
+						VacationFilters[1] = "AllVacations";
 						break;
 					}
 			}
-
 			return OnPost();
 		}
-
-		public IActionResult OnPostClearFilters(int id)
-		{
-			if (id == 0) 
-			{
-				date = AllFilters[0];
-				shift = AllFilters[1];
-
-				datedisplay = AllDisplays[0];
-				shiftdisplay = AllDisplays[1];
-			}
-			else
-			{
-				startdate = AllFilters[2];
-				enddate = AllFilters[3];
-				vacation = AllFilters[4];
-
-				startdatedisplay = AllDisplays[2];
-				enddatedisplay = AllDisplays[3];
-				vacationdisplay = AllDisplays[4];
-
-			}
-
-			string[] filters = new[] { date, shift, startdate, enddate, vacation };
-
-			DateDisplay = datedisplay;
-			ShiftDisplay = shiftdisplay;
-			StartDateDisplay = startdatedisplay;
-			EndDateDisplay = enddatedisplay;
-			VacationDisplay = vacationdisplay;
-
-			_loggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
-
-			string filterShifts = _cancelledShiftController.Filter(filters, _loggedInEmployee.Id);
-			string filterVacations = _vacationController.Filter(filters, _loggedInEmployee.Id);
-
-			_cancelledShifts = _cancelledShiftController.GetAllAssignedFiltered(filterShifts, _loggedInEmployee.Id);
-
-			_vacations = _vacationController.ReadAllByMemberFiltered(filterVacations, _loggedInEmployee.Id);
-
-			return Page();
-		}
-
-        public IActionResult OnPost()
-        {
-			string[] filters = new[] { date, shift, startdate, enddate, vacation};
-
-			DateDisplay = datedisplay;
-			ShiftDisplay = shiftdisplay;
-			StartDateDisplay = startdatedisplay;
-			EndDateDisplay = enddatedisplay;
-			VacationDisplay = vacationdisplay;
-
-			_loggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
-
-			string filterShifts = _cancelledShiftController.Filter(filters, _loggedInEmployee.Id);
-			string filterVacations = _vacationController.Filter(filters, _loggedInEmployee.Id);
-
-			_cancelledShifts = _cancelledShiftController.GetAllAssignedFiltered(filterShifts, _loggedInEmployee.Id);
-
-			_vacations = _vacationController.ReadAllByMemberFiltered(filterVacations, _loggedInEmployee.Id);
-
-			return Page();
-		}
-    }
+	}
 }

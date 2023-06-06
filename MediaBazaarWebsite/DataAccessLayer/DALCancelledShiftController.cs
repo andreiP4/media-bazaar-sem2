@@ -172,52 +172,6 @@ namespace DataAccessLayer
 			}
 		}
 
-		public CancelledShift[] GetAllAssignedFiltered(string filters, int id) // is employee supposed to be for Assigned employee
-																  // or new Employee
-		{
-			try
-			{
-				List<CancelledShift> cancelledShifts = new();
-				EmployeeController _employeeController = new(new DALEmployeeController());
-				ShiftController _shiftController = new(new DALShiftController());
-
-				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-				{
-					string sql = filters;
-																																																											// for the old Employee
-
-					using (SqlCommand cmd = new SqlCommand(sql, conn))
-					{
-						cmd.Parameters.AddWithValue("@id", id);
-						conn.Open();
-						SqlDataReader dr = cmd.ExecuteReader();
-
-						while (dr.Read())
-						{
-							Shift shift = _shiftController.GetById(Convert.ToInt32(dr[1]));
-							Employee assignedEmployee = _employeeController.GetById(Convert.ToInt32(dr[2]));
-							Employee? newEmployee;
-							if (dr[3] is DBNull)
-								newEmployee = null;
-							else
-								newEmployee = _employeeController.GetById(Convert.ToInt32(dr[3]));
-
-							CancelledShift newCancelledShift = new CancelledShift(Convert.ToInt32(dr[0]), shift,
-								assignedEmployee, newEmployee, dr[4].ToString(), Convert.ToBoolean(dr[5]));
-
-							cancelledShifts.Add(newCancelledShift);
-						}
-					}
-
-				}
-				return cancelledShifts.ToArray();
-			}
-			catch (Exception ex)
-			{
-				return null;
-			}
-		}
-
 		public CancelledShift GetById(int id)
 		{
 			try
