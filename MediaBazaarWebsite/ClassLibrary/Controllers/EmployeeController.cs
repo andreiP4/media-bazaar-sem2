@@ -89,6 +89,10 @@ namespace ClassLibrary.Controllers
                 return true;
             return false;
         }
+		public Employee[] GetAvailableEmployees(DateTime date, int shiftType)
+        {
+            return _employeeDal.GetAvailableEmployees(date, shiftType);
+        }
 
-    }
+	}
 }

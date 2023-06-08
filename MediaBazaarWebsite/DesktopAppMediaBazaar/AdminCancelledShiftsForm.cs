@@ -114,10 +114,7 @@ namespace DesktopAppMediaBazaar
 					labelStatus.Text = "Sent";
 					btnMarkViewed.Visible = true;
 				}
-
-
 				labelReason.Text = _cancelledShift.Reason;
-
 			}
 		}
 
@@ -130,6 +127,25 @@ namespace DesktopAppMediaBazaar
 			else
 				MessageBox.Show("Could not change the status of the cancelled shift");
 
+		}
+
+		private void btnAssign_Click(object sender, EventArgs e)
+		{
+			int index = lbxCancelledShifts.SelectedIndex;
+			if (index != -1)
+			{
+				string[] split = lbxCancelledShifts.SelectedItem.ToString().Split(new char[] { ':' });
+				int id = Convert.ToInt32(split[0]);
+				_cancelledShift = _cancelledShiftController.GetById(id);
+
+				ChooseEmployeeByAvailability form = new ChooseEmployeeByAvailability(_loggedInEmployee, _cancelledShift);
+				this.Hide();
+				form.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("The cancelled shift was not selected!"); // maybe not needed
+			}
 		}
 	}
 }

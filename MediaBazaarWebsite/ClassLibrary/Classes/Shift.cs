@@ -31,7 +31,7 @@ namespace ClassLibrary.Classes
             IsCancelled = isCancelled;
 		}
 		public int Id { get; private set; }
-		public Employee Employee { get; private set; }
+		public Employee Employee { get; set; }
 		public DateTime Date { get; private set; }
 		public int Type { get; private set; }
 		public bool IsCancelled { get; set; }

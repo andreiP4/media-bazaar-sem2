@@ -57,6 +57,10 @@ namespace ClassLibrary.Controllers
             }
             return shifts.ToArray();
         }
+        public bool Update(Shift shift)
+        {
+            return _shiftDal.Update(shift);
+        }
 
     }
 }
