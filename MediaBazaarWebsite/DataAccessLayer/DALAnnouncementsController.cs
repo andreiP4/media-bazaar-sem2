@@ -43,7 +43,7 @@ namespace DataAccessLayer
             {
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "DELETE FROM Employee WHERE Id = @id";
+                    string sql = "DELETE FROM Announcements WHERE Id = @id";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {

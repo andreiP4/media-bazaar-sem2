@@ -28,168 +28,326 @@
         /// </summary>
         private void InitializeComponent()
         {
-			this.labelWelcome = new System.Windows.Forms.Label();
-			this.panel1 = new System.Windows.Forms.Panel();
-			this.btnHome = new System.Windows.Forms.Button();
-			this.btnCancelledShifts = new System.Windows.Forms.Button();
-			this.btnLogout = new System.Windows.Forms.Button();
-			this.btnDepartments = new System.Windows.Forms.Button();
-			this.btnEmployees = new System.Windows.Forms.Button();
-			this.btnShifts = new System.Windows.Forms.Button();
-			this.btnCreateAnnouncements = new System.Windows.Forms.Button();
-			this.button1 = new System.Windows.Forms.Button();
-			this.panel1.SuspendLayout();
-			this.SuspendLayout();
-			// 
-			// labelWelcome
-			// 
-			this.labelWelcome.AutoSize = true;
-			this.labelWelcome.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.labelWelcome.Location = new System.Drawing.Point(300, 57);
-			this.labelWelcome.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-			this.labelWelcome.Name = "labelWelcome";
-			this.labelWelcome.Size = new System.Drawing.Size(202, 32);
-			this.labelWelcome.TabIndex = 0;
-			this.labelWelcome.Text = "labelWelcome";
-			// 
-			// panel1
-			// 
-			this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.panel1.Controls.Add(this.btnHome);
-			this.panel1.Controls.Add(this.btnCancelledShifts);
-			this.panel1.Controls.Add(this.btnLogout);
-			this.panel1.Controls.Add(this.btnDepartments);
-			this.panel1.Controls.Add(this.btnEmployees);
-			this.panel1.Controls.Add(this.btnShifts);
-			this.panel1.Location = new System.Drawing.Point(0, 1);
-			this.panel1.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(221, 642);
-			this.panel1.TabIndex = 5;
-			// 
-			// btnHome
-			// 
-			this.btnHome.BackColor = System.Drawing.Color.Indigo;
-			this.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnHome.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnHome.ForeColor = System.Drawing.Color.White;
-			this.btnHome.Location = new System.Drawing.Point(-1, 38);
-			this.btnHome.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnHome.Name = "btnHome";
-			this.btnHome.Size = new System.Drawing.Size(224, 72);
-			this.btnHome.TabIndex = 19;
-			this.btnHome.Text = "Home";
-			this.btnHome.UseVisualStyleBackColor = false;
-			// 
-			// btnCancelledShifts
-			// 
-			this.btnCancelledShifts.BackColor = System.Drawing.Color.DarkOrange;
-			this.btnCancelledShifts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnCancelledShifts.Font = new System.Drawing.Font("Century Gothic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnCancelledShifts.ForeColor = System.Drawing.Color.White;
-			this.btnCancelledShifts.Location = new System.Drawing.Point(-3, 427);
-			this.btnCancelledShifts.Name = "btnCancelledShifts";
-			this.btnCancelledShifts.Size = new System.Drawing.Size(224, 75);
-			this.btnCancelledShifts.TabIndex = 15;
-			this.btnCancelledShifts.Text = "Cancelled shifts";
-			this.btnCancelledShifts.UseVisualStyleBackColor = false;
-			// 
-			// btnLogout
-			// 
-			this.btnLogout.BackColor = System.Drawing.Color.IndianRed;
-			this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnLogout.Font = new System.Drawing.Font("Century Gothic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnLogout.ForeColor = System.Drawing.Color.White;
-			this.btnLogout.Location = new System.Drawing.Point(-3, 523);
-			this.btnLogout.Name = "btnLogout";
-			this.btnLogout.Size = new System.Drawing.Size(226, 75);
-			this.btnLogout.TabIndex = 13;
-			this.btnLogout.Text = "Log out";
-			this.btnLogout.UseVisualStyleBackColor = false;
-			// 
-			// btnDepartments
-			// 
-			this.btnDepartments.BackColor = System.Drawing.Color.MediumTurquoise;
-			this.btnDepartments.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnDepartments.Font = new System.Drawing.Font("Century Gothic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnDepartments.ForeColor = System.Drawing.Color.White;
-			this.btnDepartments.Location = new System.Drawing.Point(-3, 330);
-			this.btnDepartments.Name = "btnDepartments";
-			this.btnDepartments.Size = new System.Drawing.Size(226, 75);
-			this.btnDepartments.TabIndex = 3;
-			this.btnDepartments.Text = "Departments";
-			this.btnDepartments.UseVisualStyleBackColor = false;
-			// 
-			// btnEmployees
-			// 
-			this.btnEmployees.BackColor = System.Drawing.Color.Teal;
-			this.btnEmployees.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnEmployees.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnEmployees.ForeColor = System.Drawing.Color.White;
-			this.btnEmployees.Location = new System.Drawing.Point(-3, 137);
-			this.btnEmployees.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnEmployees.Name = "btnEmployees";
-			this.btnEmployees.Size = new System.Drawing.Size(224, 72);
-			this.btnEmployees.TabIndex = 1;
-			this.btnEmployees.Text = "Employees";
-			this.btnEmployees.UseVisualStyleBackColor = false;
-			// 
-			// btnShifts
-			// 
-			this.btnShifts.BackColor = System.Drawing.Color.MediumSeaGreen;
-			this.btnShifts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnShifts.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnShifts.ForeColor = System.Drawing.Color.White;
-			this.btnShifts.Location = new System.Drawing.Point(-5, 231);
-			this.btnShifts.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnShifts.Name = "btnShifts";
-			this.btnShifts.Size = new System.Drawing.Size(226, 75);
-			this.btnShifts.TabIndex = 2;
-			this.btnShifts.Text = "Shifts";
-			this.btnShifts.UseVisualStyleBackColor = false;
-			// 
-			// btnCreateAnnouncements
-			// 
-			this.btnCreateAnnouncements.BackColor = System.Drawing.Color.Blue;
-			this.btnCreateAnnouncements.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.btnCreateAnnouncements.Font = new System.Drawing.Font("Century Gothic", 13.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.btnCreateAnnouncements.ForeColor = System.Drawing.Color.White;
-			this.btnCreateAnnouncements.Location = new System.Drawing.Point(611, 530);
-			this.btnCreateAnnouncements.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.btnCreateAnnouncements.Name = "btnCreateAnnouncements";
-			this.btnCreateAnnouncements.Size = new System.Drawing.Size(256, 41);
-			this.btnCreateAnnouncements.TabIndex = 20;
-			this.btnCreateAnnouncements.Text = "Create Announcements";
-			this.btnCreateAnnouncements.UseVisualStyleBackColor = false;
-			// 
-			// button1
-			// 
-			this.button1.Location = new System.Drawing.Point(328, 400);
-			this.button1.Name = "button1";
-			this.button1.Size = new System.Drawing.Size(75, 23);
-			this.button1.TabIndex = 21;
-			this.button1.Text = "button1";
-			this.button1.UseVisualStyleBackColor = true;
-			this.button1.Click += new System.EventHandler(this.button1_Click);
-			// 
-			// AdminLandingForm
-			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(1213, 626);
-			this.Controls.Add(this.button1);
-			this.Controls.Add(this.btnCreateAnnouncements);
-			this.Controls.Add(this.panel1);
-			this.Controls.Add(this.labelWelcome);
-			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
-			this.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-			this.Name = "AdminLandingForm";
-			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-			this.Text = "AdminLandingPage";
-			this.panel1.ResumeLayout(false);
-			this.ResumeLayout(false);
-			this.PerformLayout();
-
+            labelWelcome = new Label();
+            panel1 = new Panel();
+            btnHome = new Button();
+            btnCancelledShifts = new Button();
+            btnLogout = new Button();
+            btnDepartments = new Button();
+            btnEmployees = new Button();
+            btnShifts = new Button();
+            btnEdit = new Button();
+            lbAnnouncements = new ListBox();
+            lblTitle = new Label();
+            lblDetails = new Label();
+            lblStart = new Label();
+            lblEndDate = new Label();
+            btnDelete = new Button();
+            btnCreate = new Button();
+            tbTitle = new TextBox();
+            tbDetails = new TextBox();
+            btnSubmit = new Button();
+            dateTimePicker1 = new DateTimePicker();
+            dateTimePicker2 = new DateTimePicker();
+            panel1.SuspendLayout();
+            SuspendLayout();
+            // 
+            // labelWelcome
+            // 
+            labelWelcome.AutoSize = true;
+            labelWelcome.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
+            labelWelcome.Location = new Point(343, 76);
+            labelWelcome.Margin = new Padding(2, 0, 2, 0);
+            labelWelcome.Name = "labelWelcome";
+            labelWelcome.Size = new Size(244, 39);
+            labelWelcome.TabIndex = 0;
+            labelWelcome.Text = "labelWelcome";
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.FromArgb(64, 64, 64);
+            panel1.Controls.Add(btnHome);
+            panel1.Controls.Add(btnCancelledShifts);
+            panel1.Controls.Add(btnLogout);
+            panel1.Controls.Add(btnDepartments);
+            panel1.Controls.Add(btnEmployees);
+            panel1.Controls.Add(btnShifts);
+            panel1.Location = new Point(0, 1);
+            panel1.Margin = new Padding(2, 1, 2, 1);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(253, 856);
+            panel1.TabIndex = 5;
+            // 
+            // btnHome
+            // 
+            btnHome.BackColor = Color.Indigo;
+            btnHome.FlatStyle = FlatStyle.Flat;
+            btnHome.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+            btnHome.ForeColor = Color.White;
+            btnHome.Location = new Point(-1, 51);
+            btnHome.Margin = new Padding(2, 1, 2, 1);
+            btnHome.Name = "btnHome";
+            btnHome.Size = new Size(256, 96);
+            btnHome.TabIndex = 19;
+            btnHome.Text = "Home";
+            btnHome.UseVisualStyleBackColor = false;
+            btnHome.Click += btnHome_Click;
+            // 
+            // btnCancelledShifts
+            // 
+            btnCancelledShifts.BackColor = Color.DarkOrange;
+            btnCancelledShifts.FlatStyle = FlatStyle.Flat;
+            btnCancelledShifts.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
+            btnCancelledShifts.ForeColor = Color.White;
+            btnCancelledShifts.Location = new Point(-3, 569);
+            btnCancelledShifts.Margin = new Padding(3, 4, 3, 4);
+            btnCancelledShifts.Name = "btnCancelledShifts";
+            btnCancelledShifts.Size = new Size(256, 100);
+            btnCancelledShifts.TabIndex = 15;
+            btnCancelledShifts.Text = "Cancelled shifts";
+            btnCancelledShifts.UseVisualStyleBackColor = false;
+            btnCancelledShifts.Click += btnCancelledShifts_Click;
+            // 
+            // btnLogout
+            // 
+            btnLogout.BackColor = Color.IndianRed;
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Location = new Point(-3, 697);
+            btnLogout.Margin = new Padding(3, 4, 3, 4);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Size = new Size(258, 100);
+            btnLogout.TabIndex = 13;
+            btnLogout.Text = "Log out";
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
+            // 
+            // btnDepartments
+            // 
+            btnDepartments.BackColor = Color.MediumTurquoise;
+            btnDepartments.FlatStyle = FlatStyle.Flat;
+            btnDepartments.Font = new Font("Century Gothic", 12.75F, FontStyle.Regular, GraphicsUnit.Point);
+            btnDepartments.ForeColor = Color.White;
+            btnDepartments.Location = new Point(-3, 440);
+            btnDepartments.Margin = new Padding(3, 4, 3, 4);
+            btnDepartments.Name = "btnDepartments";
+            btnDepartments.Size = new Size(258, 100);
+            btnDepartments.TabIndex = 3;
+            btnDepartments.Text = "Departments";
+            btnDepartments.UseVisualStyleBackColor = false;
+            btnDepartments.Click += btnDepartments_Click;
+            // 
+            // btnEmployees
+            // 
+            btnEmployees.BackColor = Color.Teal;
+            btnEmployees.FlatStyle = FlatStyle.Flat;
+            btnEmployees.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+            btnEmployees.ForeColor = Color.White;
+            btnEmployees.Location = new Point(-3, 183);
+            btnEmployees.Margin = new Padding(2, 1, 2, 1);
+            btnEmployees.Name = "btnEmployees";
+            btnEmployees.Size = new Size(256, 96);
+            btnEmployees.TabIndex = 1;
+            btnEmployees.Text = "Employees";
+            btnEmployees.UseVisualStyleBackColor = false;
+            btnEmployees.Click += btnEmployees_Click;
+            // 
+            // btnShifts
+            // 
+            btnShifts.BackColor = Color.MediumSeaGreen;
+            btnShifts.FlatStyle = FlatStyle.Flat;
+            btnShifts.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+            btnShifts.ForeColor = Color.White;
+            btnShifts.Location = new Point(-6, 308);
+            btnShifts.Margin = new Padding(2, 1, 2, 1);
+            btnShifts.Name = "btnShifts";
+            btnShifts.Size = new Size(258, 100);
+            btnShifts.TabIndex = 2;
+            btnShifts.Text = "Shifts";
+            btnShifts.UseVisualStyleBackColor = false;
+            btnShifts.Click += btnShifts_Click;
+            // 
+            // btnEdit
+            // 
+            btnEdit.BackColor = Color.Blue;
+            btnEdit.FlatStyle = FlatStyle.Flat;
+            btnEdit.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+            btnEdit.ForeColor = Color.White;
+            btnEdit.Location = new Point(418, 659);
+            btnEdit.Margin = new Padding(2, 1, 2, 1);
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(169, 55);
+            btnEdit.TabIndex = 20;
+            btnEdit.Text = "Edit";
+            btnEdit.UseVisualStyleBackColor = false;
+            btnEdit.Click += btnEdit_Click;
+            // 
+            // lbAnnouncements
+            // 
+            lbAnnouncements.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
+            lbAnnouncements.FormattingEnabled = true;
+            lbAnnouncements.ItemHeight = 39;
+            lbAnnouncements.Location = new Point(343, 166);
+            lbAnnouncements.Name = "lbAnnouncements";
+            lbAnnouncements.Size = new Size(524, 472);
+            lbAnnouncements.TabIndex = 21;
+            lbAnnouncements.SelectedIndexChanged += listBox1_SelectedIndexChanged;
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
+            lblTitle.Location = new Point(946, 166);
+            lblTitle.Margin = new Padding(2, 0, 2, 0);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(83, 39);
+            lblTitle.TabIndex = 22;
+            lblTitle.Text = "Title:";
+            lblTitle.Visible = false;
+            // 
+            // lblDetails
+            // 
+            lblDetails.AutoSize = true;
+            lblDetails.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
+            lblDetails.Location = new Point(932, 217);
+            lblDetails.Margin = new Padding(2, 0, 2, 0);
+            lblDetails.Name = "lblDetails";
+            lblDetails.Size = new Size(128, 39);
+            lblDetails.TabIndex = 23;
+            lblDetails.Text = "Details:";
+            lblDetails.Visible = false;
+            // 
+            // lblStart
+            // 
+            lblStart.AutoSize = true;
+            lblStart.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
+            lblStart.Location = new Point(880, 277);
+            lblStart.Margin = new Padding(2, 0, 2, 0);
+            lblStart.Name = "lblStart";
+            lblStart.Size = new Size(180, 39);
+            lblStart.TabIndex = 24;
+            lblStart.Text = "Start Date:";
+            lblStart.Visible = false;
+            // 
+            // lblEndDate
+            // 
+            lblEndDate.AutoSize = true;
+            lblEndDate.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
+            lblEndDate.Location = new Point(889, 335);
+            lblEndDate.Margin = new Padding(2, 0, 2, 0);
+            lblEndDate.Name = "lblEndDate";
+            lblEndDate.Size = new Size(171, 39);
+            lblEndDate.TabIndex = 25;
+            lblEndDate.Text = "End Date:";
+            lblEndDate.Visible = false;
+            // 
+            // btnDelete
+            // 
+            btnDelete.BackColor = Color.Red;
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+            btnDelete.ForeColor = Color.White;
+            btnDelete.Location = new Point(615, 659);
+            btnDelete.Margin = new Padding(2, 1, 2, 1);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(169, 55);
+            btnDelete.TabIndex = 26;
+            btnDelete.Text = "Delete";
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
+            // 
+            // btnCreate
+            // 
+            btnCreate.BackColor = Color.DarkSlateGray;
+            btnCreate.FlatStyle = FlatStyle.Flat;
+            btnCreate.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+            btnCreate.ForeColor = Color.White;
+            btnCreate.Location = new Point(418, 726);
+            btnCreate.Margin = new Padding(2, 1, 2, 1);
+            btnCreate.Name = "btnCreate";
+            btnCreate.Size = new Size(366, 42);
+            btnCreate.TabIndex = 27;
+            btnCreate.Text = "Create Announcement";
+            btnCreate.UseVisualStyleBackColor = false;
+            btnCreate.Click += btnCreate_Click;
+            // 
+            // tbTitle
+            // 
+            tbTitle.Location = new Point(1075, 178);
+            tbTitle.Name = "tbTitle";
+            tbTitle.Size = new Size(250, 27);
+            tbTitle.TabIndex = 28;
+            tbTitle.Visible = false;
+            // 
+            // tbDetails
+            // 
+            tbDetails.Location = new Point(1075, 229);
+            tbDetails.Name = "tbDetails";
+            tbDetails.Size = new Size(250, 27);
+            tbDetails.TabIndex = 29;
+            tbDetails.Visible = false;
+            // 
+            // btnSubmit
+            // 
+            btnSubmit.BackColor = Color.Blue;
+            btnSubmit.FlatStyle = FlatStyle.Flat;
+            btnSubmit.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+            btnSubmit.ForeColor = Color.White;
+            btnSubmit.Location = new Point(1046, 583);
+            btnSubmit.Margin = new Padding(2, 1, 2, 1);
+            btnSubmit.Name = "btnSubmit";
+            btnSubmit.Size = new Size(169, 55);
+            btnSubmit.TabIndex = 32;
+            btnSubmit.Text = "Submit";
+            btnSubmit.UseVisualStyleBackColor = false;
+            btnSubmit.Visible = false;
+            btnSubmit.Click += btnSubmit_Click;
+            // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(1075, 289);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(250, 27);
+            dateTimePicker1.TabIndex = 33;
+            dateTimePicker1.Visible = false;
+            // 
+            // dateTimePicker2
+            // 
+            dateTimePicker2.Location = new Point(1075, 347);
+            dateTimePicker2.Name = "dateTimePicker2";
+            dateTimePicker2.Size = new Size(250, 27);
+            dateTimePicker2.TabIndex = 34;
+            dateTimePicker2.Visible = false;
+            // 
+            // AdminLandingForm
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1386, 835);
+            Controls.Add(dateTimePicker2);
+            Controls.Add(dateTimePicker1);
+            Controls.Add(btnSubmit);
+            Controls.Add(tbDetails);
+            Controls.Add(tbTitle);
+            Controls.Add(btnCreate);
+            Controls.Add(btnDelete);
+            Controls.Add(lblEndDate);
+            Controls.Add(lblStart);
+            Controls.Add(lblDetails);
+            Controls.Add(lblTitle);
+            Controls.Add(lbAnnouncements);
+            Controls.Add(btnEdit);
+            Controls.Add(panel1);
+            Controls.Add(labelWelcome);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            Margin = new Padding(2, 1, 2, 1);
+            Name = "AdminLandingForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "AdminLandingPage";
+            panel1.ResumeLayout(false);
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -202,7 +360,18 @@
         private Button btnShifts;
         private Button btnCancelledShifts;
         private Button btnHome;
-        private Button btnCreateAnnouncements;
-		private Button button1;
-	}
+        private Button btnEdit;
+        private ListBox lbAnnouncements;
+        private Label lblTitle;
+        private Label lblDetails;
+        private Label lblStart;
+        private Label lblEndDate;
+        private Button btnDelete;
+        private Button btnCreate;
+        private TextBox tbTitle;
+        private TextBox tbDetails;
+        private Button btnSubmit;
+        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dateTimePicker2;
+    }
 }
