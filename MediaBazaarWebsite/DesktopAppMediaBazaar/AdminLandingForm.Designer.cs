@@ -44,6 +44,11 @@
             lblEndDate = new Label();
             btnDelete = new Button();
             btnCreate = new Button();
+            tbTitle = new TextBox();
+            tbDetails = new TextBox();
+            btnSubmit = new Button();
+            dateTimePicker1 = new DateTimePicker();
+            dateTimePicker2 = new DateTimePicker();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -176,6 +181,7 @@
             btnEdit.TabIndex = 20;
             btnEdit.Text = "Edit";
             btnEdit.UseVisualStyleBackColor = false;
+            btnEdit.Click += btnEdit_Click;
             // 
             // lbAnnouncements
             // 
@@ -192,7 +198,7 @@
             // 
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
-            lblTitle.Location = new Point(889, 166);
+            lblTitle.Location = new Point(946, 166);
             lblTitle.Margin = new Padding(2, 0, 2, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(83, 39);
@@ -204,7 +210,7 @@
             // 
             lblDetails.AutoSize = true;
             lblDetails.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
-            lblDetails.Location = new Point(889, 224);
+            lblDetails.Location = new Point(932, 217);
             lblDetails.Margin = new Padding(2, 0, 2, 0);
             lblDetails.Name = "lblDetails";
             lblDetails.Size = new Size(128, 39);
@@ -216,7 +222,7 @@
             // 
             lblStart.AutoSize = true;
             lblStart.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
-            lblStart.Location = new Point(889, 282);
+            lblStart.Location = new Point(880, 277);
             lblStart.Margin = new Padding(2, 0, 2, 0);
             lblStart.Name = "lblStart";
             lblStart.Size = new Size(180, 39);
@@ -266,11 +272,64 @@
             btnCreate.UseVisualStyleBackColor = false;
             btnCreate.Click += btnCreate_Click;
             // 
+            // tbTitle
+            // 
+            tbTitle.Location = new Point(1075, 178);
+            tbTitle.Name = "tbTitle";
+            tbTitle.Size = new Size(250, 27);
+            tbTitle.TabIndex = 28;
+            tbTitle.Visible = false;
+            // 
+            // tbDetails
+            // 
+            tbDetails.Location = new Point(1075, 229);
+            tbDetails.Name = "tbDetails";
+            tbDetails.Size = new Size(250, 27);
+            tbDetails.TabIndex = 29;
+            tbDetails.Visible = false;
+            // 
+            // btnSubmit
+            // 
+            btnSubmit.BackColor = Color.Blue;
+            btnSubmit.FlatStyle = FlatStyle.Flat;
+            btnSubmit.Font = new Font("Century Gothic", 13.125F, FontStyle.Regular, GraphicsUnit.Point);
+            btnSubmit.ForeColor = Color.White;
+            btnSubmit.Location = new Point(1046, 583);
+            btnSubmit.Margin = new Padding(2, 1, 2, 1);
+            btnSubmit.Name = "btnSubmit";
+            btnSubmit.Size = new Size(169, 55);
+            btnSubmit.TabIndex = 32;
+            btnSubmit.Text = "Submit";
+            btnSubmit.UseVisualStyleBackColor = false;
+            btnSubmit.Visible = false;
+            btnSubmit.Click += btnSubmit_Click;
+            // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(1075, 289);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(250, 27);
+            dateTimePicker1.TabIndex = 33;
+            dateTimePicker1.Visible = false;
+            // 
+            // dateTimePicker2
+            // 
+            dateTimePicker2.Location = new Point(1075, 347);
+            dateTimePicker2.Name = "dateTimePicker2";
+            dateTimePicker2.Size = new Size(250, 27);
+            dateTimePicker2.TabIndex = 34;
+            dateTimePicker2.Visible = false;
+            // 
             // AdminLandingForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1386, 835);
+            Controls.Add(dateTimePicker2);
+            Controls.Add(dateTimePicker1);
+            Controls.Add(btnSubmit);
+            Controls.Add(tbDetails);
+            Controls.Add(tbTitle);
             Controls.Add(btnCreate);
             Controls.Add(btnDelete);
             Controls.Add(lblEndDate);
@@ -309,5 +368,10 @@
         private Label lblEndDate;
         private Button btnDelete;
         private Button btnCreate;
+        private TextBox tbTitle;
+        private TextBox tbDetails;
+        private Button btnSubmit;
+        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dateTimePicker2;
     }
 }

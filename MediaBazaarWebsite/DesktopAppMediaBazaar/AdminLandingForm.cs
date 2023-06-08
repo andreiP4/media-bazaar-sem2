@@ -86,18 +86,16 @@ namespace DesktopAppMediaBazaar
         }
 
 
-
+        private int selectedAnnouncementId = -1;
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            labelWelcome.Visible = false;
-            lblTitle.Visible = false;
-            lblDetails.Visible = false;
-            lblStart.Visible = false;
-            lblEndDate.Visible = false;
-            btnEdit.Visible = false;
-            btnDelete.Visible = false;
-            int id = lbAnnouncements.SelectedIndex;
-            if (id != -1)
+            tbTitle.Hide();
+            tbDetails.Hide();
+            dateTimePicker1.Hide();
+            dateTimePicker2.Hide();
+            
+            int index = lbAnnouncements.SelectedIndex;
+            if (index != -1)
             {
                 string[] split = lbAnnouncements.SelectedItem.ToString().Split(new char[] { ':' });
                 int announcementId = Convert.ToInt32(split[0]);
@@ -107,12 +105,14 @@ namespace DesktopAppMediaBazaar
                 lblStart.Text = "Start Date: " + _announcements.StartDate.ToString();
                 lblEndDate.Text = "End Date: " + _announcements.EndDate.ToString();
 
-                lblTitle.Visible = true;
-                lblDetails.Visible = true;
-                lblStart.Visible = true;
-                lblEndDate.Visible = true;
-                btnEdit.Visible = true;
-                btnDelete.Visible = true;
+                lblTitle.Show();
+                lblDetails.Show();
+                lblStart.Show();
+                lblEndDate.Show();
+                btnEdit.Show();
+                btnDelete.Show();
+
+                selectedAnnouncementId = announcementId; // Update the selected announcement ID
             }
             else
             {
@@ -122,7 +122,23 @@ namespace DesktopAppMediaBazaar
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-
+            string[] split = lbAnnouncements.SelectedItem.ToString().Split(new char[] { ':' });
+            int announcementId = Convert.ToInt32(split[0]);
+            Announcements announcements = AnnouncementsController.GetById(announcementId);
+            if (AnnouncementsController.DeleteAnnouncement(announcements))
+            {
+                MessageBox.Show("Announcement deleted");
+                foreach (Announcements announcements in AnnouncementsController.GetAll())
+                {
+                    lbAnnouncements.Items.Add(announcements.ToString());
+                }
+                return;
+            }
+            else
+            {
+                MessageBox.Show("Error deleting announcement");
+                return;
+            }
         }
 
         private void btnCreate_Click(object sender, EventArgs e)
@@ -131,6 +147,60 @@ namespace DesktopAppMediaBazaar
             this.Hide();
             form.ShowDialog();
             this.Close();
+        }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (selectedAnnouncementId != -1)
+            {
+                lblTitle.Show();
+                lblTitle.Text = "Title: ";
+                lblDetails.Show();
+                lblDetails.Text = "Details: ";
+                lblStart.Show();
+                lblStart.Text = "Start Date: ";
+                lblEndDate.Show();
+                lblEndDate.Text = "End Date: ";
+
+                btnEdit.Show();
+                btnDelete.Show();
+                tbTitle.Show();
+                tbDetails.Show();
+                dateTimePicker1.Show();
+                dateTimePicker2.Show();
+                btnSubmit.Show();
+
+            }
+            else
+            {
+                MessageBox.Show("Please select an item from the list!");
+            }
+
+        }
+
+        private void btnSubmit_Click(object sender, EventArgs e)
+        {
+            string[] split = lbAnnouncements.SelectedItem.ToString().Split(new char[] { ':' });
+            int announcementId = Convert.ToInt32(split[0]);
+            Announcements announcements = AnnouncementsController.GetById(announcementId);
+            if (announcements.StartDate < DateOnly.FromDateTime(DateTime.Today) || announcements.EndDate < DateOnly.FromDateTime(DateTime.Today))
+            {
+                MessageBox.Show("Cannot edit announcement in the past");
+                return;
+            }
+            else
+            {
+                if (AnnouncementsController.UpdateAnnouncement(announcements))
+                {
+                    MessageBox.Show("Announcement created");
+                    return;
+                }
+                else
+                {
+                    MessageBox.Show("Error creating announcement");
+                    return;
+                }
+            }
         }
     }
 }
