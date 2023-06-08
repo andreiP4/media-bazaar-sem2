@@ -8,35 +8,22 @@
 <h1>Welcome, @Model._loggedInEmployee.Username !</h1>
 
 <h2 class="mt-3 mb-2">Announcements:</h2>
+
 <div class="row">
-	<div class="col">
-		<div class="card">
-			<div class="card-body">
-				<h4 class="card-title">A shift on Monday morning</h4>
-				<p class="card-text">One of the employees cancelled their Morning shift on 15.05.2023. We are looking for a replacement. There will be a monetary bonus for the person who takes the shift!</p>
-				<a href="#" class="btn btn-primary">Sign up</a>
+	@{
+		foreach (Announcements a in Model._announcements)
+		{
+			<div class="col">
+				<div class="card">
+					<div class="card-body">
+						<h4 class="card-title">@a.Title</h4>
+						<p class="card-text">@a.Details</p>
+						<a href="#" class="btn btn-primary">Sign up</a>
+					</div>
+				</div>
 			</div>
-		</div>
-	</div>
-	<div class="col">
-		<div class="card">
-			<div class="card-body">
-				<h4 class="card-title">Restock on Sunday</h4>
-				<p class="card-text">There will be a restock happening on Sunday, 14.05.2023 at 16:00. Employees who are working that shift should be ready to unpack it.</p>
-			</div>
-		</div>
-	</div>
-	<div class="col">
-		<div class="card">
-			<div class="card-body">
-				<h4 class="card-title">King's Day evening shift ends at 12:00</h4>
-				<p class="card-text">Due to the King's Day Celebration the evening shift will be extended to end at midnight. There will be a monetary bonus for people taking the evening shift due to the extended shift time and increased number of customers</p>
-				<a href="#" class="btn btn-primary">Details</a>
-			</div>
-		</div>
-	</div>
-
-
+		}
+	}
 </div>
 
 <h2 class="mt-3">Shifts:</h2>

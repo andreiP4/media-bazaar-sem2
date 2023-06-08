@@ -28,8 +28,14 @@ namespace ClassLibrary.Controllers
             return _announcementController.Update(announcements);
         }
         public Announcements[] GetAll()
-        { return _announcementController.GetAll(); }
-        public Announcements GetById(int id)
+        { 
+            return _announcementController.GetAll(); 
+        }
+		public Announcements[] GetAllCurrent()
+        {
+            return _announcementController.GetAllCurrent();
+        }
+		public Announcements GetById(int id)
         {
             foreach (Announcements announcement in GetAll())
             {

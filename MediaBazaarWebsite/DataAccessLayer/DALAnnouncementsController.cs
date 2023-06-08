@@ -1,6 +1,5 @@
 ﻿using ClassLibrary.Classes;
 using System.Data.SqlClient;
-using ClassLibrary.Classes;
 using ClassLibrary.Interfaces;
 using ClassLibrary.Controllers;
 using DataAccessLayer;
@@ -77,18 +76,16 @@ namespace DataAccessLayer
                     SqlDataReader reader = cmd.ExecuteReader();
                     while (reader.Read())
                     {
-                        DateTime startDate = reader.GetDateTime("StartDate");
-                        DateTime endDate = reader.GetDateTime("EndDate");
-                        DateOnly startDateOnly = new DateOnly(startDate.Year, startDate.Month, startDate.Day);
-                        DateOnly endDateOnly = new DateOnly(endDate.Year, endDate.Month, endDate.Day);
+						DateOnly startDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[3]));
+						DateOnly endDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[4]));
 
-                        announcements.Add(new Announcements
+						announcements.Add(new Announcements
                         {
                             Id = reader.GetInt32("Id"),
                             Details = reader.GetString("Details"),
                             Title = reader.GetString("Title"),
-                            StartDate = startDateOnly,
-                            EndDate = endDateOnly
+                            StartDate = startDate,
+                            EndDate = endDate
                         });
                     }
                 }
@@ -116,19 +113,18 @@ namespace DataAccessLayer
                         SqlDataReader reader = cmd.ExecuteReader();
                         if(reader.Read())
                         {
-                            DateTime startDate = reader.GetDateTime("StartDate");
-                            DateTime endDate = reader.GetDateTime("EndDate");
-                            DateOnly startDateOnly = new DateOnly(startDate.Year, startDate.Month, startDate.Day);
-                            DateOnly endDateOnly = new DateOnly(endDate.Year, endDate.Month, endDate.Day);
-                            announcements = new Announcements
-                            {
-                                Id=reader.GetInt32("Id"),
-                                Details = reader.GetString("Details"),
-                                Title = reader.GetString("Title"),
-                                StartDate = startDateOnly,
-                                EndDate = endDateOnly
-                            };
-                        }
+							DateOnly startDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[3]));
+							DateOnly endDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[4]));
+
+							announcements = (new Announcements
+							{
+								Id = reader.GetInt32("Id"),
+								Details = reader.GetString("Details"),
+								Title = reader.GetString("Title"),
+								StartDate = startDate,
+								EndDate = endDate
+							});
+						}
                     }
                 }
                 return announcements;
@@ -150,8 +146,8 @@ namespace DataAccessLayer
                     cmd.Parameters.AddWithValue("@id", announcements.Id);
                     cmd.Parameters.AddWithValue("@details",announcements.Details);
                     cmd.Parameters.AddWithValue("@title",announcements.Title);
-                    cmd.Parameters.AddWithValue("@startdate",announcements.StartDate);
-                    cmd.Parameters.AddWithValue("@enddate",announcements.EndDate);
+                    cmd.Parameters.AddWithValue("@startdate",announcements.StartDate.ToDateTime(TimeOnly.MinValue));
+                    cmd.Parameters.AddWithValue("@enddate",announcements.EndDate.ToDateTime(TimeOnly.MinValue));
                     conn.Open();
                     int result = cmd.ExecuteNonQuery();
                     if(result < 0)
@@ -167,6 +163,42 @@ namespace DataAccessLayer
                 return false;
             }
         }
+
+        public Announcements[] GetAllCurrent()
+        {
+			try
+			{
+				List<Announcements> announcements = new();
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				string sql = "SELECT * FROM Announcements WHERE StartDate <= @daysBefore AND EndDate >= @today";
+				using (SqlCommand cmd = new SqlCommand(sql, conn))
+				{
+                    cmd.Parameters.AddWithValue("@daysBefore", DateTime.Now.AddDays(3));
+                    cmd.Parameters.AddWithValue("@today", DateTime.Now);
+					conn.Open();
+					SqlDataReader reader = cmd.ExecuteReader();
+					while (reader.Read())
+					{
+						DateOnly startDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[3]));
+						DateOnly endDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[4]));
+
+						announcements.Add(new Announcements
+						{
+							Id = reader.GetInt32("Id"),
+							Details = reader.GetString("Details"),
+							Title = reader.GetString("Title"),
+							StartDate = startDate,
+							EndDate = endDate
+						});
+					}
+				}
+				return announcements.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+		}
     }
     
 }

@@ -4,6 +4,7 @@ using ClassLibrary.Classes;
 using ClassLibrary.Controllers;
 using ClassLibrary.DBHelpers;
 using Microsoft.Build.Framework;
+using DataAccessLayer;
 
 namespace MediaBazaarWebsite.Pages
 {
@@ -12,13 +13,17 @@ namespace MediaBazaarWebsite.Pages
         public Employee _loggedInEmployee;
         private EmployeeController _employeeController;
         private ShiftController _shiftController;
+        private AnnouncemetsController _announcemetsController;
 		[BindProperty]
 		public Shift[] _assignedShifts { get; set; }
+        [BindProperty]
+        public Announcements[] _announcements { get; set; }
 
 		public HomeModel()
         {
 			_employeeController = new(new DALEmployeeController());
 			_shiftController = new(new DALShiftController());
+            _announcemetsController = new(new DALAnnouncementsController());
 		}
         public void OnGet()
         {
@@ -27,6 +32,9 @@ namespace MediaBazaarWebsite.Pages
                 _loggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
             }
             _assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
+
+            _announcements = _announcemetsController.GetAllCurrent(); 
+
 		}
     }
 }

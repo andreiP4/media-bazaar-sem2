@@ -14,6 +14,8 @@ namespace ClassLibrary.Interfaces
         public bool Update(Announcements announcements);
         public bool Delete(Announcements announcements);
         public Announcements[] GetAll();
-        public Announcements GetById(int id);
+        public Announcements[] GetAllCurrent();
+
+		public Announcements GetById(int id);
     }
 }
