@@ -16,5 +16,6 @@ namespace ClassLibrary.Interfaces
 		public bool Delete(Employee employee);
 		public Employee[] GetAll();
 		public Employee GetById(int id);
+		public Employee[] GetAvailableEmployees(DateTime date, int shiftType);
 	}
 }

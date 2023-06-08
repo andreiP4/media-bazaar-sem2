@@ -182,5 +182,43 @@ namespace ClassLibrary.DBHelpers
 				return false;
 			}
 		}
+		public Employee[] GetAvailableEmployees(DateTime date, int shiftType)
+		{
+			try
+			{
+				List<Employee> employees = new();
+				DepartmentController _departmentController = new(new DALDepartmentController());
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM EMPLOYEE WHERE Id NOT IN" +
+						"(SELECT EmployeeId FROM Shift WHERE Date = @date AND ShiftType = @shiftType " +
+						"AND IsCancelled = 1) AND DepartmentID NOT IN (1, 2);";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@date", date);
+						cmd.Parameters.AddWithValue("@shiftType", shiftType);
+
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							Department department = _departmentController.Get(Convert.ToInt32(dr[3]));
+							if (department.Id > 2)
+								employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), department, dr[4].ToString(), dr[5].ToString(), dr[6].ToString(), Convert.ToDecimal(dr[7]), Convert.ToDateTime(dr[8]), dr[9].ToString(), Convert.ToInt32(dr[10])));
+							else
+								employees.Add(new Employee(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), department));
+						}
+					}
+
+				}
+				return employees.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+		}
 	}
 }

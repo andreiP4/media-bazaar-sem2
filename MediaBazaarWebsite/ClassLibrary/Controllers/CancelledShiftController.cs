@@ -25,6 +25,10 @@ namespace ClassLibrary.Controllers
         {
             return _cancelledShiftDal.Delete(cancelledShift);
         }
+        public bool Update(CancelledShift cancelledShift)
+        {
+            return _cancelledShiftDal.Update(cancelledShift);
+        }
         public CancelledShift GetById(int id)
         {
             return _cancelledShiftDal.GetById(id);

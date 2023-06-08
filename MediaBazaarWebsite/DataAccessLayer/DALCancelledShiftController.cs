@@ -216,7 +216,41 @@ namespace DataAccessLayer
 
 		public bool Update(CancelledShift cancelledShift)
 		{
-			throw new NotImplementedException();
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "UPDATE CancelledShift SET ShiftID = @shiftId, AssignedEmployeeID = @assignedEmployeeId, " +
+						"NewEmployeeID = @newEmployeeId, Reason = @reason, IsViewed = @isViewed WHERE Id = @id";
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@id", cancelledShift.Id);
+						cmd.Parameters.AddWithValue("@shiftId", cancelledShift.Shift.Id);
+						cmd.Parameters.AddWithValue("@assignedEmployeeId", cancelledShift.Shift.Employee.Id);
+						if (cancelledShift.NewEmployee != null)
+						{
+							cmd.Parameters.AddWithValue("@newEmployeeId", cancelledShift.NewEmployee.Id);
+						}
+						else
+						{
+							cmd.Parameters.AddWithValue("@newEmployeeId", (object)DBNull.Value);
+						}
+						cmd.Parameters.AddWithValue("@reason", cancelledShift.Reason);
+						cmd.Parameters.AddWithValue("@isViewed", cancelledShift.IsViewed);
+
+						conn.Open();
+						int result = cmd.ExecuteNonQuery();
+
+						if (result < 0) return false;
+					}
+
+				}
+				return true;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
 		}
 	}
 }
