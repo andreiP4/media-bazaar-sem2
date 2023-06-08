@@ -128,7 +128,7 @@ namespace DesktopAppMediaBazaar
             if (AnnouncementsController.DeleteAnnouncement(announcements))
             {
                 MessageBox.Show("Announcement deleted");
-                foreach (Announcements announcements in AnnouncementsController.GetAll())
+                foreach (Announcements announcement in AnnouncementsController.GetAll())
                 {
                     lbAnnouncements.Items.Add(announcements.ToString());
                 }
