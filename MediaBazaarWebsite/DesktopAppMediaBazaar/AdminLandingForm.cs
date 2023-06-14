@@ -183,16 +183,20 @@ namespace DesktopAppMediaBazaar
             string[] split = lbAnnouncements.SelectedItem.ToString().Split(new char[] { ':' });
             int announcementId = Convert.ToInt32(split[0]);
             Announcements announcements = AnnouncementsController.GetById(announcementId);
-            if (announcements.StartDate < DateOnly.FromDateTime(DateTime.Today) || announcements.EndDate < DateOnly.FromDateTime(DateTime.Today))
+            if (announcements.EndDate < DateOnly.FromDateTime(DateTime.Today))
             {
                 MessageBox.Show("Cannot edit announcement in the past");
                 return;
             }
             else
             {
+                announcements.Title = tbTitle.Text;
+                announcements.Details = tbDetails.Text;
+                announcements.StartDate = DateOnly.FromDateTime(dateTimePicker1.Value);
+                announcements.EndDate = DateOnly.FromDateTime(dateTimePicker2.Value);
                 if (AnnouncementsController.UpdateAnnouncement(announcements))
                 {
-                    MessageBox.Show("Announcement created");
+                    MessageBox.Show("Announcement updated");
                     return;
                 }
                 else
