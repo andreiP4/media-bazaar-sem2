@@ -93,7 +93,7 @@ namespace DesktopAppMediaBazaar
             tbDetails.Hide();
             dateTimePicker1.Hide();
             dateTimePicker2.Hide();
-            
+
             int index = lbAnnouncements.SelectedIndex;
             if (index != -1)
             {
@@ -128,9 +128,10 @@ namespace DesktopAppMediaBazaar
             if (AnnouncementsController.DeleteAnnouncement(announcements))
             {
                 MessageBox.Show("Announcement deleted");
+                lbAnnouncements.Items.Clear();
                 foreach (Announcements announcement in AnnouncementsController.GetAll())
                 {
-                    lbAnnouncements.Items.Add(announcements.ToString());
+                    lbAnnouncements.Items.Add(announcement.ToString());
                 }
                 return;
             }
@@ -183,16 +184,20 @@ namespace DesktopAppMediaBazaar
             string[] split = lbAnnouncements.SelectedItem.ToString().Split(new char[] { ':' });
             int announcementId = Convert.ToInt32(split[0]);
             Announcements announcements = AnnouncementsController.GetById(announcementId);
-            if (announcements.StartDate < DateOnly.FromDateTime(DateTime.Today) || announcements.EndDate < DateOnly.FromDateTime(DateTime.Today))
+            if (announcements.EndDate < DateOnly.FromDateTime(DateTime.Today))
             {
                 MessageBox.Show("Cannot edit announcement in the past");
                 return;
             }
             else
             {
+                announcements.Title = tbTitle.Text;
+                announcements.Details = tbDetails.Text;
+                announcements.StartDate = DateOnly.FromDateTime(dateTimePicker1.Value);
+                announcements.EndDate = DateOnly.FromDateTime(dateTimePicker2.Value);
                 if (AnnouncementsController.UpdateAnnouncement(announcements))
                 {
-                    MessageBox.Show("Announcement created");
+                    MessageBox.Show("Announcement updated");
                     return;
                 }
                 else
@@ -200,6 +205,45 @@ namespace DesktopAppMediaBazaar
                     MessageBox.Show("Error creating announcement");
                     return;
                 }
+            }
+        }
+
+        private void rBtnPast_CheckedChanged(object sender, EventArgs e)
+        {
+            lbAnnouncements.Items.Clear();
+            foreach (Announcements announcements in AnnouncementsController.GetAll())
+            {
+                if (announcements.EndDate < DateOnly.FromDateTime(DateTime.Today))
+                    lbAnnouncements.Items.Add(announcements.ToString());
+            }
+        }
+
+        private void rBtnFuture_CheckedChanged(object sender, EventArgs e)
+        {
+            lbAnnouncements.Items.Clear();
+            foreach (Announcements announcements in AnnouncementsController.GetAll())
+            {
+                if (announcements.StartDate > DateOnly.FromDateTime(DateTime.Today))
+                    lbAnnouncements.Items.Add(announcements.ToString());
+            }
+        }
+
+        private void rBtnAll_CheckedChanged(object sender, EventArgs e)
+        {
+            lbAnnouncements.Items.Clear();
+            foreach (Announcements announcements in AnnouncementsController.GetAll())
+            {
+                lbAnnouncements.Items.Add(announcements.ToString());
+            }
+        }
+
+        private void rBtnCurrent_CheckedChanged(object sender, EventArgs e)
+        {
+            lbAnnouncements.Items.Clear();
+            foreach (Announcements announcements in AnnouncementsController.GetAll())
+            {
+                if (announcements.StartDate <= DateOnly.FromDateTime(DateTime.Today) && announcements.EndDate >= DateOnly.FromDateTime(DateTime.Today))
+                    lbAnnouncements.Items.Add(announcements.ToString());
             }
         }
 

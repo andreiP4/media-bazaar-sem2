@@ -28,41 +28,45 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.labelWelcome = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.btnHome = new System.Windows.Forms.Button();
-            this.btnCancelledShifts = new System.Windows.Forms.Button();
-            this.btnLogout = new System.Windows.Forms.Button();
-            this.btnDepartments = new System.Windows.Forms.Button();
-            this.btnEmployees = new System.Windows.Forms.Button();
-            this.btnShifts = new System.Windows.Forms.Button();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.lbAnnouncements = new System.Windows.Forms.ListBox();
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.lblDetails = new System.Windows.Forms.Label();
-            this.lblStart = new System.Windows.Forms.Label();
-            this.lblEndDate = new System.Windows.Forms.Label();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnCreate = new System.Windows.Forms.Button();
-            this.tbTitle = new System.Windows.Forms.TextBox();
-            this.tbDetails = new System.Windows.Forms.TextBox();
-            this.btnSubmit = new System.Windows.Forms.Button();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
-            this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
-            this.button1 = new System.Windows.Forms.Button();
-            this.panel1.SuspendLayout();
-            this.SuspendLayout();
+            labelWelcome = new Label();
+            panel1 = new Panel();
+            btnHome = new Button();
+            btnCancelledShifts = new Button();
+            btnLogout = new Button();
+            btnDepartments = new Button();
+            btnEmployees = new Button();
+            btnShifts = new Button();
+            btnEdit = new Button();
+            lbAnnouncements = new ListBox();
+            lblTitle = new Label();
+            lblDetails = new Label();
+            lblStart = new Label();
+            lblEndDate = new Label();
+            btnDelete = new Button();
+            btnCreate = new Button();
+            tbTitle = new TextBox();
+            tbDetails = new TextBox();
+            btnSubmit = new Button();
+            dateTimePicker1 = new DateTimePicker();
+            dateTimePicker2 = new DateTimePicker();
+            label1 = new Label();
+            rBtnPast = new RadioButton();
+            rBtnFuture = new RadioButton();
+            rBtnAll = new RadioButton();
+            rBtnCurrent = new RadioButton();
+            panel1.SuspendLayout();
+            SuspendLayout();
             // 
             // labelWelcome
             // 
-            this.labelWelcome.AutoSize = true;
-            this.labelWelcome.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.labelWelcome.Location = new System.Drawing.Point(300, 57);
-            this.labelWelcome.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.labelWelcome.Name = "labelWelcome";
-            this.labelWelcome.Size = new System.Drawing.Size(202, 32);
-            this.labelWelcome.TabIndex = 0;
-            this.labelWelcome.Text = "labelWelcome";
+            labelWelcome.AutoSize = true;
+            labelWelcome.Font = new Font("Century Gothic", 19.125F, FontStyle.Regular, GraphicsUnit.Point);
+            labelWelcome.Location = new Point(343, 52);
+            labelWelcome.Margin = new Padding(2, 0, 2, 0);
+            labelWelcome.Name = "labelWelcome";
+            labelWelcome.Size = new Size(244, 39);
+            labelWelcome.TabIndex = 0;
+            labelWelcome.Text = "labelWelcome";
             // 
             // panel1
             // 
@@ -176,62 +180,62 @@
             // 
             // lbAnnouncements
             // 
-            this.lbAnnouncements.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lbAnnouncements.FormattingEnabled = true;
-            this.lbAnnouncements.ItemHeight = 31;
-            this.lbAnnouncements.Location = new System.Drawing.Point(300, 124);
-            this.lbAnnouncements.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.lbAnnouncements.Name = "lbAnnouncements";
-            this.lbAnnouncements.Size = new System.Drawing.Size(459, 345);
-            this.lbAnnouncements.TabIndex = 21;
+            lbAnnouncements.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            lbAnnouncements.FormattingEnabled = true;
+            lbAnnouncements.ItemHeight = 23;
+            lbAnnouncements.Location = new Point(343, 233);
+            lbAnnouncements.Name = "lbAnnouncements";
+            lbAnnouncements.Size = new Size(557, 280);
+            lbAnnouncements.TabIndex = 21;
+            lbAnnouncements.SelectedIndexChanged += listBox1_SelectedIndexChanged;
             // 
             // lblTitle
             // 
-            this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblTitle.Location = new System.Drawing.Point(828, 124);
-            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(69, 32);
-            this.lblTitle.TabIndex = 22;
-            this.lblTitle.Text = "Title:";
-            this.lblTitle.Visible = false;
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Century Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            lblTitle.Location = new Point(973, 270);
+            lblTitle.Margin = new Padding(2, 0, 2, 0);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(64, 27);
+            lblTitle.TabIndex = 22;
+            lblTitle.Text = "Title:";
+            lblTitle.Visible = false;
             // 
             // lblDetails
             // 
-            this.lblDetails.AutoSize = true;
-            this.lblDetails.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblDetails.Location = new System.Drawing.Point(816, 163);
-            this.lblDetails.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblDetails.Name = "lblDetails";
-            this.lblDetails.Size = new System.Drawing.Size(105, 32);
-            this.lblDetails.TabIndex = 23;
-            this.lblDetails.Text = "Details:";
-            this.lblDetails.Visible = false;
+            lblDetails.AutoSize = true;
+            lblDetails.Font = new Font("Century Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            lblDetails.Location = new Point(942, 321);
+            lblDetails.Margin = new Padding(2, 0, 2, 0);
+            lblDetails.Name = "lblDetails";
+            lblDetails.Size = new Size(95, 27);
+            lblDetails.TabIndex = 23;
+            lblDetails.Text = "Details:";
+            lblDetails.Visible = false;
             // 
             // lblStart
             // 
-            this.lblStart.AutoSize = true;
-            this.lblStart.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblStart.Location = new System.Drawing.Point(770, 208);
-            this.lblStart.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblStart.Name = "lblStart";
-            this.lblStart.Size = new System.Drawing.Size(145, 32);
-            this.lblStart.TabIndex = 24;
-            this.lblStart.Text = "Start Date:";
-            this.lblStart.Visible = false;
+            lblStart.AutoSize = true;
+            lblStart.Font = new Font("Century Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            lblStart.Location = new Point(907, 381);
+            lblStart.Margin = new Padding(2, 0, 2, 0);
+            lblStart.Name = "lblStart";
+            lblStart.Size = new Size(130, 27);
+            lblStart.TabIndex = 24;
+            lblStart.Text = "Start Date:";
+            lblStart.Visible = false;
             // 
             // lblEndDate
             // 
-            this.lblEndDate.AutoSize = true;
-            this.lblEndDate.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.lblEndDate.Location = new System.Drawing.Point(778, 251);
-            this.lblEndDate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblEndDate.Name = "lblEndDate";
-            this.lblEndDate.Size = new System.Drawing.Size(138, 32);
-            this.lblEndDate.TabIndex = 25;
-            this.lblEndDate.Text = "End Date:";
-            this.lblEndDate.Visible = false;
+            lblEndDate.AutoSize = true;
+            lblEndDate.Font = new Font("Century Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            lblEndDate.Location = new Point(915, 437);
+            lblEndDate.Margin = new Padding(2, 0, 2, 0);
+            lblEndDate.Name = "lblEndDate";
+            lblEndDate.Size = new Size(122, 27);
+            lblEndDate.TabIndex = 25;
+            lblEndDate.Text = "End Date:";
+            lblEndDate.Visible = false;
             // 
             // btnDelete
             // 
@@ -263,21 +267,19 @@
             // 
             // tbTitle
             // 
-            this.tbTitle.Location = new System.Drawing.Point(941, 134);
-            this.tbTitle.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tbTitle.Name = "tbTitle";
-            this.tbTitle.Size = new System.Drawing.Size(219, 23);
-            this.tbTitle.TabIndex = 28;
-            this.tbTitle.Visible = false;
+            tbTitle.Location = new Point(1069, 270);
+            tbTitle.Name = "tbTitle";
+            tbTitle.Size = new Size(250, 27);
+            tbTitle.TabIndex = 28;
+            tbTitle.Visible = false;
             // 
             // tbDetails
             // 
-            this.tbDetails.Location = new System.Drawing.Point(941, 172);
-            this.tbDetails.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tbDetails.Name = "tbDetails";
-            this.tbDetails.Size = new System.Drawing.Size(219, 23);
-            this.tbDetails.TabIndex = 29;
-            this.tbDetails.Visible = false;
+            tbDetails.Location = new Point(1069, 321);
+            tbDetails.Name = "tbDetails";
+            tbDetails.Size = new Size(250, 27);
+            tbDetails.TabIndex = 29;
+            tbDetails.Visible = false;
             // 
             // btnSubmit
             // 
@@ -321,6 +323,69 @@
             this.button1.Text = "button1";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            label1.ForeColor = Color.Black;
+            label1.Location = new Point(343, 165);
+            label1.Name = "label1";
+            label1.Size = new Size(138, 23);
+            label1.TabIndex = 35;
+            label1.Text = "Filter by time:";
+            // 
+            // rBtnPast
+            // 
+            rBtnPast.AutoSize = true;
+            rBtnPast.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            rBtnPast.Location = new Point(615, 165);
+            rBtnPast.Name = "rBtnPast";
+            rBtnPast.Size = new Size(74, 27);
+            rBtnPast.TabIndex = 36;
+            rBtnPast.TabStop = true;
+            rBtnPast.Text = "past";
+            rBtnPast.UseVisualStyleBackColor = true;
+            rBtnPast.CheckedChanged += rBtnPast_CheckedChanged;
+            // 
+            // rBtnFuture
+            // 
+            rBtnFuture.AutoSize = true;
+            rBtnFuture.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            rBtnFuture.Location = new Point(718, 165);
+            rBtnFuture.Name = "rBtnFuture";
+            rBtnFuture.Size = new Size(87, 27);
+            rBtnFuture.TabIndex = 37;
+            rBtnFuture.TabStop = true;
+            rBtnFuture.Text = "future";
+            rBtnFuture.UseVisualStyleBackColor = true;
+            rBtnFuture.CheckedChanged += rBtnFuture_CheckedChanged;
+            // 
+            // rBtnAll
+            // 
+            rBtnAll.AutoSize = true;
+            rBtnAll.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            rBtnAll.Location = new Point(845, 165);
+            rBtnAll.Name = "rBtnAll";
+            rBtnAll.Size = new Size(55, 27);
+            rBtnAll.TabIndex = 38;
+            rBtnAll.TabStop = true;
+            rBtnAll.Text = "all";
+            rBtnAll.UseVisualStyleBackColor = true;
+            rBtnAll.CheckedChanged += rBtnAll_CheckedChanged;
+            // 
+            // rBtnCurrent
+            // 
+            rBtnCurrent.AutoSize = true;
+            rBtnCurrent.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            rBtnCurrent.Location = new Point(487, 165);
+            rBtnCurrent.Name = "rBtnCurrent";
+            rBtnCurrent.Size = new Size(100, 27);
+            rBtnCurrent.TabIndex = 39;
+            rBtnCurrent.TabStop = true;
+            rBtnCurrent.Text = "current";
+            rBtnCurrent.UseVisualStyleBackColor = true;
+            rBtnCurrent.CheckedChanged += rBtnCurrent_CheckedChanged;
             // 
             // AdminLandingForm
             // 
@@ -378,5 +443,10 @@
         private DateTimePicker dateTimePicker1;
         private DateTimePicker dateTimePicker2;
         private Button button1;
+        private Label label1;
+        private RadioButton rBtnPast;
+        private RadioButton rBtnFuture;
+        private RadioButton rBtnAll;
+        private RadioButton rBtnCurrent;
     }
 }
