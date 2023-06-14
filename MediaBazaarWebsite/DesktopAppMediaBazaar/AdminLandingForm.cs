@@ -202,5 +202,13 @@ namespace DesktopAppMediaBazaar
                 }
             }
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            AdminVacationsForm form = new(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
     }
 }

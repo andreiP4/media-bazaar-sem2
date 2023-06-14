@@ -40,6 +40,10 @@ namespace ClassLibrary.Controllers
 		public CancelledShift[] GetAll()
 		{
 			return _cancelledShiftDal.GetAll();
-		}        
+		}
+        public CancelledShift[] GetFromVacation(int id)
+        {
+            return _cancelledShiftDal.GetFromVacation(id);
+        }
     }
 }

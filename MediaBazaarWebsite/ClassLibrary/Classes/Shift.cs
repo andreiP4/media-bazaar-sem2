@@ -36,10 +36,6 @@ namespace ClassLibrary.Classes
 		public int Type { get; private set; }
 		public bool IsCancelled { get; set; }
 
-		public void SetEmployee(Employee employee)
-        {
-            Employee = employee;
-        }
         public string GetType()
         {
             return Enum.GetName((ShiftType)Type);

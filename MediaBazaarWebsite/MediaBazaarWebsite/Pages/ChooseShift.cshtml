@@ -1,0 +1,21 @@
+﻿@page
+@using ClassLibrary.Classes;
+@model MediaBazaarWebsite.Pages.ChooseShiftModel
+@{
+}
+
+<div class="row" style="overflow-x: scroll">
+    @{
+        foreach(CancelledShift shift in Model._cancelledShifts)
+        {
+            <div class="card" style="width: 200px;">
+                <div class="card-body">
+                    <h5 class="card-title">@shift.Shift.Date - @shift.Shift.Type</h5>
+                    <form method="post">
+                        <input type="submit" asp-page-handler="OnPost" asp-route-id="@Model.Id" asp-route-shiftId="@shift.Id" value="Take shift">
+                    </form>
+                </div>
+            </div>
+        }
+    }
+</div>
