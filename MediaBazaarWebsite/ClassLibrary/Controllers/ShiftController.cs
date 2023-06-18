@@ -61,6 +61,22 @@ namespace ClassLibrary.Controllers
         {
             return _shiftDal.Update(shift);
         }
+        public List<int> GetShiftIdsToCancelByEmp(Employee employee, Shift[] shifts)
+        {
+            List<int> shiftIdsToCancel = new();
+            foreach (var shift in shifts)
+            {
+                if (shift.Date >= DateTime.Today && shift.Date <= DateTime.Today.AddDays(2))
+                {
+                    shiftIdsToCancel.Add(shift.Id);
+                }
+            }
+            return shiftIdsToCancel;
+        }
+        public Shift[] GetFutureShiftsByEmp(Employee employee)
+        {
+            return _shiftDal.GetFutureShiftsByEmp(employee);
+        }
 
     }
 }

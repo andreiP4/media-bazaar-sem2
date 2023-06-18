@@ -67,15 +67,16 @@ namespace DesktopAppMediaBazaar
 			shift.Employee = employee; 
 
 			_cancelledShift.NewEmployee = employee;
+			_cancelledShift.IsViewed = true;
 
 			if (_shiftController.Update(shift) && _cancelledShiftController.Update(_cancelledShift))
 				MessageBox.Show("The employee has been assigned successfully! Please refresh the Form to see it.");
 			else
 				MessageBox.Show("The error has occured while assigning a new employee!");
 
-			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
+			//AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
 			this.Hide();
-			form.ShowDialog();
+			//form.ShowDialog();
 			this.Close();
 		}
 	}

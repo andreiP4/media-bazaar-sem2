@@ -19,6 +19,7 @@ namespace MediaBazaarWebsite.Pages
 		public List<string> WeekDays { get; set; } = new List<string> { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
         public DateTime CurrentDate { get; set; } = DateTime.Today;
         public DateTime NewDate { get; set; }
+        public List<int> shiftIdsToCancel = new();
 
         private static int counter = 0;
 		
@@ -36,6 +37,7 @@ namespace MediaBazaarWebsite.Pages
 				_loggedInEmployee = employeeController.Get(HttpContext.Session.GetString("username"));
 			}
 			_assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
+			shiftIdsToCancel = _shiftController.GetShiftIdsToCancelByEmp(_loggedInEmployee, _assignedShifts);
 
 			return Page();
 		}
@@ -51,6 +53,8 @@ namespace MediaBazaarWebsite.Pages
                 _loggedInEmployee = employeeController.Get(HttpContext.Session.GetString("username"));
             }
             _assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
+            shiftIdsToCancel = _shiftController.GetShiftIdsToCancelByEmp(_loggedInEmployee, _assignedShifts);
+
 
         }
 
@@ -64,9 +68,11 @@ namespace MediaBazaarWebsite.Pages
                 _loggedInEmployee = employeeController.Get(HttpContext.Session.GetString("username"));
             }
             _assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
+            shiftIdsToCancel = _shiftController.GetShiftIdsToCancelByEmp(_loggedInEmployee, _assignedShifts);
+
         }
 
-		public void OnPostNextWeek() 
+        public void OnPostNextWeek() 
 		{
             counter++;
             NewDate = CurrentDate.AddDays(counter * 7);
@@ -77,7 +83,8 @@ namespace MediaBazaarWebsite.Pages
                 _loggedInEmployee = employeeController.Get(HttpContext.Session.GetString("username"));
             }
             _assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
+            shiftIdsToCancel = _shiftController.GetShiftIdsToCancelByEmp(_loggedInEmployee, _assignedShifts);
 
         }
-	}
+    }
 }

@@ -49,7 +49,7 @@
 
                 <td class="@(working ? "table-danger" : "table-success") p-4">
                     @((working ? "Working" : "Not Working"));
-                    @if (working)
+                    @if (working && Model.shiftIdsToCancel.Contains(id))
                     {
                         <a asp-page="/CallInSick" asp-route-id="@id" class="btn btn-primary btn-sm w-100">Cancel</a>
                     }
@@ -74,7 +74,7 @@
 
                 <td class="@(working ? "table-danger" : "table-success") p-4">
                     @((working ? "Working" : "Not Working"));
-                    @if (working)
+                    @if (working && Model.shiftIdsToCancel.Contains(id))
                     {
                         <a asp-page="/CallInSick" asp-route-id="@id" class="btn btn-primary btn-sm w-100">Cancel</a>
                     }
@@ -99,7 +99,7 @@
 
                 <td class="@(working ? "table-danger" : "table-success") p-4">
                     @((working ? "Working" : "Not Working"));
-                    @if (working)
+                    @if (working && Model.shiftIdsToCancel.Contains(id))
                     {
                         <a asp-page="/CallInSick" asp-route-id="@id" class="btn btn-primary btn-sm w-100">Cancel</a>
                     }

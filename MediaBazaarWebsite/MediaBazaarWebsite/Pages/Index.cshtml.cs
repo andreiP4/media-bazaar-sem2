@@ -31,7 +31,7 @@ namespace MediaBazaarWebsite.Pages
             {
                 _loggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
             }
-            _assignedShifts = _shiftController.GetAllAssigned(_loggedInEmployee);
+            _assignedShifts = _shiftController.GetFutureShiftsByEmp(_loggedInEmployee);
 
             _announcements = _announcemetsController.GetAllCurrent(); 
 
