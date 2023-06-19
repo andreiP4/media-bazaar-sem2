@@ -94,8 +94,7 @@ namespace DesktopAppMediaBazaar
                 else if (_cancelledShift.NewEmployee == null && _cancelledShift.Shift.Date <= DateTime.Now.Date)
                 {
                     labelNewEmp.Text = "Not assigned";
-                    btnAssign.Visible = true;
-                    btnAssign.Enabled = false;
+                    btnAssign.Visible = false;
                 }
 
                 if (_cancelledShift.IsViewed)
@@ -213,5 +212,21 @@ namespace DesktopAppMediaBazaar
             foreach (var shift in _cancelledShiftsShown)
                 lbxCancelledShifts.Items.Add(shift.GetShortToString());
         }
-    }
+
+		private void btnHome_Click(object sender, EventArgs e)
+		{
+            AdminLandingForm form = new(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+		}
+
+		private void buttonVacations_Click(object sender, EventArgs e)
+		{
+            AdminVacationsForm form = new(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+		}
+	}
 }
