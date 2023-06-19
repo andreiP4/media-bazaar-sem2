@@ -16,6 +16,9 @@ namespace ClassLibrary.Interfaces
 		public CancelledShift[] GetAll();
 		public CancelledShift[] GetAllAssigned(Employee employee);
 		public CancelledShift GetById(int id);
+		public CancelledShift[] GetAllInThePast();
+		public CancelledShift[] GetAllByStatus(bool status);
+		public CancelledShift[] GetAllIfNewEmpAssigned(bool assigned);
 		public CancelledShift[] GetFromVacation(int id);
 
     }

@@ -40,7 +40,31 @@ namespace ClassLibrary.Controllers
 		public CancelledShift[] GetAll()
 		{
 			return _cancelledShiftDal.GetAll();
-		}
+		}        
+        public CancelledShift[] GetAllInThePast()
+        {
+            return _cancelledShiftDal.GetAllInThePast();
+        }
+        public CancelledShift[] GetAllInTheFuture()
+        {
+            List<CancelledShift> cancelledShifts = new();
+            foreach (var cancelledShift in GetAll())
+            {
+                if (cancelledShift.Shift.Date >= DateTime.Now)
+                {
+                    cancelledShifts.Add(cancelledShift);
+                }
+            }
+            return cancelledShifts.ToArray();
+        }
+        public CancelledShift[] GetAllByStatus(bool status)
+        {
+            return _cancelledShiftDal.GetAllByStatus(status);
+        }
+        public CancelledShift[] GetAllIfNewEmpAssigned(bool assigned)
+        {
+            return _cancelledShiftDal.GetAllIfNewEmpAssigned(assigned);
+        }
         public CancelledShift[] GetFromVacation(int id)
         {
             return _cancelledShiftDal.GetFromVacation(id);
