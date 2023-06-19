@@ -16,13 +16,21 @@ namespace DataAccessLayer
             {
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "INSERT INTO Announcements (Details,Title,StartDate,EndDate) VALUES (@details,@title,@startdate,@enddate)";
+                    string sql = "INSERT INTO Announcements (Details,Title,StartDate,EndDate,VacationId) VALUES (@details,@title,@startdate,@enddate,@vacationId)";
                     using (SqlCommand cmd = new SqlCommand(sql,conn))
                     {
                         cmd.Parameters.AddWithValue("@details", announcements.Details);
                         cmd.Parameters.AddWithValue("@title", announcements.Title);
                         cmd.Parameters.AddWithValue("@startdate", announcements.StartDate.ToDateTime(TimeOnly.MinValue));
                         cmd.Parameters.AddWithValue("@enddate", announcements.EndDate.ToDateTime(TimeOnly.MinValue));
+                        if (announcements.VacationId == 0)
+                        {
+                            cmd.Parameters.AddWithValue("@vacationId", DBNull.Value);
+                        }
+                        else
+                        {
+                            cmd.Parameters.AddWithValue("@vacationId", announcements.VacationId);
+                        }
                         conn.Open();
                         int result = cmd.ExecuteNonQuery();
                         if (result < 0)
@@ -78,14 +86,24 @@ namespace DataAccessLayer
                     {
 						DateOnly startDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[3]));
 						DateOnly endDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[4]));
+                        int vacationId;
+                        if (reader[5] != DBNull.Value)
+                        {
+                            vacationId = reader.GetInt32("VacationId");
+                        }
+                        else
+                        {
+                            vacationId = 0;
+                        }
 
-						announcements.Add(new Announcements
+                        announcements.Add(new Announcements
                         {
                             Id = reader.GetInt32("Id"),
                             Details = reader.GetString("Details"),
                             Title = reader.GetString("Title"),
                             StartDate = startDate,
-                            EndDate = endDate
+                            EndDate = endDate,
+                            VacationId = vacationId
                         });
                     }
                 }
@@ -115,15 +133,25 @@ namespace DataAccessLayer
                         {
 							DateOnly startDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[3]));
 							DateOnly endDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[4]));
+                            int vacationId;
+                            if (reader.GetInt32("VacationId") > 0)
+                            {
+                                vacationId = reader.GetInt32("VacationId");
+                            }
+                            else
+                            {
+                                vacationId = 0;
+                            }
 
-							announcements = (new Announcements
+                            announcements = (new Announcements
 							{
 								Id = reader.GetInt32("Id"),
 								Details = reader.GetString("Details"),
 								Title = reader.GetString("Title"),
 								StartDate = startDate,
-								EndDate = endDate
-							});
+								EndDate = endDate,
+                                VacationId = vacationId
+                            });
 						}
                     }
                 }
@@ -181,15 +209,25 @@ namespace DataAccessLayer
 					{
 						DateOnly startDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[3]));
 						DateOnly endDate = DateOnly.FromDateTime(Convert.ToDateTime(reader[4]));
+                        int vacationId;
+                        if (reader.GetInt32("VacationId") > 0)
+                        {
+                            vacationId = reader.GetInt32("VacationId");
+                        }
+                        else
+                        {
+                            vacationId = 0;
+                        }
 
-						announcements.Add(new Announcements
+                        announcements.Add(new Announcements
 						{
 							Id = reader.GetInt32("Id"),
 							Details = reader.GetString("Details"),
 							Title = reader.GetString("Title"),
 							StartDate = startDate,
-							EndDate = endDate
-						});
+							EndDate = endDate,
+                            VacationId = vacationId
+                        });
 					}
 				}
 				return announcements.ToArray();

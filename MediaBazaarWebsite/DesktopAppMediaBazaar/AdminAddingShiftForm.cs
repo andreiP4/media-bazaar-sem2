@@ -58,26 +58,20 @@ namespace DesktopAppMediaBazaar
 				_date = dateTimePicker.Value;
 			}
 
-			if (clbShiftTypes.GetItemCheckState(0) == CheckState.Checked)
+			if (comboBoxType.SelectedIndex == 0)
 			{
 				_shiftType.AddShift(ShiftType.Morning);
 			}
-			else if (clbShiftTypes.GetItemCheckState(1) == CheckState.Checked)
+			else if (comboBoxType.SelectedIndex == 1)
 			{
 				_shiftType.AddShift(ShiftType.Afternoon);
 			}
-			else if (clbShiftTypes.GetItemCheckState(2) == CheckState.Checked)
+			else if (comboBoxType.SelectedIndex == 2)
 			{
 				_shiftType.AddShift(ShiftType.Evening);
 			}
 
-			if (clbShiftTypes.CheckedItems.Count > 1)
-			{
-				MessageBox.Show("It is not possible to select more than one type for the shift!");
-				return;
-			}
-
-			if (clbShiftTypes.CheckedItems.Count == 0)
+			if (comboBoxType.SelectedIndex == -1)
 			{
 				MessageBox.Show("Invalid shift type. You have to select one of the shift types to create a shift.");
 				return;
@@ -106,5 +100,5 @@ namespace DesktopAppMediaBazaar
 		{
 			Application.Exit();
 		}
-	}
+    }
 }

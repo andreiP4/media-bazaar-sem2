@@ -14,15 +14,16 @@ namespace ClassLibrary.Classes
             Details = details;
             StartDate = startDate;
             EndDate = endDate;
+            VacationId = 0;
         }
-        public Announcements(int id, string title, string details, DateOnly startDate, DateOnly endDate)
+        public Announcements(int id, string title, string details, DateOnly startDate, DateOnly endDate, int vacationId)
         {
             Id = id;
             Title = title;
             Details = details;
             StartDate = startDate;
             EndDate = endDate;
-
+            VacationId = vacationId;
         }
 
         public Announcements()
@@ -38,5 +39,6 @@ namespace ClassLibrary.Classes
         public string Title { get; set; }
         public DateOnly StartDate { get; set; }
         public DateOnly EndDate { get; set;}
+        public int VacationId { get; set; }
     }
 }

@@ -77,15 +77,6 @@ namespace DesktopAppMediaBazaar
             this.Close();
         }
 
-        private void btnHome_Click(object sender, EventArgs e)
-        {
-            AdminLandingForm form = new AdminLandingForm(_loggedInEmployee);
-            this.Hide();
-            form.ShowDialog();
-            this.Close();
-        }
-
-
         private int selectedAnnouncementId = -1;
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -247,7 +238,7 @@ namespace DesktopAppMediaBazaar
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void buttonVacations_Click(object sender, EventArgs e)
         {
             AdminVacationsForm form = new(_loggedInEmployee);
             this.Hide();

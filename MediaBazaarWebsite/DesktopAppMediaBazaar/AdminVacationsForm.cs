@@ -181,9 +181,20 @@ namespace DesktopAppMediaBazaar
 			DateOnly startDate = DateOnly.FromDateTime(vacation.StartDate.ToDateTime(TimeOnly.MinValue).AddDays(-7));
 			DateOnly endDate = vacation.EndDate;
 
-			Announcements announcement = new(title, details, startDate, endDate);
+            Announcements announcement = new(title, details, startDate, endDate)
+            {
+                VacationId = vacation.Id
+            };
 
-			announcementsController.CreateAnnouncement(announcement);
+            announcementsController.CreateAnnouncement(announcement);
 		}
-	}
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            AdminLandingForm form = new AdminLandingForm(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
+    }
 }

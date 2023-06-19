@@ -11,17 +11,23 @@
 
 <div class="row">
 	@{
-		foreach (Announcements a in Model._announcements)
+		if (Model._announcements != null)
 		{
-			<div class="col">
-				<div class="card">
-					<div class="card-body">
-						<h4 class="card-title">@a.Title</h4>
-						<p class="card-text">@a.Details</p>
-						<a asp-page="/ChooseShift" class="btn btn-primary">Sign up</a>
+			foreach (Announcements a in Model._announcements)
+			{
+				<div class="col">
+					<div class="card">
+						<div class="card-body">
+							<h4 class="card-title">@a.Title</h4>
+							<p class="card-text">@a.Details</p>
+							if(@a.VacationId != 0)
+							{
+								<a asp-page="/ChooseShift" asp-route-id="@a.VacationId" class="btn btn-primary">See available shifts</a>
+							}
+						</div>
 					</div>
 				</div>
-			</div>
+			}
 		}
 	}
 </div>

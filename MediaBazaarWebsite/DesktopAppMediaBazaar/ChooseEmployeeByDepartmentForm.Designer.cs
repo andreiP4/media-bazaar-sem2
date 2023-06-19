@@ -28,82 +28,82 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			txbSearch = new TextBox();
-			label1 = new Label();
-			lbxEmployees = new ListBox();
-			btnSearch = new Button();
-			btnAdd = new Button();
-			SuspendLayout();
-			// 
-			// txbSearch
-			// 
-			txbSearch.Font = new Font("Century Gothic", 14F, FontStyle.Regular, GraphicsUnit.Point);
-			txbSearch.Location = new Point(53, 168);
-			txbSearch.Name = "txbSearch";
-			txbSearch.Size = new Size(598, 53);
-			txbSearch.TabIndex = 0;
-			txbSearch.TextChanged += txbSearch_TextChanged;
-			// 
-			// label1
-			// 
-			label1.AutoSize = true;
-			label1.Font = new Font("Century Gothic", 16.125F, FontStyle.Regular, GraphicsUnit.Point);
-			label1.Location = new Point(121, 44);
-			label1.Name = "label1";
-			label1.Size = new Size(410, 52);
-			label1.TabIndex = 1;
-			label1.Text = "Choose employee";
-			// 
-			// lbxEmployees
-			// 
-			lbxEmployees.FormattingEnabled = true;
-			lbxEmployees.ItemHeight = 39;
-			lbxEmployees.Location = new Point(53, 258);
-			lbxEmployees.Name = "lbxEmployees";
-			lbxEmployees.Size = new Size(691, 667);
-			lbxEmployees.TabIndex = 2;
-			// 
-			// btnSearch
-			// 
-			btnSearch.BackColor = Color.Black;
-			btnSearch.FlatStyle = FlatStyle.Flat;
-			btnSearch.ForeColor = Color.White;
-			btnSearch.Location = new Point(671, 168);
-			btnSearch.Name = "btnSearch";
-			btnSearch.Size = new Size(73, 53);
-			btnSearch.TabIndex = 3;
-			btnSearch.Text = "🔍";
-			btnSearch.UseVisualStyleBackColor = false;
-			// 
-			// btnAdd
-			// 
-			btnAdd.BackColor = Color.SeaGreen;
-			btnAdd.FlatStyle = FlatStyle.Flat;
-			btnAdd.ForeColor = Color.White;
-			btnAdd.Location = new Point(636, 20);
-			btnAdd.Name = "btnAdd";
-			btnAdd.Size = new Size(150, 76);
-			btnAdd.TabIndex = 4;
-			btnAdd.Text = "Add";
-			btnAdd.UseVisualStyleBackColor = false;
-			btnAdd.Click += btnAdd_Click;
-			// 
-			// ChooseEmployeeByDepartmentForm
-			// 
-			AutoScaleDimensions = new SizeF(19F, 39F);
-			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(798, 947);
-			Controls.Add(btnAdd);
-			Controls.Add(btnSearch);
-			Controls.Add(lbxEmployees);
-			Controls.Add(label1);
-			Controls.Add(txbSearch);
-			Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point);
-			Margin = new Padding(4);
-			Name = "ChooseEmployeeByDepartmentForm";
-			Text = "ChooseEmployeeByDepartmentForm";
-			ResumeLayout(false);
-			PerformLayout();
+            this.txbSearch = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lbxEmployees = new System.Windows.Forms.ListBox();
+            this.btnSearch = new System.Windows.Forms.Button();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.SuspendLayout();
+            // 
+            // txbSearch
+            // 
+            this.txbSearch.Font = new System.Drawing.Font("Century Gothic", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.txbSearch.Location = new System.Drawing.Point(53, 168);
+            this.txbSearch.Name = "txbSearch";
+            this.txbSearch.Size = new System.Drawing.Size(598, 30);
+            this.txbSearch.TabIndex = 0;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Century Gothic", 16.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label1.Location = new System.Drawing.Point(121, 44);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(212, 25);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Choose employee";
+            // 
+            // lbxEmployees
+            // 
+            this.lbxEmployees.FormattingEnabled = true;
+            this.lbxEmployees.ItemHeight = 21;
+            this.lbxEmployees.Location = new System.Drawing.Point(53, 258);
+            this.lbxEmployees.Name = "lbxEmployees";
+            this.lbxEmployees.Size = new System.Drawing.Size(691, 655);
+            this.lbxEmployees.TabIndex = 2;
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.BackColor = System.Drawing.Color.Black;
+            this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSearch.ForeColor = System.Drawing.Color.White;
+            this.btnSearch.Location = new System.Drawing.Point(671, 168);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Size = new System.Drawing.Size(73, 53);
+            this.btnSearch.TabIndex = 3;
+            this.btnSearch.Text = "🔍";
+            this.btnSearch.UseVisualStyleBackColor = false;
+            // 
+            // btnAdd
+            // 
+            this.btnAdd.BackColor = System.Drawing.Color.SeaGreen;
+            this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAdd.ForeColor = System.Drawing.Color.White;
+            this.btnAdd.Location = new System.Drawing.Point(636, 20);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(150, 76);
+            this.btnAdd.TabIndex = 4;
+            this.btnAdd.Text = "Add";
+            this.btnAdd.UseVisualStyleBackColor = false;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+            // 
+            // ChooseEmployeeByDepartmentForm
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 21F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(798, 947);
+            this.Controls.Add(this.btnAdd);
+            this.Controls.Add(this.btnSearch);
+            this.Controls.Add(this.lbxEmployees);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.txbSearch);
+            this.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.Margin = new System.Windows.Forms.Padding(4);
+            this.Name = "ChooseEmployeeByDepartmentForm";
+            this.Text = "ChooseEmployeeByDepartmentForm";
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
 		}
 
 		#endregion

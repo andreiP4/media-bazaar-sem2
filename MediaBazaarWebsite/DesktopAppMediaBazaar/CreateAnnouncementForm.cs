@@ -17,8 +17,6 @@ namespace DesktopAppMediaBazaar
     {
         public AnnouncemetsController AnnouncementsController { get; private set; } = new(new DALAnnouncementsController());
         Employee _loggedInEmployee;
-        DateOnly _startDate;
-        DateOnly _endDate;
         public CreateAnnouncementForm(Employee loggedInEmployee)
         {
             InitializeComponent();
@@ -88,6 +86,23 @@ namespace DesktopAppMediaBazaar
         private void btnHome_Click(object sender, EventArgs e)
         {
             AdminLandingForm form = new AdminLandingForm(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
+
+        private void buttonVacations_Click(object sender, EventArgs e)
+        {
+            AdminVacationsForm form = new AdminVacationsForm(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            _loggedInEmployee = null;
+            LoginForm form = new LoginForm();
             this.Hide();
             form.ShowDialog();
             this.Close();
