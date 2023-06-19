@@ -1,5 +1,7 @@
 ﻿using ClassLibrary.Classes;
 using ClassLibrary.Controllers;
+using ClassLibrary.DBHelpers;
+using ClassLibrary.Interfaces;
 using DataAccessLayer;
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -8,6 +10,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -17,7 +20,9 @@ namespace DesktopAppMediaBazaar
     public partial class AdminVacationsForm : Form
     {
         private VacationController vacationController = new(new DALVacationController());
-        Employee _loggedInEmployee;
+        private ShiftController shiftController = new(new DALShiftController());
+		private CancelledShiftController cancelledShiftController = new(new DALCancelledShiftController());
+		Employee _loggedInEmployee;
         private Vacation vacation = null;
         public AdminVacationsForm(Employee loggedInEmployee)
         {
@@ -97,6 +102,18 @@ namespace DesktopAppMediaBazaar
             vacation.Approved = true;
 
             vacationController.Update(vacation);
+
+            Shift[] shifts = shiftController.GetShiftsFromVacation(vacation);
+
+            foreach(Shift shift in shifts)
+            {
+                CancelledShift cancelledShift = new CancelledShift();
+                cancelledShift.AssignedEmployee = shift.Employee;
+                cancelledShift.Shift = shift;
+				cancelledShift.Reason = $"Vacation from {vacation.StartDate} until {vacation.EndDate}";
+                cancelledShift.IsViewed = true;
+				cancelledShiftController.Add(cancelledShift, new DALShiftController());
+			}
 
 			btnApprove.Visible = false;
 			btnReject.Visible = false;
