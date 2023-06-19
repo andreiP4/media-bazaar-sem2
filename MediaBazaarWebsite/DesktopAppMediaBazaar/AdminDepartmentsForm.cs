@@ -16,9 +16,9 @@ namespace DesktopAppMediaBazaar
 {
 	public partial class AdminDepartmentsForm : Form
 	{
-        public DepartmentController DepartmentController { get; private set; } = new(new DALDepartmentController());
+		public DepartmentController DepartmentController { get; private set; } = new(new DALDepartmentController());
 		Employee _loggedInEmployee;
-        public AdminDepartmentsForm(Employee loggedInEmployee)
+		public AdminDepartmentsForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
 			_loggedInEmployee = loggedInEmployee;
@@ -52,15 +52,15 @@ namespace DesktopAppMediaBazaar
 			this.Close();
 		}
 
-        private void btnAddDepartment_Click(object sender, EventArgs e)
-        {
-            if (tbDepartmentName.Text != string.Empty)
-            {
-                Department department = new Department(tbDepartmentName.Text);
-                DepartmentController.Create(department);
-                lbDepartments.Items.Add(department.Name);
-            }
-        }
+		private void btnAddDepartment_Click(object sender, EventArgs e)
+		{
+			if (tbDepartmentName.Text != string.Empty)
+			{
+				Department department = new Department(tbDepartmentName.Text);
+				DepartmentController.Create(department);
+				lbDepartments.Items.Add(department.Name);
+			}
+		}
 
 		private void btnCancelledShifts_Click(object sender, EventArgs e)
 		{
@@ -70,13 +70,62 @@ namespace DesktopAppMediaBazaar
 			this.Close();
 		}
 
-        private void btnLogout_Click(object sender, EventArgs e)
-        {
-            _loggedInEmployee = null;
-            LoginForm form = new LoginForm();
-            this.Hide();
-            form.ShowDialog();
-            this.Close();
-        }
-    }
+		private void btnLogout_Click(object sender, EventArgs e)
+		{
+			_loggedInEmployee = null;
+			LoginForm form = new LoginForm();
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnHome_Click(object sender, EventArgs e)
+		{
+			AdminLandingForm form = new AdminLandingForm(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnEmployees_Click_1(object sender, EventArgs e)
+		{
+			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnCancelledShifts_Click_1(object sender, EventArgs e)
+		{
+			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnShifts_Click_1(object sender, EventArgs e)
+		{
+			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void buttonVacations_Click(object sender, EventArgs e)
+		{
+			AdminVacationsForm form = new(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnLogout_Click_1(object sender, EventArgs e)
+		{
+			_loggedInEmployee = null;
+			LoginForm form = new LoginForm();
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+	}
 }

@@ -16,8 +16,8 @@ namespace DesktopAppMediaBazaar
 
 	public partial class AdminEmployeesForm : Form
 	{
-        public EmployeeController EmployeeController { get; private set; } = new(new DALEmployeeController());
-        Employee _loggedInEmployee;
+		public EmployeeController EmployeeController { get; private set; } = new(new DALEmployeeController());
+		Employee _loggedInEmployee;
 		public AdminEmployeesForm(Employee loggedInEmployee)
 		{
 			InitializeComponent();
@@ -67,7 +67,7 @@ namespace DesktopAppMediaBazaar
 				EmployeeController.RemoveEmployee(_employee);
 				lbxEmployees.Items.Clear();
 				foreach (Employee employee in EmployeeController.GetAll())
-                    if (employee.Department.Id > 2) lbxEmployees.Items.Add(employee.ToString());
+					if (employee.Department.Id > 2) lbxEmployees.Items.Add(employee.ToString());
 			}
 			else MessageBox.Show("Please select an employee!");
 
@@ -79,7 +79,7 @@ namespace DesktopAppMediaBazaar
 			lbxEmployees.Items.Clear();
 			foreach (Employee employee in EmployeeController.GetAll())
 			{
-                if (employee.Department.Id > 2 && employee.ToString().ToLower().Contains(tbxSearch.Text.ToLower()))
+				if (employee.Department.Id > 2 && employee.ToString().ToLower().Contains(tbxSearch.Text.ToLower()))
 					lbxEmployees.Items.Add(employee.ToString());
 			}
 		}
@@ -91,7 +91,7 @@ namespace DesktopAppMediaBazaar
 			foreach (Employee employee in EmployeeController.GetAll())
 			{
 				if (employee.Department.Id > 2)
-                    lbxEmployees.Items.Add(employee.ToString());
+					lbxEmployees.Items.Add(employee.ToString());
 			}
 		}
 
@@ -133,14 +133,63 @@ namespace DesktopAppMediaBazaar
 			this.Close();
 		}
 
-        private void btnLogout_Click(object sender, EventArgs e)
-        {
-            _loggedInEmployee = null;
-            LoginForm form = new LoginForm();
-            this.Hide();
-            form.ShowDialog();
-            this.Close();
-        }
-    }
+		private void btnLogout_Click(object sender, EventArgs e)
+		{
+			_loggedInEmployee = null;
+			LoginForm form = new LoginForm();
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnHome_Click(object sender, EventArgs e)
+		{
+			AdminLandingForm form = new AdminLandingForm(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnDepartments_Click_1(object sender, EventArgs e)
+		{
+			AdminDepartmentsForm form = new AdminDepartmentsForm(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnShifts_Click_1(object sender, EventArgs e)
+		{
+			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnCancelledShifts_Click_1(object sender, EventArgs e)
+		{
+			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void buttonVacations_Click(object sender, EventArgs e)
+		{
+			AdminVacationsForm form = new(_loggedInEmployee);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+
+		private void btnLogout_Click_1(object sender, EventArgs e)
+		{
+			_loggedInEmployee = null;
+			LoginForm form = new LoginForm();
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
+	}
 }
 
