@@ -159,9 +159,9 @@ namespace DesktopAppMediaBazaar
 				Label lblEmployee = new Label();
 				//lblEmployee.AutoSize = true;
 				lblEmployee.Text = $"{shift.Employee.Id}: {shift.Employee.Name}";
-				lblEmployee.Size = new Size(270, 150);
-				panel.Size = new Size(280, 150);
-				panel.MaximumSize = new Size(280, 280);
+				lblEmployee.Size = new Size(140, 140);
+				panel.Size = new Size(150, 150);
+				panel.MaximumSize = new Size(150, 150);
 				panel.Controls.Add(lblEmployee);
 				panel.BackColor = Color.LightGray;
 				panel.Visible = true;
@@ -274,9 +274,9 @@ namespace DesktopAppMediaBazaar
 				Label lblEmployee = new Label();
 				//lblEmployee.AutoSize = true;
 				lblEmployee.Text = $"{shift.Employee.Id}: {shift.Employee.Name}";
-				lblEmployee.Size = new Size(270, 150);
-				panel.Size = new Size(280, 150);
-				panel.MaximumSize = new Size(280, 280);
+				lblEmployee.Size = new Size(140, 140);
+				panel.Size = new Size(150, 150);
+				panel.MaximumSize = new Size(150, 150);
 				panel.Controls.Add(lblEmployee);
 				panel.BackColor = Color.LightGray;
 				panel.Visible = true;

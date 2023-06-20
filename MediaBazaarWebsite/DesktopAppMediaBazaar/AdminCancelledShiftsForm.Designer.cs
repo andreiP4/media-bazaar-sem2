@@ -60,6 +60,8 @@
 			this.rbtnAssigned = new System.Windows.Forms.RadioButton();
 			this.rbtnNotAssigned = new System.Windows.Forms.RadioButton();
 			this.btnShowAll = new System.Windows.Forms.Button();
+			this.label10 = new System.Windows.Forms.Label();
+			this.label11 = new System.Windows.Forms.Label();
 			this.panel1.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -79,10 +81,10 @@
 			this.lbxCancelledShifts.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
 			this.lbxCancelledShifts.FormattingEnabled = true;
 			this.lbxCancelledShifts.ItemHeight = 21;
-			this.lbxCancelledShifts.Location = new System.Drawing.Point(288, 226);
+			this.lbxCancelledShifts.Location = new System.Drawing.Point(288, 79);
 			this.lbxCancelledShifts.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
 			this.lbxCancelledShifts.Name = "lbxCancelledShifts";
-			this.lbxCancelledShifts.Size = new System.Drawing.Size(404, 340);
+			this.lbxCancelledShifts.Size = new System.Drawing.Size(590, 697);
 			this.lbxCancelledShifts.TabIndex = 17;
 			this.lbxCancelledShifts.SelectedIndexChanged += new System.EventHandler(this.lbxCancelledShifts_SelectedIndexChanged);
 			// 
@@ -90,7 +92,7 @@
 			// 
 			this.labelShift.AutoSize = true;
 			this.labelShift.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-			this.labelShift.Location = new System.Drawing.Point(843, 246);
+			this.labelShift.Location = new System.Drawing.Point(993, 290);
 			this.labelShift.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.labelShift.Name = "labelShift";
 			this.labelShift.Size = new System.Drawing.Size(0, 23);
@@ -100,7 +102,7 @@
 			// 
 			this.labelReason.AutoSize = true;
 			this.labelReason.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-			this.labelReason.Location = new System.Drawing.Point(846, 369);
+			this.labelReason.Location = new System.Drawing.Point(996, 416);
 			this.labelReason.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.labelReason.Name = "labelReason";
 			this.labelReason.Size = new System.Drawing.Size(0, 23);
@@ -110,7 +112,7 @@
 			// 
 			this.labelNewEmp.AutoSize = true;
 			this.labelNewEmp.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-			this.labelNewEmp.Location = new System.Drawing.Point(1010, 332);
+			this.labelNewEmp.Location = new System.Drawing.Point(1160, 376);
 			this.labelNewEmp.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.labelNewEmp.Name = "labelNewEmp";
 			this.labelNewEmp.Size = new System.Drawing.Size(0, 23);
@@ -122,7 +124,7 @@
 			this.btnAssign.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.btnAssign.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
 			this.btnAssign.ForeColor = System.Drawing.Color.White;
-			this.btnAssign.Location = new System.Drawing.Point(961, 439);
+			this.btnAssign.Location = new System.Drawing.Point(1111, 491);
 			this.btnAssign.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
 			this.btnAssign.Name = "btnAssign";
 			this.btnAssign.Size = new System.Drawing.Size(260, 53);
@@ -136,7 +138,7 @@
 			// 
 			this.label6.AutoSize = true;
 			this.label6.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label6.Location = new System.Drawing.Point(748, 369);
+			this.label6.Location = new System.Drawing.Point(898, 416);
 			this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.label6.Name = "label6";
 			this.label6.Size = new System.Drawing.Size(83, 22);
@@ -147,7 +149,7 @@
 			// 
 			this.label5.AutoSize = true;
 			this.label5.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label5.Location = new System.Drawing.Point(748, 331);
+			this.label5.Location = new System.Drawing.Point(898, 375);
 			this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.label5.Name = "label5";
 			this.label5.Size = new System.Drawing.Size(224, 22);
@@ -158,7 +160,7 @@
 			// 
 			this.label4.AutoSize = true;
 			this.label4.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label4.Location = new System.Drawing.Point(748, 288);
+			this.label4.Location = new System.Drawing.Point(898, 332);
 			this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.label4.Name = "label4";
 			this.label4.Size = new System.Drawing.Size(264, 22);
@@ -169,7 +171,7 @@
 			// 
 			this.label3.AutoSize = true;
 			this.label3.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label3.Location = new System.Drawing.Point(748, 246);
+			this.label3.Location = new System.Drawing.Point(898, 290);
 			this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.label3.Name = "label3";
 			this.label3.Size = new System.Drawing.Size(81, 22);
@@ -182,7 +184,7 @@
 			this.btnMarkViewed.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.btnMarkViewed.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
 			this.btnMarkViewed.ForeColor = System.Drawing.Color.White;
-			this.btnMarkViewed.Location = new System.Drawing.Point(748, 439);
+			this.btnMarkViewed.Location = new System.Drawing.Point(898, 491);
 			this.btnMarkViewed.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
 			this.btnMarkViewed.Name = "btnMarkViewed";
 			this.btnMarkViewed.Size = new System.Drawing.Size(196, 53);
@@ -196,7 +198,7 @@
 			// 
 			this.labelAssignedEmpName.AutoSize = true;
 			this.labelAssignedEmpName.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-			this.labelAssignedEmpName.Location = new System.Drawing.Point(1055, 288);
+			this.labelAssignedEmpName.Location = new System.Drawing.Point(1205, 332);
 			this.labelAssignedEmpName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.labelAssignedEmpName.Name = "labelAssignedEmpName";
 			this.labelAssignedEmpName.Size = new System.Drawing.Size(0, 23);
@@ -206,7 +208,7 @@
 			// 
 			this.labelStatus.AutoSize = true;
 			this.labelStatus.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-			this.labelStatus.Location = new System.Drawing.Point(838, 404);
+			this.labelStatus.Location = new System.Drawing.Point(988, 456);
 			this.labelStatus.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.labelStatus.Name = "labelStatus";
 			this.labelStatus.Size = new System.Drawing.Size(0, 23);
@@ -216,7 +218,7 @@
 			// 
 			this.label7.AutoSize = true;
 			this.label7.Font = new System.Drawing.Font("Century Gothic", 14.14286F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label7.Location = new System.Drawing.Point(748, 404);
+			this.label7.Location = new System.Drawing.Point(898, 456);
 			this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.label7.Name = "label7";
 			this.label7.Size = new System.Drawing.Size(70, 22);
@@ -341,7 +343,7 @@
 			// 
 			this.label2.AutoSize = true;
 			this.label2.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label2.Location = new System.Drawing.Point(320, 109);
+			this.label2.Location = new System.Drawing.Point(898, 126);
 			this.label2.Name = "label2";
 			this.label2.Size = new System.Drawing.Size(61, 22);
 			this.label2.TabIndex = 19;
@@ -351,7 +353,7 @@
 			// 
 			this.label8.AutoSize = true;
 			this.label8.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label8.Location = new System.Drawing.Point(483, 110);
+			this.label8.Location = new System.Drawing.Point(1036, 127);
 			this.label8.Name = "label8";
 			this.label8.Size = new System.Drawing.Size(70, 22);
 			this.label8.TabIndex = 20;
@@ -361,7 +363,7 @@
 			// 
 			this.label9.AutoSize = true;
 			this.label9.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.label9.Location = new System.Drawing.Point(671, 110);
+			this.label9.Location = new System.Drawing.Point(1184, 127);
 			this.label9.Name = "label9";
 			this.label9.Size = new System.Drawing.Size(172, 22);
 			this.label9.TabIndex = 21;
@@ -371,7 +373,7 @@
 			// 
 			this.rbtnPast.AutoSize = true;
 			this.rbtnPast.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.rbtnPast.Location = new System.Drawing.Point(320, 134);
+			this.rbtnPast.Location = new System.Drawing.Point(903, 151);
 			this.rbtnPast.Name = "rbtnPast";
 			this.rbtnPast.Size = new System.Drawing.Size(61, 25);
 			this.rbtnPast.TabIndex = 22;
@@ -379,12 +381,13 @@
 			this.rbtnPast.Text = "Past";
 			this.rbtnPast.UseVisualStyleBackColor = true;
 			this.rbtnPast.CheckedChanged += new System.EventHandler(this.rbtnPast_CheckedChanged);
+			this.rbtnPast.Click += new System.EventHandler(this.rbtnPast_CheckedChanged);
 			// 
 			// rbtnCurrent
 			// 
 			this.rbtnCurrent.AutoSize = true;
 			this.rbtnCurrent.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.rbtnCurrent.Location = new System.Drawing.Point(320, 165);
+			this.rbtnCurrent.Location = new System.Drawing.Point(903, 182);
 			this.rbtnCurrent.Name = "rbtnCurrent";
 			this.rbtnCurrent.Size = new System.Drawing.Size(88, 25);
 			this.rbtnCurrent.TabIndex = 23;
@@ -392,12 +395,13 @@
 			this.rbtnCurrent.Text = "Current";
 			this.rbtnCurrent.UseVisualStyleBackColor = true;
 			this.rbtnCurrent.CheckedChanged += new System.EventHandler(this.rbtnCurrent_CheckedChanged);
+			this.rbtnCurrent.Click += new System.EventHandler(this.rbtnCurrent_CheckedChanged);
 			// 
 			// rbtnSent
 			// 
 			this.rbtnSent.AutoSize = true;
 			this.rbtnSent.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.rbtnSent.Location = new System.Drawing.Point(483, 135);
+			this.rbtnSent.Location = new System.Drawing.Point(1041, 152);
 			this.rbtnSent.Name = "rbtnSent";
 			this.rbtnSent.Size = new System.Drawing.Size(63, 25);
 			this.rbtnSent.TabIndex = 24;
@@ -405,12 +409,13 @@
 			this.rbtnSent.Text = "Sent";
 			this.rbtnSent.UseVisualStyleBackColor = true;
 			this.rbtnSent.CheckedChanged += new System.EventHandler(this.rbtnSent_CheckedChanged);
+			this.rbtnSent.Click += new System.EventHandler(this.rbtnSent_CheckedChanged);
 			// 
 			// rbtnViewed
 			// 
 			this.rbtnViewed.AutoSize = true;
 			this.rbtnViewed.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.rbtnViewed.Location = new System.Drawing.Point(483, 165);
+			this.rbtnViewed.Location = new System.Drawing.Point(1041, 182);
 			this.rbtnViewed.Name = "rbtnViewed";
 			this.rbtnViewed.Size = new System.Drawing.Size(87, 25);
 			this.rbtnViewed.TabIndex = 25;
@@ -418,12 +423,13 @@
 			this.rbtnViewed.Text = "Viewed";
 			this.rbtnViewed.UseVisualStyleBackColor = true;
 			this.rbtnViewed.CheckedChanged += new System.EventHandler(this.rbtnViewed_CheckedChanged);
+			this.rbtnViewed.Click += new System.EventHandler(this.rbtnViewed_CheckedChanged);
 			// 
 			// rbtnAssigned
 			// 
 			this.rbtnAssigned.AutoSize = true;
 			this.rbtnAssigned.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.rbtnAssigned.Location = new System.Drawing.Point(671, 134);
+			this.rbtnAssigned.Location = new System.Drawing.Point(1189, 151);
 			this.rbtnAssigned.Name = "rbtnAssigned";
 			this.rbtnAssigned.Size = new System.Drawing.Size(98, 25);
 			this.rbtnAssigned.TabIndex = 26;
@@ -431,12 +437,13 @@
 			this.rbtnAssigned.Text = "Assigned";
 			this.rbtnAssigned.UseVisualStyleBackColor = true;
 			this.rbtnAssigned.CheckedChanged += new System.EventHandler(this.rbtnAssigned_CheckedChanged);
+			this.rbtnAssigned.Click += new System.EventHandler(this.rbtnAssigned_CheckedChanged);
 			// 
 			// rbtnNotAssigned
 			// 
 			this.rbtnNotAssigned.AutoSize = true;
 			this.rbtnNotAssigned.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.rbtnNotAssigned.Location = new System.Drawing.Point(671, 166);
+			this.rbtnNotAssigned.Location = new System.Drawing.Point(1189, 183);
 			this.rbtnNotAssigned.Name = "rbtnNotAssigned";
 			this.rbtnNotAssigned.Size = new System.Drawing.Size(129, 25);
 			this.rbtnNotAssigned.TabIndex = 27;
@@ -444,6 +451,7 @@
 			this.rbtnNotAssigned.Text = "Not assigned";
 			this.rbtnNotAssigned.UseVisualStyleBackColor = true;
 			this.rbtnNotAssigned.CheckedChanged += new System.EventHandler(this.rbtnNotAssigned_CheckedChanged);
+			this.rbtnNotAssigned.Click += new System.EventHandler(this.rbtnNotAssigned_CheckedChanged);
 			// 
 			// btnShowAll
 			// 
@@ -451,19 +459,41 @@
 			this.btnShowAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.btnShowAll.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
 			this.btnShowAll.ForeColor = System.Drawing.Color.White;
-			this.btnShowAll.Location = new System.Drawing.Point(905, 109);
+			this.btnShowAll.Location = new System.Drawing.Point(1409, 137);
 			this.btnShowAll.Name = "btnShowAll";
-			this.btnShowAll.Size = new System.Drawing.Size(150, 100);
+			this.btnShowAll.Size = new System.Drawing.Size(113, 55);
 			this.btnShowAll.TabIndex = 28;
 			this.btnShowAll.Text = "Show all";
 			this.btnShowAll.UseVisualStyleBackColor = false;
 			this.btnShowAll.Click += new System.EventHandler(this.btnShowAll_Click);
+			// 
+			// label10
+			// 
+			this.label10.AutoSize = true;
+			this.label10.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label10.Location = new System.Drawing.Point(893, 79);
+			this.label10.Name = "label10";
+			this.label10.Size = new System.Drawing.Size(111, 30);
+			this.label10.TabIndex = 29;
+			this.label10.Text = "Filter by:";
+			// 
+			// label11
+			// 
+			this.label11.AutoSize = true;
+			this.label11.Font = new System.Drawing.Font("Century Gothic", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label11.Location = new System.Drawing.Point(893, 240);
+			this.label11.Name = "label11";
+			this.label11.Size = new System.Drawing.Size(100, 30);
+			this.label11.TabIndex = 30;
+			this.label11.Text = "Details:";
 			// 
 			// AdminCancelledShiftsForm
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(1584, 861);
+			this.Controls.Add(this.label11);
+			this.Controls.Add(this.label10);
 			this.Controls.Add(this.btnShowAll);
 			this.Controls.Add(this.rbtnNotAssigned);
 			this.Controls.Add(this.rbtnAssigned);
@@ -531,5 +561,7 @@
 		private RadioButton rbtnAssigned;
 		private RadioButton rbtnNotAssigned;
 		private Button btnShowAll;
+		private Label label10;
+		private Label label11;
 	}
 }

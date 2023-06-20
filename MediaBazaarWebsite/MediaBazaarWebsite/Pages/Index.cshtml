@@ -65,8 +65,16 @@
 							<p class="card-text">4pm - 8pm</p>
 						}
 					}
-					<a asp-page="/CallInSick" asp-route-id="@shift.Id" class="btn btn-primary">Cancel</a>
-
+					@{
+						if(Model.shiftIdsToCancel.Contains(shift.Id))
+						{
+							<a asp-page="/CallInSick" asp-route-id="@shift.Id" class="btn btn-primary">Cancel</a>
+						}
+						else
+						{
+							<a asp-page="/CallInSick" asp-route-id="@shift.Id" class="btn btn-dark disabled">Too early to cancel</a>
+						}
+					}
 				</div>
 			</div>
 		</div>

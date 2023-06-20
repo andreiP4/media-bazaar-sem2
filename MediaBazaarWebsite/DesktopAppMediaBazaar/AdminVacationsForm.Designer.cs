@@ -61,13 +61,13 @@
 			// 
 			// listBoxVacations
 			// 
-			this.listBoxVacations.Font = new System.Drawing.Font("Century Gothic", 19.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.listBoxVacations.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
 			this.listBoxVacations.FormattingEnabled = true;
 			this.listBoxVacations.HorizontalScrollbar = true;
-			this.listBoxVacations.ItemHeight = 31;
+			this.listBoxVacations.ItemHeight = 22;
 			this.listBoxVacations.Location = new System.Drawing.Point(267, 116);
 			this.listBoxVacations.Name = "listBoxVacations";
-			this.listBoxVacations.Size = new System.Drawing.Size(459, 376);
+			this.listBoxVacations.Size = new System.Drawing.Size(459, 422);
 			this.listBoxVacations.TabIndex = 7;
 			this.listBoxVacations.SelectedIndexChanged += new System.EventHandler(this.listBoxVacations_SelectedIndexChanged);
 			// 

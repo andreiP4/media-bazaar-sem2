@@ -87,30 +87,6 @@ namespace DesktopAppMediaBazaar
 			this.Close();
 		}
 
-		private void btnEmployees_Click_1(object sender, EventArgs e)
-		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
-		}
-
-		private void btnCancelledShifts_Click_1(object sender, EventArgs e)
-		{
-			AdminCancelledShiftsForm form = new AdminCancelledShiftsForm(_loggedInEmployee);
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
-		}
-
-		private void btnShifts_Click_1(object sender, EventArgs e)
-		{
-			AdminShiftsForm form = new AdminShiftsForm(_loggedInEmployee);
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
-		}
-
 		private void buttonVacations_Click(object sender, EventArgs e)
 		{
 			AdminVacationsForm form = new(_loggedInEmployee);
@@ -119,13 +95,18 @@ namespace DesktopAppMediaBazaar
 			this.Close();
 		}
 
-		private void btnLogout_Click_1(object sender, EventArgs e)
+		private void button1_Click(object sender, EventArgs e)
 		{
-			_loggedInEmployee = null;
-			LoginForm form = new LoginForm();
-			this.Hide();
-			form.ShowDialog();
-			this.Close();
+			if (lbDepartments.SelectedIndex != -1)
+			{
+				Department dep = DepartmentController.Get(lbDepartments.SelectedItem.ToString());
+				DepartmentController.Remove(dep);
+				lbDepartments.Items.Clear();
+				foreach (Department department in DepartmentController.GetAll())
+				{
+					lbDepartments.Items.Add(department.Name);
+				}
+			}
 		}
 	}
 }

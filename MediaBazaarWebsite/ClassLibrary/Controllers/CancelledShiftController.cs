@@ -50,7 +50,7 @@ namespace ClassLibrary.Controllers
             List<CancelledShift> cancelledShifts = new();
             foreach (var cancelledShift in GetAll())
             {
-                if (cancelledShift.Shift.Date >= DateTime.Now)
+                if (cancelledShift.Shift.Date >= DateTime.Today)
                 {
                     cancelledShifts.Add(cancelledShift);
                 }

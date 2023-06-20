@@ -84,6 +84,8 @@ namespace DesktopAppMediaBazaar
             tbDetails.Hide();
             dateTimePicker1.Hide();
             dateTimePicker2.Hide();
+            btnSubmit.Hide();
+            buttonCancel.Hide();
 
             int index = lbAnnouncements.SelectedIndex;
             if (index != -1)
@@ -145,7 +147,8 @@ namespace DesktopAppMediaBazaar
         {
             if (selectedAnnouncementId != -1)
             {
-                lblTitle.Show();
+				Announcements announcements = AnnouncementsController.GetById(selectedAnnouncementId);
+				lblTitle.Show();
                 lblTitle.Text = "Title: ";
                 lblDetails.Show();
                 lblDetails.Text = "Details: ";
@@ -154,6 +157,11 @@ namespace DesktopAppMediaBazaar
                 lblEndDate.Show();
                 lblEndDate.Text = "End Date: ";
 
+                tbTitle.Text = announcements.Title;
+                tbDetails.Text = announcements.Details;
+                dateTimePicker1.Value = announcements.StartDate.ToDateTime(TimeOnly.MinValue);
+                dateTimePicker2.Value = announcements.EndDate.ToDateTime(TimeOnly.MinValue);
+
                 btnEdit.Show();
                 btnDelete.Show();
                 tbTitle.Show();
@@ -161,6 +169,7 @@ namespace DesktopAppMediaBazaar
                 dateTimePicker1.Show();
                 dateTimePicker2.Show();
                 btnSubmit.Show();
+                buttonCancel.Show();
 
             }
             else
@@ -189,6 +198,7 @@ namespace DesktopAppMediaBazaar
                 if (AnnouncementsController.UpdateAnnouncement(announcements))
                 {
                     MessageBox.Show("Announcement updated");
+                    buttonCancel_Click(sender, e);
                     return;
                 }
                 else
@@ -244,6 +254,37 @@ namespace DesktopAppMediaBazaar
             this.Hide();
             form.ShowDialog();
             this.Close();
+        }
+
+        private void buttonCancel_Click(object sender, EventArgs e)
+        {
+            tbTitle.Hide();
+            tbDetails.Hide();
+            dateTimePicker1.Hide();
+            dateTimePicker2.Hide();
+            btnSubmit.Hide();
+            buttonCancel.Hide();
+
+            int index = lbAnnouncements.SelectedIndex;
+            if (index != -1)
+            {
+                string[] split = lbAnnouncements.SelectedItem.ToString().Split(new char[] { ':' });
+                int announcementId = Convert.ToInt32(split[0]);
+                _announcements = AnnouncementsController.GetById(announcementId);
+                lblTitle.Text = "Title: " + _announcements.Title;
+                lblDetails.Text = "Details: " + _announcements.Details;
+                lblStart.Text = "Start Date: " + _announcements.StartDate.ToString();
+                lblEndDate.Text = "End Date: " + _announcements.EndDate.ToString();
+
+                lblTitle.Show();
+                lblDetails.Show();
+                lblStart.Show();
+                lblEndDate.Show();
+                btnEdit.Show();
+                btnDelete.Show();
+
+                selectedAnnouncementId = announcementId;
+            }
         }
     }
 }

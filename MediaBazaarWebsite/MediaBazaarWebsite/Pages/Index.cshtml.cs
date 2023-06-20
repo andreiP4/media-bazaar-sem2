@@ -19,7 +19,9 @@ namespace MediaBazaarWebsite.Pages
         [BindProperty]
         public Announcements[] _announcements { get; set; }
 
-		public HomeModel()
+        public List<int> shiftIdsToCancel = new();
+
+        public HomeModel()
         {
 			_employeeController = new(new DALEmployeeController());
 			_shiftController = new(new DALShiftController());
@@ -32,9 +34,11 @@ namespace MediaBazaarWebsite.Pages
                 _loggedInEmployee = _employeeController.Get(HttpContext.Session.GetString("username"));
             }
             _assignedShifts = _shiftController.GetFutureShiftsByEmp(_loggedInEmployee);
+            _assignedShifts = _assignedShifts.OrderBy(shift => shift.Date).ToArray();
+
+            shiftIdsToCancel = _shiftController.GetShiftIdsToCancelByEmp(_loggedInEmployee, _assignedShifts);
 
             _announcements = _announcemetsController.GetAllCurrent(); 
-
 		}
     }
 }

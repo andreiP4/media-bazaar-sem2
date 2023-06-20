@@ -107,5 +107,13 @@ namespace DesktopAppMediaBazaar
             form.ShowDialog();
             this.Close();
         }
-    }
+
+		private void btnBack_Click(object sender, EventArgs e)
+		{
+            AdminLandingForm form = new(_loggedInEmployee);
+            this.Hide();
+            form.ShowDialog();
+            this.Close();
+		}
+	}
 }
