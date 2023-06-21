@@ -47,40 +47,10 @@ namespace DesktopAppMediaBazaar
 			_afternoonPanels = new();
 			_eveningPanels = new();
 		}
-		private void btnAdd_Click(object sender, EventArgs e)
-		{
-			//AdminAddingShiftForm form = new AdminAddingShiftForm(_login);
-			//this.Hide();
-			//form.ShowDialog();
-		}
-
-		private void btnEmployees_Click_1(object sender, EventArgs e)
-		{
-			AdminEmployeesForm form = new AdminEmployeesForm(_loggedInEmployee);
-			this.Hide();
-			form.ShowDialog();
-		}
 
 		private void AdminShiftsForm_FormClosing(object sender, FormClosingEventArgs e)
 		{
 			Application.Exit();
-		}
-
-		private void btnDelete_Click(object sender, EventArgs e)
-		{
-			//if (lbxShifts.SelectedIndex != -1)
-			//{
-			//	string[] split = lbxShifts.SelectedItem.ToString().Split(new char[] { ':' });
-
-			//	int _index = Convert.ToInt32(split[0]);
-
-			//	Shift _shift = _shiftController.GetById(_index);
-			//	_shiftController.DeleteShift(_shift);
-			//	lbxShifts.Items.Clear();
-			//	foreach (Shift shift in _shiftController.GetAll())
-			//		lbxShifts.Items.Add(shift.ToString());
-			//}
-			//else MessageBox.Show("Please select an employee!");
 		}
 
 		private void btnEmployees_Click(object sender, EventArgs e)
@@ -159,9 +129,9 @@ namespace DesktopAppMediaBazaar
 				Label lblEmployee = new Label();
 				//lblEmployee.AutoSize = true;
 				lblEmployee.Text = $"{shift.Employee.Id}: {shift.Employee.Name}";
-				lblEmployee.Size = new Size(140, 140);
-				panel.Size = new Size(150, 150);
-				panel.MaximumSize = new Size(150, 150);
+				lblEmployee.Size = new Size(140, 50);
+				panel.Size = new Size(150, 60);
+				panel.MaximumSize = new Size(150, 60);
 				panel.Controls.Add(lblEmployee);
 				panel.BackColor = Color.LightGray;
 				panel.Visible = true;
@@ -274,9 +244,9 @@ namespace DesktopAppMediaBazaar
 				Label lblEmployee = new Label();
 				//lblEmployee.AutoSize = true;
 				lblEmployee.Text = $"{shift.Employee.Id}: {shift.Employee.Name}";
-				lblEmployee.Size = new Size(140, 140);
-				panel.Size = new Size(150, 150);
-				panel.MaximumSize = new Size(150, 150);
+				lblEmployee.Size = new Size(140, 50);
+				panel.Size = new Size(150, 60);
+				panel.MaximumSize = new Size(150, 60);
 				panel.Controls.Add(lblEmployee);
 				panel.BackColor = Color.LightGray;
 				panel.Visible = true;

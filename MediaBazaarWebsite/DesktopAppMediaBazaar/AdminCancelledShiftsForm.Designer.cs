@@ -521,6 +521,7 @@
 			this.Controls.Add(this.labelNewEmp);
 			this.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
 			this.Name = "AdminCancelledShiftsForm";
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			this.Text = "AdminCancelledShiftsForm";
 			this.panel1.ResumeLayout(false);
 			this.ResumeLayout(false);
